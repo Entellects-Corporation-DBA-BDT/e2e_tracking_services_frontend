@@ -1,0 +1,17 @@
+{
+ "ledelsea": {
+  "enabled":false,
+  "verifiedAt":"",
+  "searchSelector":"input[type=search]",
+  "applySelector":"a[data-example-only=apply]",
+  "fields":[
+   {"selector":"input[name=full_name]","answer":"name"},
+   {"selector":"input[name=email]","answer":"email"},
+   {"selector":"input[name=phone]","answer":"phone"}
+  ],
+  "resumeSelector":"input[type=file]",
+  "submitSelector":"button[data-example-only=submit-application]",
+  "confirmationSelector":"[data-example-only=application-confirmation]",
+  "confirmationText":"Your application has been received"
+ }
+}

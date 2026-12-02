@@ -1,0 +1,21 @@
+Alex Morgan
+Business Analyst
+alex.morgan@example.test
+Phone: +1 202 555 0147
+
+DEMONSTRATION RESUME - FICTIONAL CANDIDATE
+Business Analyst with five years of experience in requirements gathering, stakeholder interviews, process improvement and data analysis.
+
+SKILLS
+Business analysis, SQL, Excel, Power BI, Agile, Scrum, Jira, user stories, acceptance criteria, UAT, process mapping, communication and stakeholder management.
+
+EXPERIENCE
+Business Analyst - Fictional Harbor Solutions - 2021 to 2026
+Gathered business requirements through stakeholder interviews and workshops.
+Created user stories and acceptance criteria in Jira for Agile delivery teams.
+Analyzed operational data using SQL and Excel and created Power BI dashboards.
+Mapped current and future business processes and supported process improvement.
+Coordinated user acceptance testing and documented test outcomes.
+
+EDUCATION
+Bachelor of Business Administration - Fictional Example University - 2020

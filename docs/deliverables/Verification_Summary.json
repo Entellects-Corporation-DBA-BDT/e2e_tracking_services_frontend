@@ -1,0 +1,33 @@
+{
+  "review_date": "2026-11-20",
+  "pdf_pages": 93,
+  "pdf_bytes": 215240,
+  "pdf_bookmarks": 12,
+  "pdf_layout_outliers": [],
+  "frontend": {
+    "suites_passed": 52,
+    "suites_failed": 2,
+    "tests_passed": 232,
+    "tests_failed": 1
+  },
+  "php": {
+    "files_linted": 118,
+    "failed": 0
+  },
+  "database": {
+    "base_tables": 80,
+    "aggregate_checks": 13,
+    "unmatched_employee_links": 6
+  },
+  "worker": {
+    "passed": 22,
+    "failed": 0
+  },
+  "gateway": "isolated fixtures passed",
+  "chat_browser": "synthetic checks passed",
+  "production_build": "compiled with warnings; assets produced; wrapper exit 1 after stderr",
+  "scope": "Local source, tests and read-only database metadata; not exhaustive production certification",
+  "artifacts": {
+    "E2E_Tracking_Application_Guide.pdf": "8ac0ecbbf3196a76b99b167dac3a7887ca795504c66c91c47bd23bbe3e847c09"
+  }
+}

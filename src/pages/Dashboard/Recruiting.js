@@ -82,6 +82,7 @@ function Recruiting() {
       <div className="e2e_recruiting_right">
         <button type="button" className="recruiting-tool-button" onClick={() => navigate("/dashboard/recruiting/performance")}><FaArrowRight /> Performance</button>
         <button type="button" className="recruiting-tool-button" onClick={() => navigate("/ai-tools/document-check")}><FaShieldAlt /> Document Check</button>
+        <button type="button" className="recruiting-tool-button" onClick={() => navigate("/ai-tools/job-agent")}><FaArrowRight /> Job Application Agent</button>
         <button type="button" className="recruiting-tool-button" onClick={() => navigate("/ai-tools/resume-match")}><FaFileAlt /> Resume Match</button>
         <button type="button" className="recruiting-tool-button" onClick={() => navigate("/ai-tools/duplicate-checker")}><FaClone /> Duplicate Checker</button>
         <button type="button" className="recruiting-primary-button" onClick={() => open("recruiter")}><FaPlus /> Add New</button>

@@ -29,6 +29,9 @@ yarn-error.log*
 
 /public/resume-match/config.json
 .env
+/automation/job-agent/.env
+/automation/job-agent/node_modules/
+/automation/job-agent/adapters.local.json
 
 /public/document-check/ocr/
 

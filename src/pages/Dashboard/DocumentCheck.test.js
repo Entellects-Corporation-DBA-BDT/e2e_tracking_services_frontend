@@ -1,5 +1,5 @@
 import {render,screen,fireEvent,waitFor,configure} from '@testing-library/react';
-import DocumentCheck from './DocumentCheck';
+import {DocumentPackageReview as DocumentCheck} from './DocumentCheck';
 import {validateDocumentFile} from '../../features/documentCheck/documentReview';
 import {createLocalOcrSession} from '../../features/documentCheck/localOcr';
 jest.mock('react-router-dom',()=>({Link:({to,children,...props})=><a href={to} {...props}>{children}</a>}),{virtual:true});

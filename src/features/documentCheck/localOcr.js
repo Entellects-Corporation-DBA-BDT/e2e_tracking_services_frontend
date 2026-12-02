@@ -60,7 +60,7 @@ export function createLocalOcrSession(onProgress=()=>{},signal){
  }
 
  return {
-  async read(file,label,type){
+  async read(file,label,type,options={}){
    check(signal);activeLabel=label;onProgress({label,status:'Checking file',progress:0});
    const mime=await validateDocumentFile(file);check(signal);
    const buffer=await file.arrayBuffer();check(signal);
@@ -87,7 +87,7 @@ export function createLocalOcrSession(onProgress=()=>{},signal){
        const render=page.render({canvasContext:canvas.getContext('2d'),viewport});
        const cancel=()=>render.cancel();signal?.addEventListener('abort',cancel,{once:true});
        try{await abortable(render.promise,signal);if(index===1)preview=await previewBlob(canvas);
-        if(pageText.trim().length<80){const result=await recognize(canvas,type);pageText=result.text;confidences.push(result.confidence);if(index===1){preview=result.preview;rotation=result.rotation;}}
+        if(pageText.trim().length<80&&!options.skipOcr){const result=await recognize(canvas,type);pageText=result.text;confidences.push(result.confidence);if(index===1){preview=result.preview;rotation=result.rotation;}}
        }finally{signal?.removeEventListener('abort',cancel);canvas.width=canvas.height=0;}
       }
       text+=pageText+'\n\n';page.cleanup();if(text.length>100000)throw Error('Document contains too much text. Split it into a smaller file.');
@@ -100,7 +100,7 @@ export function createLocalOcrSession(onProgress=()=>{},signal){
      if(bitmap.width*bitmap.height>PIXEL_LIMIT)throw Error('Image is larger than 20 megapixels. Resize it before uploading.');
      lowResolution=Math.min(bitmap.width,bitmap.height)<500;
      const canvas=canvasFor(bitmap.width,bitmap.height);
-     try{canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);preview=await previewBlob(canvas);const result=await recognize(canvas,type);text=result.text;confidences.push(result.confidence);preview=result.preview;rotation=result.rotation;}
+     try{canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);preview=await previewBlob(canvas);if(!options.skipOcr){const result=await recognize(canvas,type);text=result.text;confidences.push(result.confidence);preview=result.preview;rotation=result.rotation;}}
      finally{canvas.width=canvas.height=0;}
     }finally{bitmap.close();}
    }

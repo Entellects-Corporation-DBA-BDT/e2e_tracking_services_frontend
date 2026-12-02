@@ -51,8 +51,8 @@ const server=http.createServer((req,res)=>{
  if(!await run("!Array.from(document.querySelectorAll('button')).some(b=>b.textContent.includes('My history')) && document.querySelector('.ai-tools-shell').getBoundingClientRect().width===innerWidth"))throw Error('Guest Resume Match exposes history or is not full width');
  await send('Page.reload');await wait("!!document.querySelector('.ai-tools-shell .resume-match-page')");
  await run("document.querySelector('.ai-tools-header a[href=\"/ai-tools/document-check\"]').click()");
- await wait("!!document.querySelector('.ai-tools-shell .doc-check')");
- await send('Page.reload');await wait("!!document.querySelector('.ai-tools-shell .doc-check')");
+ await wait("!!document.querySelector('.dc-tool')");await run("Array.from(document.querySelectorAll('.dc-tool-tabs button')).find(b=>b.textContent==='Document package review').click()");await wait("!!document.querySelector('.ai-tools-shell .doc-check')");
+ await send('Page.reload');await wait("!!document.querySelector('.dc-tool')");await run("Array.from(document.querySelectorAll('.dc-tool-tabs button')).find(b=>b.textContent==='Document package review').click()");await wait("!!document.querySelector('.ai-tools-shell .doc-check')");
  if(!await run("!document.querySelector('.dc-back') && location.pathname==='/ai-tools/document-check'"))throw Error('Public Document Check did not open directly');
  const token='fixture.'+Buffer.from(JSON.stringify({user_id:601,firstname:'Fixture',email:'fixture@example.test',position_id:4,exp:Math.floor(Date.now()/1000)+3600})).toString('base64url')+'.signature';
  await send('Network.setCookie',{name:'jwtToken',value:token,url:'http://127.0.0.1:4187'});
@@ -62,7 +62,7 @@ const server=http.createServer((req,res)=>{
  await wait("!!Array.from(document.querySelectorAll('button')).find(b=>b.textContent.includes('Document Check'))");
  await send('Page.removeScriptToEvaluateOnNewDocument',{identifier:light.identifier});
  await run("Array.from(document.querySelectorAll('button')).find(b=>b.textContent.includes('Document Check')).click()");
- await wait("!!document.querySelector('.doc-check')");
+ await wait("!!document.querySelector('.dc-tool')");await run("Array.from(document.querySelectorAll('.dc-tool-tabs button')).find(b=>b.textContent==='Document package review').click()");await wait("!!document.querySelector('.doc-check')");
 
  if(process.env.DOCUMENT_CHECK_PRIVATE_SAMPLES==='1'){
   const local=fs.readdirSync(path.join(root,'docs')).filter(name=>name.toLowerCase().endsWith('.pdf'));

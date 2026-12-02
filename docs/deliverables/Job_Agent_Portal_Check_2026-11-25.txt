@@ -1,0 +1,114 @@
+JOB AGENT - ALL-PORTAL READ-ONLY CHECK
+Check date: 25 November 2026 (Asia/Calcutta)
+Role: Full Stack Developer
+Portals attempted: 26
+Matching descriptions retrieved (sum per portal): 80
+Unique original URLs: 80
+Titles explicitly containing Full Stack/Fullstack: 50
+Portals yielding descriptions: 13
+
+Results include related technical titles accepted by the agent role filter; consult the job CSV title category. Counts describe retrieved matching/related listings, not total vacancies on each website. Zero means no readable matching descriptions were retrieved, not proof that the portal has no jobs. Search is bounded to three listing pages, 32 detail links per portal and its time limit, with indexed fallback when applicable. No posting-date restriction was used. No candidate resumes/accounts were used and no applications were submitted.
+
+Computer Futures - 0
+  Keyword search was attempted, but no matching full descriptions were readable. Indexed fallback checked 12 official links; retrieved 0 matching full descriptions. Listings remain unavailable; no descriptions were invented.
+  https://www.huxley.com/en-us/job-search/
+
+Ledelsea - 0
+  Keyword search was attempted, but no matching full descriptions were readable. Indexed fallback checked 1 official links; retrieved 0 matching full descriptions. Listings remain unavailable; no descriptions were invented.
+  https://www.ledelsea.com/careers/jobs/
+
+Akkodis (Modis) - 1
+  Retrieved 1 matching job descriptions across 1 listing page(s), with no posting-date restriction. Checked 1 detail links; 10 could not be read. This is a bounded search, not every vacancy on the site.
+  https://www.akkodis.com/en-us/careers/job-results
+
+Mindteck - 0
+  Keyword search was attempted, but no matching full descriptions were readable. Indexed fallback checked 1 official links; retrieved 0 matching full descriptions. Listings remain unavailable; no descriptions were invented.
+  https://careers.mindteck.com/job-search
+
+IntraEdge - 0
+  Keyword search was attempted, but no matching full descriptions were readable. Indexed fallback checked 4 official links; retrieved 0 matching full descriptions. Listings remain unavailable; no descriptions were invented.
+  https://jobs.intraedge.com/
+
+Insight Global - 0
+  Keyword search was attempted, but no matching full descriptions were readable. Indexed fallback checked 7 official links; retrieved 0 matching full descriptions. Listings remain unavailable; no descriptions were invented.
+  https://insightglobal.com/jobs/search/all/all
+
+Hexaware Technologies - 6
+  Retrieved 6 matching job descriptions across 1 listing page(s), with no posting-date restriction. Checked 7 detail links; 1 could not be read. This is a bounded search, not every vacancy on the site.
+  https://fa-etqo-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs
+
+Gunnison Consulting Group - 0
+  Keyword search was attempted, but no matching full descriptions were readable. Indexed fallback checked 12 official links; retrieved 0 matching full descriptions. Listings remain unavailable; no descriptions were invented.
+  https://gunngrp.isolvedhire.com/jobs/
+
+Galen Technology Solutions - 0
+  No matching full descriptions were readable on the public job board. Indexed search also found no usable official vacancy links.
+  https://www.galentechsolutions.com/
+
+RightStone - 0
+  Keyword search was attempted, but no matching full descriptions were readable. Indexed search also found no usable official vacancy links.
+  https://jobs.rightstone.com/
+
+Vaco - 2
+  Retrieved 2 matching job descriptions across 1 listing page(s), with no posting-date restriction. Checked 2 detail links. This is a bounded search, not every vacancy on the site.
+  https://jobs.vaco.com/
+
+TEKsystems - 3
+  Keyword search was attempted, but no matching full descriptions were readable. Indexed fallback checked 12 official links; retrieved 3 matching full descriptions. Confirm availability on the original listing.
+  https://careers.teksystems.com/us/en/search-results
+
+Rose International - 3
+  Retrieved 3 matching job descriptions across 1 listing page(s), with no posting-date restriction. Checked 11 detail links; 5 could not be read. This is a bounded search, not every vacancy on the site.
+  https://www.roseint.com/hotjobs/
+
+SThree PLC - 0
+  Keyword search was attempted, but no matching full descriptions were readable. Indexed fallback checked 1 official links; retrieved 0 matching full descriptions. Listings remain unavailable; no descriptions were invented.
+  https://www.sthree.com/en-gb/search-jobs/
+
+Randstad - 14
+  Retrieved 14 matching job descriptions across 1 listing page(s), with no posting-date restriction. Checked 15 detail links; 1 could not be read. This is a bounded search, not every vacancy on the site.
+  https://www.randstadusa.com/jobs/
+
+OtterBase - 1
+  Keyword search was attempted, but no matching full descriptions were readable. Indexed fallback checked 9 official links; retrieved 1 matching full descriptions. Confirm availability on the original listing.
+  https://www.jobs.otterbase.com/
+
+Open Systems Technologies - 3
+  Retrieved 3 matching job descriptions across 1 listing page(s), with no posting-date restriction. Checked 3 detail links. This is a bounded search, not every vacancy on the site.
+  https://www.opensystemstech.com/search
+
+ManpowerGroup - 2
+  No matching full descriptions were readable on the public job board. Indexed fallback checked 8 official links; retrieved 2 matching full descriptions. Confirm availability on the original listing.
+  https://www.manpower.com/en/search
+
+Experis - 2
+  Retrieved 2 matching job descriptions across 2 listing page(s), with no posting-date restriction. Checked 2 detail links; 1 could not be read. This is a bounded search, not every vacancy on the site.
+  https://www.experis.com/Search
+
+Eliassen Group - 0
+  Keyword search was attempted, but no matching full descriptions were readable. Indexed fallback checked 6 official links; retrieved 0 matching full descriptions. Listings remain unavailable; no descriptions were invented.
+  https://careers.eliassen.com/all-jobs
+
+BCforward - 0
+  Keyword search was attempted, but no matching full descriptions were readable. Indexed fallback checked 7 official links; retrieved 0 matching full descriptions. Listings remain unavailable; no descriptions were invented.
+  https://jobs.sprockets.ai/en-US/bcforward/jobs
+
+Apex Systems - 10
+  Retrieved 10 matching job descriptions across 1 listing page(s), with no posting-date restriction. Checked 11 detail links; 1 could not be read. This is a bounded search, not every vacancy on the site.
+  https://www.apexsystems.com/search-results-usa
+
+Computer Jobs - 0
+  No matching full descriptions were readable on the public job board. Indexed fallback checked 1 official links; retrieved 0 matching full descriptions. Listings remain unavailable; no descriptions were invented.
+  https://computerjobs.com/us/en/JobListing.aspx?q=
+
+iCrunchData - 0
+  Website returned HTTP 403. Indexed search also found no usable official vacancy links.
+  https://icrunchdata.com/jobs
+
+Robert Half Talent Solutions - 24
+  Retrieved 24 matching job descriptions across 1 listing page(s), with no posting-date restriction. Checked 0 detail links. This is a bounded search, not every vacancy on the site.
+  https://www.roberthalf.com/us/en/jobs
+
+Computer Aid Inc. (CAI) - 9
+  Retrieved 9 matching job descriptions across 1 listing page(s), with no posting-date restriction. Checked 10 detail links; 1 could not be read. This is a bounded search, not every vacancy on the site.
+  https://careers.cai.io/us/en/search-results

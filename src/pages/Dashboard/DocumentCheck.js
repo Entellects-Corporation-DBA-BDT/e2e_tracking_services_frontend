@@ -6,8 +6,10 @@ import {useTheme} from '../../auth/ThemeContext';
 import {DOCUMENT_TYPES,validateDocumentFile,reviewDocumentText,crossDocumentFindings} from '../../features/documentCheck/documentReview';
 import {createLocalOcrSession} from '../../features/documentCheck/localOcr';
 import './DocumentCheck.css';
+import LicenseChecker from '../../features/documentCheck/LicenseChecker';
 const blankFiles=()=>Object.fromEntries(DOCUMENT_TYPES.map(type=>[type.id,[]]));
-export default function DocumentCheck({standalone=false}){
+export default function DocumentCheck(){return <div className="dc-tool"><LicenseChecker/></div>;}
+export function DocumentPackageReview({standalone=false}){
  const permissions=usePermissions(),dark=useTheme()?.darkMode;
  const route=(permissions?.getResource('recruiting')?.route||'/dashboard/recruiting').replace(/\/+$/,'');
  const [files,setFiles]=useState(blankFiles),[name,setName]=useState(''),[dob,setDob]=useState(''),[h1b,setH1b]=useState(true);

@@ -1,0 +1,172 @@
+﻿E2E TRACKING — INTERVIEW EXPLANATION
+Prepared: 20 November 2026
+
+HOW TO USE THIS DOCUMENT
+Practice the 90-second explanation first. Explain one complete workflow, then let the interviewer choose where to go deeper. Say “I implemented” only for work you personally did; use “the application implements” for the overall sys  tem. Replace the contribution template with your actual experience. Do not claim production scale, savings or performance numbers without measurements. Do not share credentials, private resumes, employee banking details or customer data in an interview.
+
+30-SECOND INTRODUCTION
+“E2E Tracking is a web application that brings recruiting operations and employee services into one dashboard. It includes candidate and job tracking, employee profiles, attendance, documents, communication and a TeamFlow workplace for candidate project work. The frontend uses React, the backend uses PHP APIs, and the local database is MariaDB. Access is controlled by role, individual permissions and record scope. We also have AI-assisted recruitment tools, including a job-search and resume-preparation worker.”
+
+90-SECOND PROJECT EXPLANATION
+“The problem this project addresses is fragmented information. Recruiting information, employee profiles, documents and project work can otherwise be handled in separate tools, making it difficult to track status and control access consistently.
+
+E2E Tracking brings those workflows into one application. Recruiters manage candidate and job activity, employees access their own profile and attendance, and TeamFlow candidates work with assigned projects, issues and weekly timesheets. Administrators control which resources and actions each user can access.
+
+Architecturally, the React frontend communicates with modular PHP APIs. The backend validates authentication and permissions before accessing MariaDB. For example, a candidate can see assigned work, while an administrator with the appropriate scope can review a broader set of records. Hiding a button is only a user-interface decision; the API still has to enforce access.
+
+One interesting workflow is candidate attendance. A live work session has a nine-hour server-enforced limit, so a missed clock-out does not remain open for several days. Another is the Job Application Agent: a recruiter supplies a candidate resume and preferences, and a private Node and Chromium worker searches configured portals, retrieves descriptions and prepares matching evidence.
+
+The project is implemented, but I would be precise about its maturity. Some external portals block automation, universal automatic application submission is not enabled, and our latest local audit identified security hardening and regression-test work to complete before making strong production-readiness claims.”
+
+FIVE-MINUTE EXPLANATION
+1. BUSINESS CONTEXT — approximately 40 seconds
+“The main objective is to connect recruitment tracking with employee and candidate operations. Different users need different views of the same organization. A recruiter needs pipeline visibility; an employee needs self service; a candidate needs assigned work; administrators need management and configuration. The application provides these workflows through one permission-controlled dashboard.”
+
+2. FRONTEND — approximately 45 seconds
+“The client is built with React and React Router. Screens use API clients for data access, shared authorization context for resource visibility and reusable components for profiles, forms and workplace views. Saved sessions are validated with the server. After login, the user opens their own profile. The UI handles loading, empty, error and permission-denied states, and several workspaces support mobile and dark mode. For project and issue details, dedicated pages make the content easier to read than large popups.”
+
+3. BACKEND AND DATABASE — approximately 60 seconds
+“The PHP backend is organized by business module, with route handlers, controllers, models and services. The API authenticates the user, checks account activation and evaluates resource permissions and data scope before reading or modifying records. It uses mysqli and prepared statements in important paths such as authentication. The local database is MariaDB with InnoDB tables. The reviewed snapshot has 80 base tables, including users, positions, resources, permissions, employee records, recruiting records, chat and TeamFlow tables. Table count describes this snapshot; it is not a measure of product quality.”
+
+4. ONE COMPLETE WORKFLOW — approximately 60 seconds
+“A TeamFlow candidate opens their profile and starts a live work session for authorized project work. The server records the session and enforces a nine-hour maximum using UTC instants. A scheduled command closes overdue sessions even when no browser is open, while API reconciliation handles a delayed scheduler. Closed work sessions contribute to draft weekly timesheets. Submission and review have revision and audit rules, and approved records remain protected. Administrators need the appropriate action and ALL scope to correct attendance, with a reason. This shows how interface behavior, authorization, time handling and data consistency work together.”
+
+5. AI AUTOMATION — approximately 45 seconds
+“The Job Application Agent runs separately because browser automation needs a persistent Node process and Chromium. The PHP gateway authenticates the recruiter and binds the request to the verified owner. The worker searches the 26 configured sources, reports individual source outcomes, fetches readable job descriptions and uses server-configured AI for extraction and matching. The design keeps provider secrets out of the frontend. A portal attempt does not guarantee a valid result, and search and resume preparation are different capabilities from certified automatic submission.”
+
+6. QUALITY AND IMPROVEMENT — approximately 30 seconds
+“I verify behavior through frontend tests, PHP syntax checks, isolated API fixtures and read-only database checks. The latest audit passed 118 PHP syntax checks, 232 frontend tests and 22 worker tests, but the full frontend run is not green. The audit also found JWT configuration hardening and employee-link reconciliation work. I would resolve those findings and perform deployment-specific acceptance testing before calling the system production-ready.”
+
+ARCHITECTURE YOU CAN DRAW
+Browser / React
+    |
+    | HTTPS requests + authenticated session
+    v
+PHP router -> authentication -> resource/action/scope checks
+    |
+    v
+Controller -> model / business service -> MariaDB
+    |
+    +-> protected file storage / download handling
+    |
+    +-> Job Agent gateway -> private Node / Chromium worker
+                                  |
+                                  +-> public job portals
+                                  +-> server-configured AI provider
+
+Some AI tools use a separate edge gateway. This is a modular application, not evidence that every module is an independent microservice. Do not claim WebSockets for chat unless you have verified that transport in the deployed version.
+
+MY CONTRIBUTION — FILL IN TRUTHFULLY
+“My responsibility was [specific modules]. I implemented [specific behavior], including [frontend part], [API part] and [schema or validation part]. The difficult case was [actual bug or requirement]. I investigated it using [logs/tests/source tracing], changed [concrete component], and verified it with [actual checks]. One improvement I would make next is [specific finding].”
+
+Examples of appropriate topics IF you personally worked on them:
+- Nine-hour candidate shift closure and administrative corrections.
+- Profile-first session restoration with safe internal redirects.
+- Full-page project/issue views and shared project icons.
+- Today/Yesterday/date chat grouping across timezones.
+- An authenticated recruiter gateway for browser automation.
+- Preserving existing users while remapping imported TeamFlow identities.
+Never present every application feature as your personal contribution automatically.
+
+TECHNICAL QUESTIONS AND ANSWERS
+
+Q1. Why React and PHP?
+“The existing application uses React for interactive screens and PHP for server APIs. Working within that stack allows reuse of deployment infrastructure and business modules. The important decision is to keep validation and authorization on the server and avoid coupling UI components directly to database details.”
+
+Q2. Is the database MySQL or MariaDB?
+“The local audited instance is MariaDB 10.4.32 using MySQL-style SQL. I would name the actual deployment version separately and test migrations against it rather than assume all versions behave identically.”
+
+Q3. How does authentication work?
+“Login checks credentials using password_verify, active account and position status, and throttling. The server issues a JWT with a 24-hour expiry. Protected APIs validate it and load the current user. The audit found that the signing configuration and verifier need hardening, so I would not describe the current token implementation as complete security.”
+
+Q4. How do you authorize actions?
+“Positions have resource permissions, and individual users can have overrides. Actions include viewing, creating, editing and other capabilities. Scope distinguishes OWN from ALL. The backend must check both the action and the target record; frontend menu filtering alone cannot protect data.”
+
+Q5. What happens when permissions change while someone is logged in?
+“The frontend refreshes authorization while visible, and the server evaluates the current active user and applicable permissions. The UI refresh improves consistency, but the API enforcement remains essential.”
+
+Q6. Why send users to their profile after login?
+“It provides a predictable destination available to authenticated users. The fallback is OWN read-only profile access; it does not grant directory access, editing or administrative rights. Saved sessions are verified with the server rather than trusted because a cookie exists.”
+
+Q7. How do you prevent an open redirect?
+“Redirect destinations are constrained to safe same-origin dashboard paths. A user-supplied arbitrary external destination should never become a trusted post-login redirect.”
+
+Q8. How are employee and candidate attendance different?
+“They share a self-service concept, but their policies are separate. TeamFlow live work sessions have the nine-hour cutoff and timesheet linkage. I would not claim employee attendance uses exactly the same rules or tables.”
+
+Q9. Why enforce shift closure on the server?
+“A browser timer stops when the page closes and its clock can be wrong. The server records the authoritative cutoff, with a scheduler for unattended closure and request reconciliation for delayed execution.”
+
+Q10. How do you handle timezones?
+“Business dates use US Eastern time, while elapsed candidate shifts use UTC timestamps. Display conversion and day grouping are handled explicitly. A fixed offset is unsafe across daylight-saving transitions.”
+
+Q11. How do you prevent timesheet changes after approval?
+“The workflow distinguishes draft, submitted and reviewed states, and uses revision/audit information. Administrative corrections must respect linked submission and approval rules. This must be enforced in APIs as well as disabled controls.”
+
+Q12. How do you handle uploads?
+“Files arrive as multipart requests and metadata is linked to the business record. Storage and download authorization must be controlled, with validation of type, size and ownership. Legacy attachment references can remain marked as awaiting upload when binaries are absent. SQL migration alone cannot move attachment binaries.”
+
+Q13. How did you integrate TeamFlow without overwriting existing users?
+“The integration uses additive schema changes, source identity mapping and destination user references. Existing credentials and roles can be preserved for verified reused accounts. Original source identifiers must be remapped consistently in dependent records. Backups and isolated import checks are essential; DDL and data transactions have different commit behavior.”
+
+Q14. Does chat show all messages as Today?
+“The date grouping distinguishes Today, Yesterday and older dates using the viewer calendar. It also handles midnight rollover and focus refresh. Search applies to loaded history, so earlier messages must first be loaded.”
+
+Q15. Why a separate Node worker for job searching?
+“Chromium automation needs a persistent process and browser lifecycle management. A PHP-only shared host is not enough for that worker. Keeping it behind an authenticated gateway also avoids exposing worker capabilities and provider secrets directly to the browser.”
+
+Q16. Does it search every listed portal perfectly?
+“The registry includes all 26 requested sources, and the worker can attempt them and record outcomes. Access restrictions, changed pages, missing descriptions and indexing limitations mean results may be partial. I would report attempted, readable and failed sources separately.”
+
+Q17. Can it automatically apply everywhere?
+“No. There is preparation and guarded automation infrastructure, but all live submission adapters are not enabled or certified. Website login, required answers, CAPTCHA and confirmation handling need portal-specific validation. I would not demonstrate a fictional candidate by submitting a real application.”
+
+Q18. How do you avoid AI inventing resume experience?
+“The preparation flow selects evidence from the original resume and preserves the original. It should never invent qualifications, employers, authorization or answers. A readable fetched job description is required; an AI search snippet should not be treated as the job description.”
+
+Q19. How are API keys protected?
+“Provider keys belong in private server configuration, never in React bundles, source control, logs or screenshots. The worker uses private environment configuration. Any exposed key should be rotated, and permissions and retention should be reviewed.”
+
+Q20. How do you test without changing production records?
+“Use synthetic fixtures and isolated databases for mutation tests, pure policy tests where possible, and read-only transactions for schema and integrity inspection. External email and application submission require controlled test environments and explicit recipients.”
+
+Q21. What did the latest audit actually verify?
+“118 PHP files passed syntax checks; 52 of 54 frontend suites passed, with 232 passing tests and one failing test, plus a suite-loading problem. The 22 worker tests and isolated gateway checks passed. The local database inventory covered 80 tables and 13 aggregate checks. These are concrete local results, not exhaustive production certification.”
+
+Q22. What issues remain?
+“The most important source finding is a hardcoded JWT signing configuration and optional expiry validation. There are also six unmatched employee references to reconcile, a browser-readable token design to evaluate, production API configuration to confirm and failing frontend checks. I would prioritize these rather than claim the system has no errors.”
+
+Q23. How would you improve performance?
+“I would first measure API latency, slow queries, bundle size and rendering behavior. Then consider pagination, query indexes supported by actual query plans, request deduplication and component splitting. I would not promise a percentage improvement without before-and-after measurements.”
+
+Q24. How would you scale it?
+“First separate stateless API serving from durable database and file storage, run automation workers with a durable queue, and define retry and idempotency policies. Those are proposed improvements; I would not say this project already runs a distributed queue or clustered production architecture.”
+
+Q25. What is your strongest engineering lesson?
+“A feature is complete only when permissions, error states, time boundaries, data consistency and deployment behavior are considered together. A polished screen is useful, but it does not replace correct server enforcement or verification.”
+
+DEMONSTRATION PLAN — FIVE TO SEVEN MINUTES
+1. Use a prepared synthetic account and sanitized records. Start at login and show profile-first entry.
+2. Explain the role and show only resources that account is permitted to access.
+3. Open a project and an issue detail page; explain record scope and assignment.
+4. Show a candidate work session and explain the nine-hour server policy without waiting nine hours.
+5. Show a draft timesheet and its review workflow using fixture data.
+6. Open chat and point out Today/Yesterday/date groups and loaded-history search.
+7. For Job Agent, use the fictional resume and demo mode; explain source outcomes and preparation limits. Do not submit a real job application.
+8. Close with one verified result and one honest improvement priority.
+
+A STAR STORY TEMPLATE
+Situation: “[Actual workflow] was causing [observed problem].”
+Task: “I was responsible for [specific responsibility].”
+Action: “I traced [UI/API/data path], addressed [root cause], and added [relevant checks].”
+Result: “The verified result was [specific observed behavior or test result].”
+Reflection: “The remaining limitation is [truthful boundary], and the next step is [concrete improvement].”
+
+POSSIBLE EXAMPLE — ONLY IF IT MATCHES YOUR WORK
+“Candidates could leave work sessions open for days after missing clock-out. I addressed that by moving the cutoff into a server policy, recording the exact nine-hour UTC boundary and adding scheduled and request-time reconciliation. Administrative corrections require permission and a reason, while approved timesheets remain protected. The important lesson was that a browser timer alone cannot enforce an attendance policy.”
+
+WORDS TO AVOID WITHOUT EVIDENCE
+“100% secure”, “no bugs”, “all portals work perfectly”, “fully automatic applications everywhere”, “real-time WebSockets”, “millions of users”, “microservices”, “zero downtime”, “AI never makes mistakes”, or numerical business savings without measurement.
+
+GOOD CLOSING SENTENCE
+“The value of the project is that it connects recruiting, self service and candidate workplace activity through a shared authorization model. I can explain one complete workflow from the screen to the API and database, show how it was tested, and identify what still needs improvement.”
