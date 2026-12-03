@@ -6,7 +6,7 @@ import {feedLinks} from '../browser.mjs';
 import {searchConfig,detailUrl,relevantTitle} from '../search-config.mjs';
 const source={id:'fixture',name:'Test portal',url:'https://jobs.example.test/jobs',hosts:['jobs.example.test']};
 test('all 26 registered portals have search settings and approved landing URLs',()=>{
- const sources=JSON.parse(fs.readFileSync(new URL('../../../src/features/jobAgent/sources.json',import.meta.url),'utf8'));
+ const bundled=new URL('../sources.json',import.meta.url);const sources=JSON.parse(fs.readFileSync(fs.existsSync(bundled)?bundled:new URL('../../../src/features/jobAgent/sources.json',import.meta.url),'utf8'));
  assert.equal(sources.length,26);assert.equal(new Set(sources.map(s=>s.id)).size,26);
  for(const s of sources){assert.ok(Object.hasOwn(searchConfig,s.id),s.id);assert.ok(s.hosts.includes(new URL(s.url).hostname));}
 });

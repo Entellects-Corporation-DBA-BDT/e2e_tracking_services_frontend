@@ -15,4 +15,7 @@ with ZipFile(out,'w',ZIP_DEFLATED) as archive:
     archive.write(root/'backend/job_agent/routes.php','php/modules/job_agent/routes.php')
     archive.write(root/'backend/job_agent/config.php','php/modules/job_agent/config.php')
     archive.write(root/'docs/job-application-agent.md','SETUP.md')
+    for name in ['e2e-job-agent.service','nginx-location.conf']:
+        archive.write(root/'deploy/job-agent'/name,'deploy/'+name)
+    archive.write(root/'docs/deployments/IONOS_Job_Agent_Deployment.txt','IONOS_DEPLOYMENT.txt')
 print('Created secret-free worker/gateway deployment archive.')

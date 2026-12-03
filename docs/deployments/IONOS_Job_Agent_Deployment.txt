@@ -1,0 +1,91 @@
+E2E JOB APPLICATION AGENT - IONOS DEPLOYMENT
+Deployment date: 3 December 2026 (Asia/Calcutta)
+
+ARCHITECTURE
+Frontend: https://e2e.bedatatech.com
+PHP API: https://e2e.beedatatech.com (existing shared hosting)
+Private authenticated worker gateway: https://e2e.bedatatech.com/job-agent-worker/
+Nginx removes /job-agent-worker/ and forwards to 127.0.0.1:8787.
+React continues to call PHP; no worker token or AI key is sent to the browser.
+No additional domain or SQL migration was added.
+
+CLOUD VPS
+Ubuntu 22.04.5 LTS; 2 GB RAM and existing swap.
+Existing frontend checkout: /root/e2e_tracking_services_frontend
+Existing frontend process: PM2 e2e_tracking on port 3005, preserved.
+New independent worker files: /opt/e2e-job-agent
+New isolated runtime: /opt/e2e-node/current (Node v22.23.5)
+System Node 18 and existing applications were not replaced.
+Service: e2e-job-agent.service, runs as unprivileged e2e-agent.
+Private encrypted data: /var/lib/e2e-job-agent
+Chromium headless shell: /var/cache/e2e-job-agent
+Private worker configuration: /opt/e2e-job-agent/.env (root/e2e-agent, 0640)
+One source at a time: JOB_AGENT_SOURCE_CONCURRENCY=1, to reduce memory use.
+One worker process. Do not share this data directory between worker processes.
+Existing Windows-path worker env in the frontend checkout is not used by this service.
+
+PHP WEB SERVER
+Updated modules/job_agent/routes.php and modules/job_agent/config.php.
+config/job_agent.php points to storage/private/job-agent/.env.
+That env contains only JOB_AGENT_URL and matching JOB_AGENT_TOKEN.
+The private directory denies HTTP access; env permission 0600.
+Document Check uses its independent config/document_check.php and remains configured.
+Existing PHP routing and business database records were preserved.
+
+LOCAL FILES MATCHING THIS DEPLOYMENT
+Worker source: automation/job-agent/
+PHP source: backend/job_agent/
+Service template: deploy/job-agent/e2e-job-agent.service
+Nginx location template: deploy/job-agent/nginx-location.conf
+Standalone portal-registry test supports both checkout and deployment layouts.
+Private server backups, deployed PHP mirrors and verification results:
+.server-audit/ionos-job-agent-20261203/
+Credentials are intentionally omitted from this document and source templates.
+Private .env files and encryption-key backups must never be published.
+
+VERIFICATION
+PHP-to-worker HTTPS status: 200; workerReady=true; aiReady=true; 26 portals registered.
+Unauthenticated PHP status and direct worker status: 401.
+HTTP request for PHP private env: 403.
+Document Check configuration preserved.
+Live search-only test: fictional Alex Morgan resume; Robert Half; Business Analyst
+and AI-supported Data Analyst. Retrieved 38 unique job descriptions and prepared
+10 resume matches. Run reached ready; test run then removed. No applications sent.
+This test verifies one real portal, not live availability of all 26 portals.
+Source errors/blocks must be assessed in Source activity.
+Production worker regression suite: 33 passed, 0 failed (serial run).
+Full output is retained in worker-tests.log in the private audit folder.
+
+OPERATIONS (SSH ON THE VPS)
+sudo systemctl status e2e-job-agent --no-pager
+sudo systemctl restart e2e-job-agent
+sudo systemctl stop e2e-job-agent
+sudo journalctl -u e2e-job-agent -n 80 --no-pager
+sudo nginx -t
+The worker is enabled to start after server reboot.
+After changing the worker env or code, restart e2e-job-agent.
+Do not restart the frontend or global Node services for worker configuration changes.
+
+UPDATES
+Upload changed worker files into /opt/e2e-job-agent, preserving its .env and
+/var/lib/e2e-job-agent. Run npm ci using /opt/e2e-node/current/bin in PATH if the lockfile
+changed. Reinstall Chromium when Playwright changes. Run worker tests, then restart.
+Use serial tests on this small host:
+cd /opt/e2e-job-agent
+sudo -u e2e-agent env PATH=/opt/e2e-node/current/bin:/usr/bin:/bin PLAYWRIGHT_BROWSERS_PATH=/var/cache/e2e-job-agent /opt/e2e-node/current/bin/node --test --test-concurrency=1
+Back up encrypted run data and the encryption key separately. Never regenerate an
+existing encryption key during an update; old runs would become unreadable.
+
+ROLLBACK
+Stop/disable e2e-job-agent if needed. Restore the previous end2end Nginx configuration
+from /root/e2e-job-agent-backups/20261203/end2end.conf, run nginx -t, then reload nginx.
+Restore PHP files from the private local php-before backup if reverting the gateway.
+Do not delete encrypted run data during rollback.
+`
+LIMITATIONS
+Automatic application submission is not activated: no production portal submission
+adapters are enabled. Search and resume preparation work; sites needing login,
+CAPTCHA or unsupported page structures can report Needs attention. Search is bounded,
+not an exhaustive list of every vacancy. An AI-ready status means configuration is
+present; provider billing/quota and portal changes can still affect later runs.
+The server has limited RAM. More concurrent browser work requires additional capacity.

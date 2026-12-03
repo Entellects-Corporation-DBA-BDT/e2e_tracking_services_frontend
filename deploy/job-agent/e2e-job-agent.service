@@ -1,0 +1,22 @@
+[Unit]
+Description=E2E Job Application Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=e2e-agent
+Group=e2e-agent
+WorkingDirectory=/opt/e2e-job-agent
+Environment=PATH=/opt/e2e-node/current/bin:/usr/local/bin:/usr/bin:/bin
+Environment=PLAYWRIGHT_BROWSERS_PATH=/var/cache/e2e-job-agent
+ExecStart=/opt/e2e-node/current/bin/node --env-file=/opt/e2e-job-agent/.env /opt/e2e-job-agent/server.mjs
+Restart=on-failure
+RestartSec=5
+UMask=0077
+PrivateTmp=true
+MemoryHigh=700M
+MemoryMax=1100M
+
+[Install]
+WantedBy=multi-user.target

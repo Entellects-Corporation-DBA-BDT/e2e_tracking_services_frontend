@@ -1,0 +1,3 @@
+<?php
+// Private directory must deny HTTP access. Use the server's real path.
+return ['env_file'=>dirname(__DIR__).'/storage/private/document-check/.env'];
