@@ -17,14 +17,21 @@ const displayValue = (value) => {
   return value;
 };
 
-const statusClass = (value) => String(value || "unknown")
-  .toLowerCase()
-  .replace(/\s+/g, "-")
-  .replace(/[^a-z0-9-]/g, "");
+const statusClass = (value) =>
+  String(value || "unknown")
+    .toLowerCase()
+    .replace(/\s+/g, "-")
+    .replace(/[^a-z0-9-]/g, "");
 
-const renderCell = (column, value) => column.key === "status"
-  ? <span className={`e2e_table_status e2e_table_status_${statusClass(value)}`}><i />{displayValue(value)}</span>
-  : displayValue(value);
+const renderCell = (column, value) =>
+  column.key === "status" ? (
+    <span className={`e2e_table_status e2e_table_status_${statusClass(value)}`}>
+      <i />
+      {displayValue(value)}
+    </span>
+  ) : (
+    displayValue(value)
+  );
 
 function DashboardTable({
   title,
@@ -52,17 +59,11 @@ function DashboardTable({
   const renderSortIcon = (column) => {
     if (!column.sortable) return null;
     if (sort !== column.key) return <FaSort aria-hidden="true" />;
-    return order === "asc"
-      ? <FaSortUp aria-hidden="true" />
-      : <FaSortDown aria-hidden="true" />;
+    return order === "asc" ? <FaSortUp aria-hidden="true" /> : <FaSortDown aria-hidden="true" />;
   };
 
   return (
-    <section
-      id="dashboard-data-table"
-      className="e2e_table_container"
-      aria-busy={loading}
-    >
+    <section id="dashboard-data-table" className="e2e_table_container" aria-busy={loading}>
       <div className="e2e_table_header">
         <div>
           <p className="e2e_table_eyebrow">Dashboard data</p>
@@ -100,7 +101,9 @@ function DashboardTable({
             onChange={(event) => onLimitChange(Number(event.target.value))}
           >
             {[10, 20, 50, 100].map((limit) => (
-              <option value={limit} key={limit}>{limit}</option>
+              <option value={limit} key={limit}>
+                {limit}
+              </option>
             ))}
           </select>
         </label>
@@ -126,7 +129,9 @@ function DashboardTable({
                     >
                       {column.label} {renderSortIcon(column)}
                     </button>
-                  ) : column.label}
+                  ) : (
+                    column.label
+                  )}
                 </th>
               ))}
               <th scope="col">Actions</th>
@@ -135,33 +140,51 @@ function DashboardTable({
           <tbody>
             {loading
               ? Array.from({ length: 6 }).map((_, rowIndex) => (
-                <tr className="e2e_skeleton_row" key={rowIndex}>
-                  {Array.from({ length: columns.length + 1 }).map((__, cellIndex) => (
-                    <td key={cellIndex}><span /></td>
-                  ))}
-                </tr>
-              ))
+                  <tr className="e2e_skeleton_row" key={rowIndex}>
+                    {Array.from({ length: columns.length + 1 }).map((__, cellIndex) => (
+                      <td key={cellIndex}>
+                        <span />
+                      </td>
+                    ))}
+                  </tr>
+                ))
               : data.map((row) => (
-                <tr key={row.id}>
-                  {columns.map((column) => (
-                    <td key={column.key}>{column.key === 'candidate' && row.__candidateId
-                      ? <button type='button' className='e2e_candidate_report_link' onClick={() => onCandidateView(row)}>{displayValue(row[column.key])}</button>
-                      : column.key === 'recruiter' && row.__recruiterEmployeeId
-                        ? <button type='button' className='e2e_candidate_report_link' onClick={() => onRecruiterView(row)}>{displayValue(row[column.key])}</button>
-                        : renderCell(column, row[column.key])}</td>
-                  ))}
-                  <td>
-                    <div className="e2e_action_buttons">
-                      <button type="button" className="e2e_view_btn" onClick={() => onView(row)}>
-                        <FaEye aria-hidden="true" /> View
-                      </button>
-                      <button type="button" className="e2e_add_btn" onClick={() => onAdd(row)}>
-                        <FaPlus aria-hidden="true" /> Add
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
+                  <tr key={row.id}>
+                    {columns.map((column) => (
+                      <td key={column.key}>
+                        {column.key === "candidate" && row.__candidateId ? (
+                          <button
+                            type="button"
+                            className="e2e_candidate_report_link"
+                            onClick={() => onCandidateView(row)}
+                          >
+                            {displayValue(row[column.key])}
+                          </button>
+                        ) : column.key === "recruiter" && row.__recruiterEmployeeId ? (
+                          <button
+                            type="button"
+                            className="e2e_candidate_report_link"
+                            onClick={() => onRecruiterView(row)}
+                          >
+                            {displayValue(row[column.key])}
+                          </button>
+                        ) : (
+                          renderCell(column, row[column.key])
+                        )}
+                      </td>
+                    ))}
+                    <td>
+                      <div className="e2e_action_buttons">
+                        <button type="button" className="e2e_view_btn" onClick={() => onView(row)}>
+                          <FaEye aria-hidden="true" /> View
+                        </button>
+                        <button type="button" className="e2e_add_btn" onClick={() => onAdd(row)}>
+                          <FaPlus aria-hidden="true" /> Add
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
           </tbody>
         </table>
       </div>
@@ -171,7 +194,9 @@ function DashboardTable({
           <div className="e2e_state_illustration">!</div>
           <h4>Unable to load data.</h4>
           <p>Please try again.</p>
-          <button type="button" onClick={onRefresh}>Try again</button>
+          <button type="button" onClick={onRefresh}>
+            Try again
+          </button>
         </div>
       )}
 

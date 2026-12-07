@@ -91,10 +91,11 @@
   inset: 0 !important;
   display: grid !important;
   place-items: center !important;
-  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)) !important;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)) !important;
   overflow: auto !important;
   overscroll-behavior: contain;
-  background: rgba(15, 23, 42, .68);
+  background: rgba(15, 23, 42, 0.68);
   backdrop-filter: blur(5px);
 }
 

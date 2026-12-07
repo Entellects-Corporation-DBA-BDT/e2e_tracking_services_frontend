@@ -1,190 +1,188 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap");
 
-*{
-  box-sizing:border-box;
-  font-family:'Outfit',sans-serif;
+* {
+  box-sizing: border-box;
+  font-family: "Outfit", sans-serif;
 }
 
-.trainingentryform_overlay{
-  position:fixed;
-  inset:0;
-  background:rgba(15,23,42,.55);
-  backdrop-filter:blur(6px);
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  z-index:9999;
-  padding:20px;
+.trainingentryform_overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 20px;
 }
 
-.trainingentryform_modal{
-  width:75%;
-  max-width:950px;
-  height:85vh;
-  overflow-y:auto;
-  background:#fff;
-  border-radius:18px;
-  box-shadow:0 25px 70px rgba(0,0,0,.18);
+.trainingentryform_modal {
+  width: 75%;
+  max-width: 950px;
+  height: 85vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.18);
 }
 
-.trainingentryform_header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:18px 25px;
-  border-bottom:1px solid #edf2f7;
-  background:#fff;
-  position:sticky;
-  top:0;
-  z-index:10;
+.trainingentryform_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 25px;
+  border-bottom: 1px solid #edf2f7;
+  background: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
-.trainingentryform_title{
-  font-size:24px;
-  font-weight:700;
-  color:#111827;
+.trainingentryform_title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111827;
 }
 
-.trainingentryform_close_button{
-  width:40px;
-  height:40px;
-  border:none;
-  border-radius:50%;
-  background:#f3f4f6;
-  cursor:pointer;
+.trainingentryform_close_button {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: #f3f4f6;
+  cursor: pointer;
 }
 
-.trainingentryform_close_button:hover{
-  background:#ef4444;
-  color:#fff;
+.trainingentryform_close_button:hover {
+  background: #ef4444;
+  color: #fff;
 }
 
-.trainingentryform_grid{
-  padding:25px;
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
+.trainingentryform_grid {
+  padding: 25px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
 }
 
-.trainingentryform_field{
-  display:flex;
-  flex-direction:column;
+.trainingentryform_field {
+  display: flex;
+  flex-direction: column;
 }
 
-.trainingentryform_label{
-  margin-bottom:8px;
-  font-size:14px;
-  font-weight:600;
-  color:#374151;
+.trainingentryform_label {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
 }
 
 .trainingentryform_input,
-.trainingentryform_select{
-  height:44px;
-  border:1px solid #dbe2ea;
-  border-radius:10px;
-  padding:0 12px;
-  background:#fafafa;
+.trainingentryform_select {
+  height: 44px;
+  border: 1px solid #dbe2ea;
+  border-radius: 10px;
+  padding: 0 12px;
+  background: #fafafa;
 }
 
 .trainingentryform_input:focus,
-.trainingentryform_select:focus{
-  outline:none;
-  border-color:#2563eb;
-  box-shadow:0 0 0 4px rgba(37,99,235,.08);
+.trainingentryform_select:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08);
 }
 
-.trainingentryform_remarks_wrapper{
-  padding:0 25px 20px;
+.trainingentryform_remarks_wrapper {
+  padding: 0 25px 20px;
 }
 
-.trainingentryform_textarea{
-  width:100%;
-  height:120px;
-  border:1px solid #dbe2ea;
-  border-radius:10px;
-  padding:12px;
-  resize:none;
+.trainingentryform_textarea {
+  width: 100%;
+  height: 120px;
+  border: 1px solid #dbe2ea;
+  border-radius: 10px;
+  padding: 12px;
+  resize: none;
 }
 
-.trainingentryform_upload_grid{
-  padding:0 25px 25px;
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:16px;
+.trainingentryform_upload_grid {
+  padding: 0 25px 25px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
 }
 
-.trainingentryform_upload_card{
-  border:2px dashed #dbe2ea;
-  border-radius:14px;
-  background:#fafafa;
-  min-height:90px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  transition:.3s;
+.trainingentryform_upload_card {
+  border: 2px dashed #dbe2ea;
+  border-radius: 14px;
+  background: #fafafa;
+  min-height: 90px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.3s;
 }
 
-.trainingentryform_upload_card:hover{
-  border-color:#2563eb;
-  background:#f8fbff;
+.trainingentryform_upload_card:hover {
+  border-color: #2563eb;
+  background: #f8fbff;
 }
 
-.trainingentryform_hidden_input{
-  display:none;
+.trainingentryform_hidden_input {
+  display: none;
 }
 
-.trainingentryform_upload_label{
-  width:100%;
-  height:100%;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  cursor:pointer;
-  color:#2563eb;
-  font-weight:600;
+.trainingentryform_upload_label {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  color: #2563eb;
+  font-weight: 600;
 }
 
-.trainingentryform_footer{
-  display:flex;
-  justify-content:flex-end;
-  gap:12px;
-  padding:20px 25px;
-  border-top:1px solid #edf2f7;
+.trainingentryform_footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 20px 25px;
+  border-top: 1px solid #edf2f7;
 }
 
-.trainingentryform_cancel_button{
-  min-width:120px;
-  height:42px;
-  border:none;
-  border-radius:10px;
-  background:#e5e7eb;
-  cursor:pointer;
+.trainingentryform_cancel_button {
+  min-width: 120px;
+  height: 42px;
+  border: none;
+  border-radius: 10px;
+  background: #e5e7eb;
+  cursor: pointer;
 }
 
-.trainingentryform_save_button{
-  min-width:120px;
-  height:42px;
-  border:none;
-  border-radius:10px;
-  background:#2563eb;
-  color:#fff;
-  cursor:pointer;
+.trainingentryform_save_button {
+  min-width: 120px;
+  height: 42px;
+  border: none;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
 }
 
-@media(max-width:768px){
-
-  .trainingentryform_modal{
-    width:95%;
-    height:92vh;
+@media (max-width: 768px) {
+  .trainingentryform_modal {
+    width: 95%;
+    height: 92vh;
   }
 
-  .trainingentryform_grid{
-    grid-template-columns:1fr;
+  .trainingentryform_grid {
+    grid-template-columns: 1fr;
   }
 
-  .trainingentryform_upload_grid{
-    grid-template-columns:1fr;
+  .trainingentryform_upload_grid {
+    grid-template-columns: 1fr;
   }
-
 }

@@ -26,23 +26,32 @@ const RECORD_CONFIG = {
       {
         title: "Submission Overview",
         fields: [
-          ["date_created", "Submission Date"], ["status", "Status"],
-          ["candidate", "Candidate"], ["technology", "Technology"],
-          ["recruiter", "Recruiter"], ["recruiter_role", "Recruiter Role"],
+          ["date_created", "Submission Date"],
+          ["status", "Status"],
+          ["candidate", "Candidate"],
+          ["technology", "Technology"],
+          ["recruiter", "Recruiter"],
+          ["recruiter_role", "Recruiter Role"],
         ],
       },
       {
         title: "Client and Vendor",
         fields: [
-          ["client", "Client"], ["end_client", "End Client"],
-          ["vendor", "Vendor"], ["vendor_contact", "Vendor Contact"],
+          ["client", "Client"],
+          ["end_client", "End Client"],
+          ["vendor", "Vendor"],
+          ["vendor_contact", "Vendor Contact"],
           ["candidate_location", "Candidate Location"],
           ["employment_location", "Employment Location"],
         ],
       },
       {
         title: "Commercial Details",
-        fields: [["rate", "Rate"], ["bill_rate", "Bill Rate"], ["visa", "Visa"]],
+        fields: [
+          ["rate", "Rate"],
+          ["bill_rate", "Bill Rate"],
+          ["visa", "Visa"],
+        ],
       },
     ],
   },
@@ -55,16 +64,22 @@ const RECORD_CONFIG = {
       {
         title: "Interview Details",
         fields: [
-          ["interview_slot", "Interview Date / Slot"], ["interview_mode", "Interview Type"],
-          ["candidate", "Candidate"], ["status", "Status"],
-          ["technology", "Technology"], ["feedback", "Feedback"],
+          ["interview_slot", "Interview Date / Slot"],
+          ["interview_mode", "Interview Type"],
+          ["candidate", "Candidate"],
+          ["status", "Status"],
+          ["technology", "Technology"],
+          ["feedback", "Feedback"],
         ],
       },
       {
         title: "Client and Coordination",
         fields: [
-          ["client", "Client"], ["end_client", "End Client"], ["vendor", "Vendor"],
-          ["vendor_contact", "Vendor Contact"], ["recruiter", "Recruiter"],
+          ["client", "Client"],
+          ["end_client", "End Client"],
+          ["vendor", "Vendor"],
+          ["vendor_contact", "Vendor Contact"],
+          ["recruiter", "Recruiter"],
           ["candidate_location", "Candidate Location"],
         ],
       },
@@ -79,16 +94,23 @@ const RECORD_CONFIG = {
       {
         title: "Placement Overview",
         fields: [
-          ["date_created", "Placement Date"], ["candidate", "Candidate"],
-          ["status", "Status"], ["technology", "Technology"], ["recruiter", "Recruiter"],
+          ["date_created", "Placement Date"],
+          ["candidate", "Candidate"],
+          ["status", "Status"],
+          ["technology", "Technology"],
+          ["recruiter", "Recruiter"],
         ],
       },
       {
         title: "Engagement Details",
         fields: [
-          ["client", "Client"], ["end_client", "End Client"], ["vendor", "Vendor"],
-          ["candidate_location", "Location"], ["employment_location", "Employment Location"],
-          ["rate", "Rate"], ["bill_rate", "Bill Rate"],
+          ["client", "Client"],
+          ["end_client", "End Client"],
+          ["vendor", "Vendor"],
+          ["candidate_location", "Location"],
+          ["employment_location", "Employment Location"],
+          ["rate", "Rate"],
+          ["bill_rate", "Bill Rate"],
         ],
       },
     ],
@@ -96,16 +118,23 @@ const RECORD_CONFIG = {
 };
 
 const FIELD_ICONS = {
-  candidate: <FaUserTie />, recruiter: <FaUserTie />,
-  email: <FaEnvelope />, phone: <FaPhone />,
-  date_created: <FaCalendarAlt />, interview_slot: <FaCalendarAlt />,
-  candidate_location: <FaMapMarkerAlt />, current_location: <FaMapMarkerAlt />,
-  employment_location: <FaMapMarkerAlt />, technology: <FaBriefcase />,
+  candidate: <FaUserTie />,
+  recruiter: <FaUserTie />,
+  email: <FaEnvelope />,
+  phone: <FaPhone />,
+  date_created: <FaCalendarAlt />,
+  interview_slot: <FaCalendarAlt />,
+  candidate_location: <FaMapMarkerAlt />,
+  current_location: <FaMapMarkerAlt />,
+  employment_location: <FaMapMarkerAlt />,
+  technology: <FaBriefcase />,
 };
 
 const DOCUMENTS = [
-  ["resume_path", "Resume"], ["r2r_path", "Right to Represent"],
-  ["driving_path", "Driving Document"], ["visa_path", "Visa Document"],
+  ["resume_path", "Resume"],
+  ["r2r_path", "Right to Represent"],
+  ["driving_path", "Driving Document"],
+  ["visa_path", "Visa Document"],
   ["msc_path", "MSC Document"],
 ];
 
@@ -137,8 +166,8 @@ function DashboardRecordView() {
       setRecord(response.data);
     } catch (requestError) {
       setError(
-        requestError?.response?.data?.message
-        || "This record could not be loaded. Please try again."
+        requestError?.response?.data?.message ||
+          "This record could not be loaded. Please try again."
       );
     } finally {
       setLoading(false);
@@ -151,10 +180,7 @@ function DashboardRecordView() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [recordType, recordId]);
 
-  const documents = useMemo(
-    () => DOCUMENTS.filter(([key]) => record?.[key]),
-    [record]
-  );
+  const documents = useMemo(() => DOCUMENTS.filter(([key]) => record?.[key]), [record]);
 
   if (["active_candidates", "active-candidates"].includes(recordType)) {
     return <Navigate to={`/dashboard/candidates/${recordId}`} replace />;
@@ -164,7 +190,9 @@ function DashboardRecordView() {
     return (
       <div className="e2e_record_state">
         <h2>Unknown record type</h2>
-        <button type="button" onClick={() => navigate("/dashboard")}>Return to Dashboard</button>
+        <button type="button" onClick={() => navigate("/dashboard")}>
+          Return to Dashboard
+        </button>
       </div>
     );
   }
@@ -189,7 +217,9 @@ function DashboardRecordView() {
           <button type="button" onClick={() => navigate("/dashboard")}>
             <FaArrowLeft /> Back to Dashboard
           </button>
-          <button type="button" onClick={loadRecord}><FaRedo /> Try Again</button>
+          <button type="button" onClick={loadRecord}>
+            <FaRedo /> Try Again
+          </button>
         </span>
       </div>
     );
@@ -202,9 +232,13 @@ function DashboardRecordView() {
       </button>
 
       <header className="e2e_record_hero">
-        <div className="e2e_record_avatar"><FaUserTie /></div>
+        <div className="e2e_record_avatar">
+          <FaUserTie />
+        </div>
         <div>
-          <p>{config.singular} #{record.id}</p>
+          <p>
+            {config.singular} #{record.id}
+          </p>
           <h1>{readable(record.candidate)}</h1>
           <span>
             {readable(record.technology)}
@@ -218,26 +252,37 @@ function DashboardRecordView() {
 
       <nav className="e2e_record_quick_nav" aria-label="Record sections">
         {record.candidate_id && (
-          <Link to={`/dashboard/candidates/${record.candidate_id}`}>
-            Open Candidate Profile
-          </Link>
+          <Link to={`/dashboard/candidates/${record.candidate_id}`}>Open Candidate Profile</Link>
         )}
         {config.sections.map((section, index) => (
-          <a href={`#record-section-${index}`} key={section.title}>{section.title}</a>
+          <a href={`#record-section-${index}`} key={section.title}>
+            {section.title}
+          </a>
         ))}
-        {(documents.length > 0 || record.remarks) && <a href="#record-supporting">Supporting Information</a>}
+        {(documents.length > 0 || record.remarks) && (
+          <a href="#record-supporting">Supporting Information</a>
+        )}
       </nav>
 
       {config.sections.map((section, sectionIndex) => (
-        <section className="e2e_record_card" id={`record-section-${sectionIndex}`} key={section.title}>
+        <section
+          className="e2e_record_card"
+          id={`record-section-${sectionIndex}`}
+          key={section.title}
+        >
           <div className="e2e_record_card_title">
             <FaBriefcase />
-            <div><h2>{section.title}</h2><p>Key information for this {config.singular.toLowerCase()}.</p></div>
+            <div>
+              <h2>{section.title}</h2>
+              <p>Key information for this {config.singular.toLowerCase()}.</p>
+            </div>
           </div>
           <dl className="e2e_record_grid">
             {section.fields.map(([key, label]) => (
               <div className="e2e_record_field" key={key}>
-                <dt>{FIELD_ICONS[key]} {label}</dt>
+                <dt>
+                  {FIELD_ICONS[key]} {label}
+                </dt>
                 <dd>{readable(record[key])}</dd>
               </div>
             ))}
@@ -249,17 +294,38 @@ function DashboardRecordView() {
         <section className="e2e_record_card" id="record-supporting">
           <div className="e2e_record_card_title">
             <FaFileAlt />
-            <div><h2>Supporting Information</h2><p>Notes and documents linked to this record.</p></div>
+            <div>
+              <h2>Supporting Information</h2>
+              <p>Notes and documents linked to this record.</p>
+            </div>
           </div>
-          {record.remarks && <div className="e2e_record_notes"><strong>Remarks</strong><p>{record.remarks}</p></div>}
+          {record.remarks && (
+            <div className="e2e_record_notes">
+              <strong>Remarks</strong>
+              <p>{record.remarks}</p>
+            </div>
+          )}
           {record.feedback && recordType !== "interviews" && (
-            <div className="e2e_record_notes"><strong>Feedback</strong><p>{record.feedback}</p></div>
+            <div className="e2e_record_notes">
+              <strong>Feedback</strong>
+              <p>{record.feedback}</p>
+            </div>
           )}
           {documents.length > 0 && (
             <div className="e2e_record_documents">
               {documents.map(([key, label]) => (
-                <Link to={documentUrl(record[key])} target="_blank" rel="noopener noreferrer" key={key}>
-                  <FaFileAlt /><span><strong>{label}</strong><small>Open document</small></span><FaExternalLinkAlt />
+                <Link
+                  to={documentUrl(record[key])}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  key={key}
+                >
+                  <FaFileAlt />
+                  <span>
+                    <strong>{label}</strong>
+                    <small>Open document</small>
+                  </span>
+                  <FaExternalLinkAlt />
                 </Link>
               ))}
             </div>

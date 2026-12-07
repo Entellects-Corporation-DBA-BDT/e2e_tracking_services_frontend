@@ -46,23 +46,13 @@ function BenchSales() {
         setTableLoading(true);
       }
 
-      const response = await getBenchSalesData(
-        currentPage,
-        entries,
-        debouncedSearch,
-        dateFilters
-      );
+      const response = await getBenchSalesData(currentPage, entries, debouncedSearch, dateFilters);
 
       setTableData(response.data || []);
 
-      setTotalPages(
-        response.total_pages || 1
-      );
+      setTotalPages(response.total_pages || 1);
     } catch (error) {
-      console.error(
-        "Error fetching candidates:",
-        error
-      );
+      console.error("Error fetching candidates:", error);
     } finally {
       setInitialLoading(false);
       setTableLoading(false);
@@ -89,12 +79,7 @@ function BenchSales() {
 
   useEffect(() => {
     fetchCandidates();
-  }, [
-    currentPage,
-    entries,
-    debouncedSearch,
-    dateFilters,
-  ]);
+  }, [currentPage, entries, debouncedSearch, dateFilters]);
 
   const exportReport = async () => {
     setExporting(true);
@@ -109,25 +94,30 @@ function BenchSales() {
   };
 
   if (initialLoading) {
-    return <Loader  fullPage />;
+    return <Loader fullPage />;
   }
 
   return (
-
     <div className="e2e_recruiting_page">
       <div className="e2e_recruiting_top">
         <div className="e2e_recruiting_left">
-          <h2>BenchSales Application List <button type="button" className="performance-arrow-button" onClick={() => navigate("/dashboard/bench-sales/performance")} aria-label="Open Bench Sales performance" title="Bench Sales performance"><FaArrowRight /></button></h2>
+          <h2>
+            BenchSales Application List{" "}
+            <button
+              type="button"
+              className="performance-arrow-button"
+              onClick={() => navigate("/dashboard/bench-sales/performance")}
+              aria-label="Open Bench Sales performance"
+              title="Bench Sales performance"
+            >
+              <FaArrowRight />
+            </button>
+          </h2>
           <div className="e2e_recruiting_heading_line"></div>
         </div>
 
         <div className="e2e_recruiting_right">
-          <button
-            className="e2e_recruiting_add_btn"
-            onClick={() =>
-              setOpenForm("bench")
-            }
-          >
+          <button className="e2e_recruiting_add_btn" onClick={() => setOpenForm("bench")}>
             + Add New
           </button>
         </div>
@@ -135,10 +125,19 @@ function BenchSales() {
       <ApplicationListControls
         period={datePeriod}
         dates={dateFilters}
-        onPeriodChange={(value) => { setDatePeriod(value); setCurrentPage(1); }}
-        onDatesChange={(value) => { setDateFilters(value); setCurrentPage(1); }}
+        onPeriodChange={(value) => {
+          setDatePeriod(value);
+          setCurrentPage(1);
+        }}
+        onDatesChange={(value) => {
+          setDateFilters(value);
+          setCurrentPage(1);
+        }}
         search={searchTerm}
-        onSearchChange={(value) => { setSearchTerm(value); setCurrentPage(1); }}
+        onSearchChange={(value) => {
+          setSearchTerm(value);
+          setCurrentPage(1);
+        }}
         onExport={exportReport}
         exporting={exporting}
       />
@@ -179,68 +178,111 @@ function BenchSales() {
                 };
 
                 return (
-                <tr
-                  key={item.id}
-                  className={`e2e_benchsales_row ${process.className === "placed" ? "e2e_benchsales_row_placed" : ""}`}
-                >
-                  <td className="e2e_benchsales_td_id">{(currentPage - 1) * entries + index + 1} </td>
-                  <td className="e2e_benchsales_td_candidate">
-                    <div className="e2e_benchsales_details">
-                      <p>Name : {item.candidate_id ? <button type="button" className="e2e_benchsales_record_link" onClick={() => navigate("/dashboard/candidates/" + item.candidate_id + "#reports")}>{item.candidate_name}</button> : <strong>{item.candidate_name}</strong>}</p>
-                      <p>Technology :<strong>{item.role}</strong></p>
-                    </div>
-                  </td>
-                  <td className="e2e_benchsales_td_submission">{convertDate(item.date_created)}</td>
-                  <td
-                    className="e2e_benchsales_td_submission"
-                    style={{
-                      color:
-                        Number(loginUserId) === Number(item.employee_id)
-                          ? "#16a34a"
-                          : "#1f1e1e",
-                      fontWeight:
-                        Number(loginUserId) === Number(item.employee_id)
-                          ? "600"
-                          : "400",
-                    }}
+                  <tr
+                    key={item.id}
+                    className={`e2e_benchsales_row ${process.className === "placed" ? "e2e_benchsales_row_placed" : ""}`}
                   >
-                    <button type="button" className="e2e_benchsales_record_link" onClick={() => navigate("/dashboard/employee-status/" + item.employee_id + "#profile-performance")}>{item.employee_name}</button>
-                  </td>
-
-                  <td className="e2e_benchsales_td_poc">{item.poc}</td>
-                  <td className="e2e_benchsales_td_client">{item.client}</td>
-                  <td className="e2e_benchsales_td_process">
-                    <div className="e2e_benchsales_process_content">
-                      <span className={`e2e_benchsales_process_badge e2e_benchsales_process_${process.className}`}>
-                        {process.className === "placed" && <span aria-hidden="true">✓</span>}
-                        {process.label}
-                      </span>
-                      <small className={`e2e_benchsales_process_note ${process.className === "placed" ? "visible" : ""}`}>
-                        {process.className === "placed" ? "Submission placed" : "Status"}
-                      </small>
-                    </div>
-                  </td>
-                  <td className="e2e_benchsales_td_action">
-                    <div className="e2e_benchsales_actions">
-                      <button className="e2e_benchsales_view_btn" onClick={() => {
-                        navigate(`/dashboard/bench-sales/${item.id}`);
-                      }}>View</button>
+                    <td className="e2e_benchsales_td_id">
+                      {(currentPage - 1) * entries + index + 1}{" "}
+                    </td>
+                    <td className="e2e_benchsales_td_candidate">
+                      <div className="e2e_benchsales_details">
+                        <p>
+                          Name :{" "}
+                          {item.candidate_id ? (
+                            <button
+                              type="button"
+                              className="e2e_benchsales_record_link"
+                              onClick={() =>
+                                navigate("/dashboard/candidates/" + item.candidate_id + "#reports")
+                              }
+                            >
+                              {item.candidate_name}
+                            </button>
+                          ) : (
+                            <strong>{item.candidate_name}</strong>
+                          )}
+                        </p>
+                        <p>
+                          Technology :<strong>{item.role}</strong>
+                        </p>
+                      </div>
+                    </td>
+                    <td className="e2e_benchsales_td_submission">
+                      {convertDate(item.date_created)}
+                    </td>
+                    <td
+                      className="e2e_benchsales_td_submission"
+                      style={{
+                        color:
+                          Number(loginUserId) === Number(item.employee_id) ? "#16a34a" : "#1f1e1e",
+                        fontWeight:
+                          Number(loginUserId) === Number(item.employee_id) ? "600" : "400",
+                      }}
+                    >
                       <button
-                        className="e2e_benchsales_edit_btn"
-                        onClick={() => {
-                          setSelectedApplicationId(item.id);
-                          setOpenForm("benchEdit");
-                        }}
+                        type="button"
+                        className="e2e_benchsales_record_link"
+                        onClick={() =>
+                          navigate(
+                            "/dashboard/employee-status/" +
+                              item.employee_id +
+                              "#profile-performance"
+                          )
+                        }
                       >
-                        Edit
+                        {item.employee_name}
                       </button>
-                      <button className="e2e_benchsales_delete_btn" onClick={() => {
-                          setSelectedApplicationId(item.id);
-                          setOpenForm("benchDelete");
-                        }}>Delete</button>
-                    </div>
-                  </td>
-                </tr>
+                    </td>
+
+                    <td className="e2e_benchsales_td_poc">{item.poc}</td>
+                    <td className="e2e_benchsales_td_client">{item.client}</td>
+                    <td className="e2e_benchsales_td_process">
+                      <div className="e2e_benchsales_process_content">
+                        <span
+                          className={`e2e_benchsales_process_badge e2e_benchsales_process_${process.className}`}
+                        >
+                          {process.className === "placed" && <span aria-hidden="true">✓</span>}
+                          {process.label}
+                        </span>
+                        <small
+                          className={`e2e_benchsales_process_note ${process.className === "placed" ? "visible" : ""}`}
+                        >
+                          {process.className === "placed" ? "Submission placed" : "Status"}
+                        </small>
+                      </div>
+                    </td>
+                    <td className="e2e_benchsales_td_action">
+                      <div className="e2e_benchsales_actions">
+                        <button
+                          className="e2e_benchsales_view_btn"
+                          onClick={() => {
+                            navigate(`/dashboard/bench-sales/${item.id}`);
+                          }}
+                        >
+                          View
+                        </button>
+                        <button
+                          className="e2e_benchsales_edit_btn"
+                          onClick={() => {
+                            setSelectedApplicationId(item.id);
+                            setOpenForm("benchEdit");
+                          }}
+                        >
+                          Edit
+                        </button>
+                        <button
+                          className="e2e_benchsales_delete_btn"
+                          onClick={() => {
+                            setSelectedApplicationId(item.id);
+                            setOpenForm("benchDelete");
+                          }}
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
                 );
               })
             ) : (
@@ -260,21 +302,36 @@ function BenchSales() {
         </table>
       </div>
       <div className="application-list-footer">
-        <label className="application-bottom-rows"><select aria-label="Rows per page" value={entries} onChange={(event) => { setEntries(Number(event.target.value)); setCurrentPage(1); }}>{[5, 10, 25, 50, 100].map((value) => <option key={value} value={value}>{value}</option>)}</select></label>
-        <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} />
+        <label className="application-bottom-rows">
+          <select
+            aria-label="Rows per page"
+            value={entries}
+            onChange={(event) => {
+              setEntries(Number(event.target.value));
+              setCurrentPage(1);
+            }}
+          >
+            {[5, 10, 25, 50, 100].map((value) => (
+              <option key={value} value={value}>
+                {value}
+              </option>
+            ))}
+          </select>
+        </label>
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          onPageChange={setCurrentPage}
+        />
       </div>
-      {
-        showPopup && (
-          <NewBenchSalesForm
-            closePopup={() =>
-              setShowPopup(false)
-            }
-          />
-        )
-      }
+      {showPopup && <NewBenchSalesForm closePopup={() => setShowPopup(false)} />}
 
-      <FormView openForm={openForm} setOpenForm={setOpenForm} applicationId={selectedApplicationId} refreshData={fetchCandidates}/>
-
+      <FormView
+        openForm={openForm}
+        setOpenForm={setOpenForm}
+        applicationId={selectedApplicationId}
+        refreshData={fetchCandidates}
+      />
     </div>
   );
 }

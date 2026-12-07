@@ -5,9 +5,11 @@ export function ProtectedRoute({ resource, children }) {
   const { can, loading } = usePermissions();
   const location = useLocation();
   if (loading) return null;
-  return can(resource, "view")
-    ? children
-    : <Navigate to="/forbidden" replace state={{ from: location }} />;
+  return can(resource, "view") ? (
+    children
+  ) : (
+    <Navigate to="/forbidden" replace state={{ from: location }} />
+  );
 }
 
 export function ProtectedMenu({ resource, children }) {

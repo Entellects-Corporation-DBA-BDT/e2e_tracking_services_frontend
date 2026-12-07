@@ -2,7 +2,6 @@
 
 > Current workspace (2 December 2026): Document Check now opens only the state-selected driving-license checker. Front-only, back-only and full review use the imported consistency rules; OCR reading is only a field-entry aid and does not contribute score/error findings. The old package-review implementation is retained in source but is no longer offered on this page.
 
-
 Open Recruiting > Document Check, or the recruiting resource route followed by /document-check. It inherits the Recruiting view permission and E2E session. This is a local document-review aid, not a fake/original classifier, certified identity check, malware scanner or immigration/work-eligibility decision.
 
 ## Local processing and privacy
@@ -21,7 +20,7 @@ Document/reference numbers and birth dates are masked until explicitly revealed.
 
 1. Use HTTPS (localhost is supported for development).
 2. Run npm ci, then npm run build. Existing prestart/prebuild hooks call scripts/sync_document_check_assets.js automatically.
-3. Deploy the complete build output, including document-check/ocr/worker.min.js, document-check/ocr/core/*, document-check/ocr/lang/eng.traineddata.gz and the existing resume-match/pdf.worker.min.mjs.
+3. Deploy the complete build output, including document-check/ocr/worker.min.js, document-check/ocr/core/\*, document-check/ocr/lang/eng.traineddata.gz and the existing resume-match/pdf.worker.min.mjs.
 4. Serve JavaScript as JavaScript, .wasm as application/wasm and .gz model files as binary/gzip files. Do not replace missing asset responses with SPA index.html. Do not add Content-Encoding: gzip to the already compressed language file in a way that causes the browser to transparently decompress it before the OCR loader reads it.
 5. If CSP is configured, allow same-origin workers, model/core fetches and WebAssembly execution as required by your browser/CSP. Previews use blob: images. No CDN is required.
 6. Keep generated OCR assets out of Git; they are generated from pinned dependencies by the hook. Both package.json and package-lock.json must accompany source builds. No separate backend service is installed.
@@ -32,13 +31,11 @@ Document correctness needs issuer/original-record checks. The official CBP site 
 
 11 focused Jest tests passed for validation, dates, field comparison, duplicate detection, masking, preview reveal, cancellation and clearing. The production build passed with only existing unrelated repository warnings. The Chrome check uses synthetic (non-identity) fixtures and actual OCR, confirming image OCR, scanned-PDF OCR, embedded text, self-hosted engine/model loading, masked fields, redacted summary export, mobile fit, dark theme and clearing on reload. Run the optional development helper with node scripts/verify_document_check_browser.js after building; it uses API fixtures and does not upload real identity documents.
 
-
 ## Name-reading improvements
 
 Name reading supports split First/Given and Last/Surname labels, standalone NAME labels without a colon, beneficiary columns on approval paperwork, and licence field codes 1/2. Low-quality scans are retried at rotated orientations and with sparse-text segmentation; the page preview follows the chosen orientation. Licence position-based readings and partial names require explicit manual confirmation. Names are never inferred from filenames or copied from other documents. CBP year/month-name/day dates are supported; printed OMB form expiration dates on I-94/travel records are not treated as the traveller document expiry. Some travel-history layouts do not print a name, so the module explains the missing name instead of inventing one.
 
 The name-reading update passed 18 focused tests. A separate private Chrome run processed four locally supplied PDFs without exporting their text or taking screenshots: names were recognised in the licence, H-1B paperwork and I-94; the travel-history layout had no recognised name and remains subject to document-number/manual checks. Some other fields in low-quality scans still need visual review. Local sample PDFs are excluded from Git and are not included in the React build.
-
 
 ## DocCheckLatest integration (December 2026)
 
@@ -71,7 +68,6 @@ Validation outcome: 41 tests across six focused suites passed. The production bu
 
 The license workspace fits the available application viewport. Its compact header, state/comparison controls and confirmation/actions stay visible while the editable document fields and review findings scroll inside their own panels. Smaller screens use Document fields / Review results tabs; running checks opens the results panel. Reduced-motion settings are respected.
 
-
 ### Pinned document and optional AI preparation (2 December 2026)
 
 The title bar has been removed to free space. After reading an upload, its first-page raster preview appears above the scrollable fields and remains fixed when those fields scroll. Front/back preview controls and Open full size allow comparison with editable values. Local extraction now avoids mistaking document headings or other field labels for a license number and supports labelled feet/inches height values.
@@ -83,7 +79,6 @@ If approved and installed, the checkbox is off by default. Enabling it before an
 Reference: [OpenAI image-input documentation](https://developers.openai.com/api/docs/guides/images-vision). The server implementation is prepared for review; it does not represent completed deployment or a live API verification.
 
 Pinned-preview verification: 12 focused tests passed. The production build completed with warnings. Chrome verified local image/text-PDF/scanned-PDF extraction, unchanged preview position while fields scroll, removal of the title bar, field editing, PDF export, mobile/dark layouts, clearing and legacy package access, with no runtime errors. PHP syntax and offline extraction-helper checks passed. AI installation and live identity-image transfer remain unapproved and were not performed.
-
 
 ### Driving-license-only update and AI status
 

@@ -2,12 +2,7 @@
 
 import axiosInstance from "./axiosInstance";
 
-export const getApplications = async (
-  page = 1,
-  limit = 10,
-  search = "",
-  position
-) => {
+export const getApplications = async (page = 1, limit = 10, search = "", position) => {
   const response = await axiosInstance.get(
     `/application/list?page=${page}&limit=${limit}&search=${search}&position_id=${position}`
   );
@@ -22,9 +17,7 @@ export const getApplications = async (
 */
 
 export const getBenchSalesById = async (id) => {
-  const response = await axiosInstance.get(
-    `/benchsales/${id}`
-  );
+  const response = await axiosInstance.get(`/benchsales/${id}`);
 
   return response.data;
 };
@@ -35,40 +28,26 @@ export const getBenchSalesById = async (id) => {
 |--------------------------------------------------------------------------
 */
 
-export const getBenchSalesData = async (
-  page = 1,
-  limit = 10,
-  search = "",
-  filters = {}
-) => {
-  const response = await axiosInstance.get(
-    "/benchsales/list",
-    { params: { page, limit, search, ...filters } }
-  );
+export const getBenchSalesData = async (page = 1, limit = 10, search = "", filters = {}) => {
+  const response = await axiosInstance.get("/benchsales/list", {
+    params: { page, limit, search, ...filters },
+  });
 
   return response.data;
 };
 
 export const createBenchSalesApplication = async (formData) => {
-  const response = await axiosInstance.post(
-    "/benchsales/create",
-    formData,
-    {
-      headers: {
-        "Content-Type": "multipart/form-data",
-      },
-    }
-  );
+  const response = await axiosInstance.post("/benchsales/create", formData, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+  });
 
   return response.data;
 };
 
-
 export const getDashboardSummary = async (params = {}) => {
-  const response = await axiosInstance.get(
-    "/application/dashboard/summary",
-    { params }
-  );
+  const response = await axiosInstance.get("/application/dashboard/summary", { params });
 
   return response.data?.data ?? response.data;
 };
@@ -104,7 +83,16 @@ export const getWorkforceAnalytics = async (employeeId, period = "this_week", ca
   return response.data?.data ?? response.data;
 };
 
-export const getProfilePerformance = async ({ candidateId, userId, page = 1, limit = 10, relatedId, period, startDate, endDate }) => {
+export const getProfilePerformance = async ({
+  candidateId,
+  userId,
+  page = 1,
+  limit = 10,
+  relatedId,
+  period,
+  startDate,
+  endDate,
+}) => {
   const response = await axiosInstance.get("/dashboard/profile-performance", {
     params: {
       ...(candidateId ? { candidate_id: candidateId } : {}),
@@ -121,7 +109,9 @@ export const getProfilePerformance = async ({ candidateId, userId, page = 1, lim
 };
 
 export const getRecruiterApplications = async (page = 1, limit = 10, search = "", filters = {}) => {
-  const response = await axiosInstance.get("/recruiters/list", { params: { page, limit, search, ...filters } });
+  const response = await axiosInstance.get("/recruiters/list", {
+    params: { page, limit, search, ...filters },
+  });
   return response.data;
 };
 
@@ -146,15 +136,15 @@ export const deleteRecruiterApplication = async (id) => {
 };
 
 export const updateRecruiterApplicationProcess = async (id, processId, details = {}) => {
-  const response = await axiosInstance.put(`/recruiters/process/${id}`, { process_id: processId, ...details });
+  const response = await axiosInstance.put(`/recruiters/process/${id}`, {
+    process_id: processId,
+    ...details,
+  });
   return response.data;
 };
 
 export const getSubmissionAnalytics = async (params = {}) => {
-  const response = await axiosInstance.get(
-    `/application/dashboard/submissions`,
-    { params }
-  );
+  const response = await axiosInstance.get(`/application/dashboard/submissions`, { params });
 
   const payload = response.data;
 
@@ -177,15 +167,11 @@ export const getSubmissionAnalytics = async (params = {}) => {
 };
 
 export const createApplication = async (formData) => {
-  const response = await axiosInstance.post(
-    "/application/create",
-    formData,
-    {
-      headers: {
-        "Content-Type": "multipart/form-data",
-      },
-    }
-  );
+  const response = await axiosInstance.post("/application/create", formData, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+  });
 
   return response.data;
 };
@@ -193,52 +179,36 @@ export const createApplication = async (formData) => {
 export const updateBenchSalesApplication = async (id, data) => {
   console.log("Form Date", Object.fromEntries(data.entries()));
 
-  const response = await axiosInstance.put(
-    `/benchsales/update/${id}`,
-    data,
-    {
-      headers: {
-        "Content-Type": "multipart/form-data",
-      },
-    }
-  );
+  const response = await axiosInstance.put(`/benchsales/update/${id}`, data, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+  });
 
   return response.data;
 };
 
-
 export const deleteBenchSalesApplication = async (id) => {
-  const response = await axiosInstance.delete(
-    `/benchsales/delete/${id}`
-  );
+  const response = await axiosInstance.delete(`/benchsales/delete/${id}`);
 
   return response.data;
 };
 
 export const getPerformanceDashboard = async (params = {}) => {
-  const response = await axiosInstance.get(
-    "/benchsales/dashboard/performance",
-    { params }
-  );
+  const response = await axiosInstance.get("/benchsales/dashboard/performance", { params });
   return response.data;
 };
 
 export const getRecruiterPerformanceDashboard = async (params = {}) => {
-  const response = await axiosInstance.get(
-    "/recruiters/dashboard/performance",
-    { params }
-  );
+  const response = await axiosInstance.get("/recruiters/dashboard/performance", { params });
   return response.data;
 };
 
 export const updateApplicationProcess = async (id, processId, details = {}) => {
-  const response = await axiosInstance.put(
-    `/benchsales/process/${id}`,
-    {
-      process_id: processId,
-      ...details,
-    }
-  );
+  const response = await axiosInstance.put(`/benchsales/process/${id}`, {
+    process_id: processId,
+    ...details,
+  });
 
   return response.data;
 };

@@ -1,6 +1,18 @@
 const ACTIONS = new Set([
-  "view", "create", "edit", "delete", "export", "import", "upload",
-  "download", "approve", "reject", "assign", "manage", "print", "share",
+  "view",
+  "create",
+  "edit",
+  "delete",
+  "export",
+  "import",
+  "upload",
+  "download",
+  "approve",
+  "reject",
+  "assign",
+  "manage",
+  "print",
+  "share",
 ]);
 
 export const PermissionService = {

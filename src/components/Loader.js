@@ -1,5 +1,5 @@
 import React from "react";
-import "./Loader.css"
+import "./Loader.css";
 
 const Loader = () => {
   return (
@@ -8,9 +8,7 @@ const Loader = () => {
         <div className="circle"></div>
       </div>
 
-      <span className="tfm-loader-text">
-        Loading E2E Tracking
-      </span>
+      <span className="tfm-loader-text">Loading E2E Tracking</span>
     </div>
   );
 };

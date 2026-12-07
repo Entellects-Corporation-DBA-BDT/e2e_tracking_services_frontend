@@ -1,10 +1,6 @@
 import { useEffect, useState } from "react";
 import { FiUploadCloud, FiX } from "react-icons/fi";
-import {
-  createPrimeVendor,
-  getPrimeVendorById,
-  updatePrimeVendor,
-} from "../api/primeVendorApi";
+import { createPrimeVendor, getPrimeVendorById, updatePrimeVendor } from "../api/primeVendorApi";
 import "../styles/primevendorform.css";
 
 const EMPTY_VENDOR = {
@@ -51,9 +47,7 @@ function PrimeVendorForm({ closePopup, vendorId = null, mode = "create", refresh
         }
       } catch (requestError) {
         if (active) {
-          setError(
-            requestError?.response?.data?.message || "Prime vendor could not be loaded."
-          );
+          setError(requestError?.response?.data?.message || "Prime vendor could not be loaded.");
         }
       } finally {
         if (active) setLoading(false);
@@ -61,7 +55,9 @@ function PrimeVendorForm({ closePopup, vendorId = null, mode = "create", refresh
     };
 
     fetchVendor();
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [vendorId, isEdit, isView]);
 
   const handleChange = ({ target: { name, value } }) => {
@@ -127,7 +123,12 @@ function PrimeVendorForm({ closePopup, vendorId = null, mode = "create", refresh
             <h2 id="primevendor-form-title">{title}</h2>
             <p>{isView ? "Vendor profile information" : "Enter vendor and recruiter details"}</p>
           </div>
-          <button type="button" className="primevendor_close_btn" onClick={closePopup} aria-label="Close">
+          <button
+            type="button"
+            className="primevendor_close_btn"
+            onClick={closePopup}
+            aria-label="Close"
+          >
             <FiX />
           </button>
         </div>
@@ -139,46 +140,117 @@ function PrimeVendorForm({ closePopup, vendorId = null, mode = "create", refresh
             {error && <div className="primevendor_form_error">{error}</div>}
             <div className="primevendor_form_grid">
               <Field label="Vendor Company *" id="prime-vcompany">
-                <input id="prime-vcompany" name="vcompany" value={formData.vcompany} onChange={handleChange} placeholder="Enter vendor company" required disabled={isView} />
+                <input
+                  id="prime-vcompany"
+                  name="vcompany"
+                  value={formData.vcompany}
+                  onChange={handleChange}
+                  placeholder="Enter vendor company"
+                  required
+                  disabled={isView}
+                />
               </Field>
               <Field label="Recruiter Name" id="prime-rname">
-                <input id="prime-rname" name="rname" value={formData.rname} onChange={handleChange} placeholder="Enter recruiter name" disabled={isView} />
+                <input
+                  id="prime-rname"
+                  name="rname"
+                  value={formData.rname}
+                  onChange={handleChange}
+                  placeholder="Enter recruiter name"
+                  disabled={isView}
+                />
               </Field>
               <Field label="Phone Number" id="prime-phone">
-                <input id="prime-phone" name="phone" type="tel" value={formData.phone} onChange={handleChange} placeholder="Enter phone number" disabled={isView} />
+                <input
+                  id="prime-phone"
+                  name="phone"
+                  type="tel"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  placeholder="Enter phone number"
+                  disabled={isView}
+                />
               </Field>
               <Field label="Email" id="prime-email">
-                <input id="prime-email" name="email" type="email" value={formData.email} onChange={handleChange} placeholder="Enter email address" disabled={isView} />
+                <input
+                  id="prime-email"
+                  name="email"
+                  type="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="Enter email address"
+                  disabled={isView}
+                />
               </Field>
               <Field label="Fax" id="prime-fax">
-                <input id="prime-fax" name="fax" value={formData.fax} onChange={handleChange} placeholder="Enter fax number" disabled={isView} />
+                <input
+                  id="prime-fax"
+                  name="fax"
+                  value={formData.fax}
+                  onChange={handleChange}
+                  placeholder="Enter fax number"
+                  disabled={isView}
+                />
               </Field>
               <Field label="Business Location" id="prime-location">
-                <input id="prime-location" name="blocation" value={formData.blocation} onChange={handleChange} placeholder="Enter business location" disabled={isView} />
+                <input
+                  id="prime-location"
+                  name="blocation"
+                  value={formData.blocation}
+                  onChange={handleChange}
+                  placeholder="Enter business location"
+                  disabled={isView}
+                />
               </Field>
               <Field label="Company Address" id="prime-address" fullWidth>
-                <textarea id="prime-address" name="caddress" rows="3" value={formData.caddress} onChange={handleChange} placeholder="Enter company address" disabled={isView} />
+                <textarea
+                  id="prime-address"
+                  name="caddress"
+                  rows="3"
+                  value={formData.caddress}
+                  onChange={handleChange}
+                  placeholder="Enter company address"
+                  disabled={isView}
+                />
               </Field>
               <Field label="Feedback" id="prime-feedback" fullWidth>
-                <textarea id="prime-feedback" name="feedback" rows="3" value={formData.feedback} onChange={handleChange} placeholder="Enter feedback" disabled={isView} />
+                <textarea
+                  id="prime-feedback"
+                  name="feedback"
+                  rows="3"
+                  value={formData.feedback}
+                  onChange={handleChange}
+                  placeholder="Enter feedback"
+                  disabled={isView}
+                />
               </Field>
             </div>
 
             <div className="primevendor_document_section">
               <label>Documents</label>
-              {formData.documents && <p className="primevendor_existing_document">Current: {formData.documents}</p>}
+              {formData.documents && (
+                <p className="primevendor_existing_document">Current: {formData.documents}</p>
+              )}
               {!isView && (
                 <label className="primevendor_upload" htmlFor="prime-documents">
                   <FiUploadCloud size={24} />
                   <span>{documentFile?.name || "Choose a document"}</span>
-                  <input id="prime-documents" name="documents" type="file" onChange={(event) => setDocumentFile(event.target.files?.[0] || null)} hidden />
+                  <input
+                    id="prime-documents"
+                    name="documents"
+                    type="file"
+                    onChange={(event) => setDocumentFile(event.target.files?.[0] || null)}
+                    hidden
+                  />
                 </label>
               )}
               {isView && !formData.documents && <p>No document available</p>}
             </div>
 
             <div className="primevendor_form_actions">
-              <button type="button" className="primevendor_cancel_btn" onClick={closePopup}>{isView ? "Close" : "Cancel"}</button>
+              <button type="button" className="primevendor_cancel_btn" onClick={closePopup}>
+                {isView ? "Close" : "Cancel"}
+              </button>
               {!isView && (
                 <button type="submit" className="primevendor_save_btn" disabled={saving}>
                   {saving ? "Saving..." : isEdit ? "Update Vendor" : "Save Vendor"}

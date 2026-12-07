@@ -1,351 +1,346 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap");
 
-*{
-  box-sizing:border-box;
-  font-family:'Outfit',sans-serif;
+* {
+  box-sizing: border-box;
+  font-family: "Outfit", sans-serif;
 }
 
 /* OVERLAY */
 
-.joblist_form_overlay{
-  position:fixed;
-  inset:0;
+.joblist_form_overlay {
+  position: fixed;
+  inset: 0;
 
-  background:rgba(15,23,42,.55);
+  background: rgba(15, 23, 42, 0.55);
 
-  backdrop-filter:blur(6px);
+  backdrop-filter: blur(6px);
 
-  display:flex;
-  justify-content:center;
-  align-items:center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
-  z-index:9999;
+  z-index: 9999;
 
-  padding:20px;
+  padding: 20px;
 }
 
 /* MODAL */
 
-.joblist_form_modal{
-  width:70%;
-  max-width:850px;
+.joblist_form_modal {
+  width: 70%;
+  max-width: 850px;
 
-  height:75vh;
+  height: 75vh;
 
-  overflow-y:auto;
+  overflow-y: auto;
 
-  background:#fff;
+  background: #fff;
 
-  border-radius:18px;
+  border-radius: 18px;
 
-  box-shadow:
-  0 25px 70px rgba(0,0,0,.18);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.18);
 
-  animation:joblist_popup_show .25s ease;
+  animation: joblist_popup_show 0.25s ease;
 }
 
 /* HEADER */
 
-.joblist_form_header{
-  display:flex;
+.joblist_form_header {
+  display: flex;
 
-  justify-content:space-between;
+  justify-content: space-between;
 
-  align-items:center;
+  align-items: center;
 
-  padding:18px 25px;
+  padding: 18px 25px;
 
-  border-bottom:1px solid #edf2f7;
+  border-bottom: 1px solid #edf2f7;
 
-  background:#fff;
+  background: #fff;
 
-  position:sticky;
+  position: sticky;
 
-  top:0;
+  top: 0;
 
-  z-index:10;
+  z-index: 10;
 }
 
-.joblist_form_title{
-  font-size:24px;
-  font-weight:700;
-  color:#111827;
+.joblist_form_title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #111827;
 }
 
-.joblist_form_close_btn{
-  width:38px;
-  height:38px;
+.joblist_form_close_btn {
+  width: 38px;
+  height: 38px;
 
-  border:none;
+  border: none;
 
-  border-radius:50%;
+  border-radius: 50%;
 
-  background:#f3f4f6;
+  background: #f3f4f6;
 
-  cursor:pointer;
+  cursor: pointer;
 
-  font-size:18px;
+  font-size: 18px;
 
-  transition:.3s;
+  transition: 0.3s;
 }
 
-.joblist_form_close_btn:hover{
-  background:#ef4444;
-  color:#fff;
+.joblist_form_close_btn:hover {
+  background: #ef4444;
+  color: #fff;
 }
 
 /* GRID */
 
-.joblist_form_grid{
-  padding:22px;
+.joblist_form_grid {
+  padding: 22px;
 
-  display:grid;
+  display: grid;
 
-  grid-template-columns:
-  repeat(3,1fr);
+  grid-template-columns: repeat(3, 1fr);
 
-  gap:18px 22px;
+  gap: 18px 22px;
 }
 
-.joblist_form_group{
-  display:flex;
-  flex-direction:column;
+.joblist_form_group {
+  display: flex;
+  flex-direction: column;
 }
 
-.joblist_form_label{
-  font-size:14px;
-  font-weight:600;
+.joblist_form_label {
+  font-size: 14px;
+  font-weight: 600;
 
-  color:#374151;
+  color: #374151;
 
-  margin-bottom:8px;
+  margin-bottom: 8px;
 }
 
 .joblist_form_input,
-.joblist_form_select{
-  width:100%;
+.joblist_form_select {
+  width: 100%;
 
-  height:42px;
+  height: 42px;
 
-  border:1px solid #dbe2ea;
+  border: 1px solid #dbe2ea;
 
-  border-radius:10px;
+  border-radius: 10px;
 
-  padding:0 12px;
+  padding: 0 12px;
 
-  font-size:14px;
+  font-size: 14px;
 
-  background:#fafafa;
+  background: #fafafa;
 
-  transition:.3s;
+  transition: 0.3s;
 }
 
 .joblist_form_input:focus,
-.joblist_form_select:focus{
-  outline:none;
+.joblist_form_select:focus {
+  outline: none;
 
-  background:#fff;
+  background: #fff;
 
-  border-color:#2563eb;
+  border-color: #2563eb;
 
-  box-shadow:
-  0 0 0 4px rgba(37,99,235,.08);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.08);
 }
 
 /* REMARKS */
 
-.joblist_form_remarks_section{
-  padding:0 22px 20px;
+.joblist_form_remarks_section {
+  padding: 0 22px 20px;
 }
 
-.joblist_form_textarea{
-  width:100%;
+.joblist_form_textarea {
+  width: 100%;
 
-  height:100px;
+  height: 100px;
 
-  border:1px solid #dbe2ea;
+  border: 1px solid #dbe2ea;
 
-  border-radius:10px;
+  border-radius: 10px;
 
-  padding:12px;
+  padding: 12px;
 
-  resize:none;
+  resize: none;
 
-  background:#fafafa;
+  background: #fafafa;
 
-  font-size:14px;
+  font-size: 14px;
 }
 
-.joblist_form_textarea:focus{
-  outline:none;
+.joblist_form_textarea:focus {
+  outline: none;
 
-  background:#fff;
+  background: #fff;
 
-  border-color:#2563eb;
+  border-color: #2563eb;
 }
 
 /* UPLOADS */
 
-.joblist_form_upload_section{
-  padding:0 22px 22px;
+.joblist_form_upload_section {
+  padding: 0 22px 22px;
 
-  display:grid;
+  display: grid;
 
-  grid-template-columns:
-  repeat(2,1fr);
+  grid-template-columns: repeat(2, 1fr);
 
-  gap:16px;
+  gap: 16px;
 }
 
-.joblist_form_upload_card{
-  min-height:80px;
+.joblist_form_upload_card {
+  min-height: 80px;
 
-  border:2px dashed #dbe2ea;
+  border: 2px dashed #dbe2ea;
 
-  border-radius:14px;
+  border-radius: 14px;
 
-  background:#fafafa;
+  background: #fafafa;
 
-  display:flex;
+  display: flex;
 
-  justify-content:center;
+  justify-content: center;
 
-  align-items:center;
+  align-items: center;
 
-  cursor:pointer;
+  cursor: pointer;
 
-  transition:.3s;
+  transition: 0.3s;
 }
 
-.joblist_form_upload_card:hover{
-  border-color:#2563eb;
+.joblist_form_upload_card:hover {
+  border-color: #2563eb;
 
-  background:#f8fbff;
+  background: #f8fbff;
 
-  transform:translateY(-2px);
+  transform: translateY(-2px);
 }
 
-.joblist_form_upload_text{
-  font-size:14px;
+.joblist_form_upload_text {
+  font-size: 14px;
 
-  font-weight:600;
+  font-weight: 600;
 
-  color:#2563eb;
+  color: #2563eb;
 
-  cursor:pointer;
+  cursor: pointer;
 }
 
-.joblist_form_hidden_file{
-  display:none;
+.joblist_form_hidden_file {
+  display: none;
 }
 
 /* BUTTONS */
 
-.joblist_form_button_section{
-  display:flex;
+.joblist_form_button_section {
+  display: flex;
 
-  justify-content:flex-end;
+  justify-content: flex-end;
 
-  gap:12px;
+  gap: 12px;
 
-  padding:18px 22px;
+  padding: 18px 22px;
 
-  border-top:1px solid #edf2f7;
+  border-top: 1px solid #edf2f7;
 
-  background:#fff;
+  background: #fff;
 
-  position:sticky;
+  position: sticky;
 
-  bottom:0;
+  bottom: 0;
 }
 
-.joblist_form_save_btn{
-  min-width:120px;
+.joblist_form_save_btn {
+  min-width: 120px;
 
-  height:42px;
+  height: 42px;
 
-  border:none;
+  border: none;
 
-  border-radius:10px;
+  border-radius: 10px;
 
-  background:#2563eb;
+  background: #2563eb;
 
-  color:#fff;
+  color: #fff;
 
-  font-weight:600;
+  font-weight: 600;
 
-  cursor:pointer;
+  cursor: pointer;
 
-  transition:.3s;
+  transition: 0.3s;
 }
 
-.joblist_form_save_btn:hover{
-  background:#1d4ed8;
+.joblist_form_save_btn:hover {
+  background: #1d4ed8;
 }
 
-.joblist_form_cancel_btn{
-  min-width:120px;
+.joblist_form_cancel_btn {
+  min-width: 120px;
 
-  height:42px;
+  height: 42px;
 
-  border:none;
+  border: none;
 
-  border-radius:10px;
+  border-radius: 10px;
 
-  background:#e5e7eb;
+  background: #e5e7eb;
 
-  color:#111827;
+  color: #111827;
 
-  font-weight:600;
+  font-weight: 600;
 
-  cursor:pointer;
+  cursor: pointer;
 
-  transition:.3s;
+  transition: 0.3s;
 }
 
-.joblist_form_cancel_btn:hover{
-  background:#d1d5db;
+.joblist_form_cancel_btn:hover {
+  background: #d1d5db;
 }
 
 /* SCROLLBAR */
 
-.joblist_form_modal::-webkit-scrollbar{
-  width:8px;
+.joblist_form_modal::-webkit-scrollbar {
+  width: 8px;
 }
 
-.joblist_form_modal::-webkit-scrollbar-thumb{
-  background:#2563eb;
-  border-radius:20px;
+.joblist_form_modal::-webkit-scrollbar-thumb {
+  background: #2563eb;
+  border-radius: 20px;
 }
 
 /* ANIMATION */
 
-@keyframes joblist_popup_show{
-  from{
-    opacity:0;
-    transform:scale(.95);
+@keyframes joblist_popup_show {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
   }
 
-  to{
-    opacity:1;
-    transform:scale(1);
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
 /* MOBILE */
 
-@media(max-width:768px){
-
-  .joblist_form_modal{
-    width:95%;
-    height:90vh;
+@media (max-width: 768px) {
+  .joblist_form_modal {
+    width: 95%;
+    height: 90vh;
   }
 
-  .joblist_form_grid{
-    grid-template-columns:1fr;
+  .joblist_form_grid {
+    grid-template-columns: 1fr;
   }
 
-  .joblist_form_upload_section{
-    grid-template-columns:1fr;
+  .joblist_form_upload_section {
+    grid-template-columns: 1fr;
   }
 }

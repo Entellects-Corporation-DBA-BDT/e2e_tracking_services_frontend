@@ -25,12 +25,13 @@ import { usePermissions } from "../../auth/PermissionContext";
 
 import "../../styles/Dashboard/index.css";
 
-const formatDate = (date) => new Intl.DateTimeFormat("en-CA", {
-  timeZone: "America/New_York",
-  year: "numeric",
-  month: "2-digit",
-  day: "2-digit",
-}).format(date);
+const formatDate = (date) =>
+  new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(date);
 
 const newYorkCalendarDate = () => {
   const value = formatDate(new Date());
@@ -55,15 +56,20 @@ const getPresetDateRange = (filter) => {
   };
 };
 
-
 const TABLES = {
   submissions: {
     title: "Submissions",
     columns: [
-      ["submission_date", "Submission Date"], ["candidate", "Candidate"],
-      ["recruiter", "Recruiter"], ["vendor", "Vendor"], ["client", "Client"],
-      ["technology", "Technology"], ["status", "Status"], ["rate", "Rate"],
-      ["location", "Location"], ["interview_slot", "Interview Slot"],
+      ["submission_date", "Submission Date"],
+      ["candidate", "Candidate"],
+      ["recruiter", "Recruiter"],
+      ["vendor", "Vendor"],
+      ["client", "Client"],
+      ["technology", "Technology"],
+      ["status", "Status"],
+      ["rate", "Rate"],
+      ["location", "Location"],
+      ["interview_slot", "Interview Slot"],
       ["feedback", "Feedback"],
     ],
   },
@@ -71,37 +77,61 @@ const TABLES = {
     endpoint: "active-candidates",
     title: "Active Candidates",
     columns: [
-      ["candidate", "Candidate"], ["technology", "Technology"],
-      ["experience", "Experience"], ["visa", "Visa"],
-      ["current_location", "Current Location"], ["preferred_location", "Preferred Location"],
-      ["recruiter", "Recruiter"], ["availability", "Availability"], ["status", "Status"],
+      ["candidate", "Candidate"],
+      ["technology", "Technology"],
+      ["experience", "Experience"],
+      ["visa", "Visa"],
+      ["current_location", "Current Location"],
+      ["preferred_location", "Preferred Location"],
+      ["recruiter", "Recruiter"],
+      ["availability", "Availability"],
+      ["status", "Status"],
     ],
   },
   interviews: {
     title: "Interviews",
     columns: [
-      ["interview_date", "Interview Date"], ["candidate", "Candidate"],
-      ["client", "Client"], ["vendor", "Vendor"], ["interview_type", "Interview Type"],
-      ["round", "Round"], ["recruiter", "Recruiter"], ["status", "Status"],
+      ["interview_date", "Interview Date"],
+      ["candidate", "Candidate"],
+      ["client", "Client"],
+      ["vendor", "Vendor"],
+      ["interview_type", "Interview Type"],
+      ["round", "Round"],
+      ["recruiter", "Recruiter"],
+      ["status", "Status"],
       ["feedback", "Feedback"],
     ],
   },
   placements: {
     title: "Placements",
     columns: [
-      ["placement_date", "Placement Date"], ["candidate", "Candidate"],
-      ["client", "Client"], ["vendor", "Vendor"], ["recruiter", "Recruiter"],
-      ["location", "Location"], ["rate", "Rate"], ["start_date", "Start Date"],
+      ["placement_date", "Placement Date"],
+      ["candidate", "Candidate"],
+      ["client", "Client"],
+      ["vendor", "Vendor"],
+      ["recruiter", "Recruiter"],
+      ["location", "Location"],
+      ["rate", "Rate"],
+      ["start_date", "Start Date"],
       ["status", "Status"],
     ],
   },
 };
 
-const makeColumns = (columns) => columns.map(([key, label]) => ({
-  key,
-  label,
-  sortable: !["experience", "preferred_location", "availability", "round", "start_date", "interview_slot", "feedback"].includes(key),
-}));
+const makeColumns = (columns) =>
+  columns.map(([key, label]) => ({
+    key,
+    label,
+    sortable: ![
+      "experience",
+      "preferred_location",
+      "availability",
+      "round",
+      "start_date",
+      "interview_slot",
+      "feedback",
+    ].includes(key),
+  }));
 
 function Dashboard() {
   const navigate = useNavigate();
@@ -208,7 +238,11 @@ function Dashboard() {
       setWorkforceLoading(true);
       setWorkforceError("");
       try {
-        const result = await getWorkforceAnalytics(selectedEmployeeId, workforcePeriod, workforceCategory);
+        const result = await getWorkforceAnalytics(
+          selectedEmployeeId,
+          workforcePeriod,
+          workforceCategory
+        );
         if (!active) return;
         setWorkforceAnalytics(result || {});
         setSelectedEmployeeId(
@@ -225,7 +259,9 @@ function Dashboard() {
       }
     };
     loadWorkforceAnalytics();
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [selectedEmployeeId, workforcePeriod, workforceCategory, workforceRefresh, dashboardRefresh]);
 
   useEffect(() => {
@@ -241,7 +277,9 @@ function Dashboard() {
     if (loading || !window.location.hash) return;
     const section = document.querySelector(window.location.hash);
     if (!section) return;
-    window.requestAnimationFrame(() => section.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    window.requestAnimationFrame(() =>
+      section.scrollIntoView({ behavior: "smooth", block: "start" })
+    );
   }, [loading]);
 
   useEffect(() => {
@@ -250,10 +288,7 @@ function Dashboard() {
   }, [tableSearch]);
 
   const selectedTable = TABLES[selectedCard];
-  const tableColumns = useMemo(
-    () => makeColumns(selectedTable.columns),
-    [selectedTable]
-  );
+  const tableColumns = useMemo(() => makeColumns(selectedTable.columns), [selectedTable]);
 
   useEffect(() => {
     const requestId = activeTableRequest.current + 1;
@@ -263,27 +298,27 @@ function Dashboard() {
       setTableLoading(true);
       setTableError(false);
       try {
-        const result = await getDashboardTable(
-          selectedTable.endpoint || selectedCard,
-          {
-            page: tablePage,
-            limit: tableLimit,
-            search: debouncedSearch,
-            sort: tableSort,
-            order: tableOrder,
-            start_date: appliedFilter.startDate,
-            end_date: appliedFilter.endDate,
-            category,
-          }
-        );
+        const result = await getDashboardTable(selectedTable.endpoint || selectedCard, {
+          page: tablePage,
+          limit: tableLimit,
+          search: debouncedSearch,
+          sort: tableSort,
+          order: tableOrder,
+          start_date: appliedFilter.startDate,
+          end_date: appliedFilter.endDate,
+          category,
+        });
         if (activeTableRequest.current !== requestId) return;
-        setTableData((result.data || []).map((row) => ({
-          ...row,
-          __candidateId: selectedCard === 'active_candidates'
-            ? row.id
-            : row.candidate_id || row.candidateId || null,
-          __recruiterEmployeeId: row.recruiter_employee_id || row.recruiterEmployeeId || null,
-        })));
+        setTableData(
+          (result.data || []).map((row) => ({
+            ...row,
+            __candidateId:
+              selectedCard === "active_candidates"
+                ? row.id
+                : row.candidate_id || row.candidateId || null,
+            __recruiterEmployeeId: row.recruiter_employee_id || row.recruiterEmployeeId || null,
+          }))
+        );
         setTableTotal(result.total || 0);
       } catch (error) {
         if (activeTableRequest.current !== requestId) return;
@@ -298,8 +333,16 @@ function Dashboard() {
 
     loadTable();
   }, [
-    selectedCard, selectedTable, tablePage, tableLimit, debouncedSearch,
-    tableSort, tableOrder, appliedFilter, category, tableRefresh,
+    selectedCard,
+    selectedTable,
+    tablePage,
+    tableLimit,
+    debouncedSearch,
+    tableSort,
+    tableOrder,
+    appliedFilter,
+    category,
+    tableRefresh,
   ]);
 
   const handleCardSelect = useCallback((card) => {
@@ -309,9 +352,9 @@ function Dashboard() {
     setTableSearch("");
     setDebouncedSearch("");
     setTableSort(nextTable.columns[0][0]);
-    setTableOrder('desc');
+    setTableOrder("desc");
     window.requestAnimationFrame(() => {
-      document.getElementById('records')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById("records")?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }, []);
 
@@ -319,7 +362,7 @@ function Dashboard() {
     setTablePage(1);
     setTableSort((current) => {
       if (current === column) {
-        setTableOrder((currentOrder) => currentOrder === "asc" ? "desc" : "asc");
+        setTableOrder((currentOrder) => (currentOrder === "asc" ? "desc" : "asc"));
         return current;
       }
       setTableOrder("asc");
@@ -327,59 +370,68 @@ function Dashboard() {
     });
   }, []);
 
-  const handleExport = useCallback(async (format) => {
-    try {
-      const rows = [];
-      const pageSize = 100;
-      let exportPage = 1;
-      let total = 0;
-      do {
-        const result = await getDashboardTable(selectedTable.endpoint || selectedCard, {
-          page: exportPage,
-          limit: pageSize,
-          search: debouncedSearch,
-          sort: tableSort,
-          order: tableOrder,
-          start_date: appliedFilter.startDate,
-          end_date: appliedFilter.endDate,
-          category,
-          export: 1,
-        });
-        rows.push(...(result.data || []));
-        total = result.total || 0;
-        exportPage += 1;
-      } while (rows.length < total);
+  const handleExport = useCallback(
+    async (format) => {
+      try {
+        const rows = [];
+        const pageSize = 100;
+        let exportPage = 1;
+        let total = 0;
+        do {
+          const result = await getDashboardTable(selectedTable.endpoint || selectedCard, {
+            page: exportPage,
+            limit: pageSize,
+            search: debouncedSearch,
+            sort: tableSort,
+            order: tableOrder,
+            start_date: appliedFilter.startDate,
+            end_date: appliedFilter.endDate,
+            category,
+            export: 1,
+          });
+          rows.push(...(result.data || []));
+          total = result.total || 0;
+          exportPage += 1;
+        } while (rows.length < total);
 
-      const escapeCsv = (value) => `"${String(value ?? "").replace(/"/g, '""')}"`;
-      const headers = tableColumns.map((column) => column.label);
-      const values = rows.map((row) => tableColumns.map((column) => row[column.key] ?? ""));
-      let blob;
-      let extension;
+        const escapeCsv = (value) => `"${String(value ?? "").replace(/"/g, '""')}"`;
+        const headers = tableColumns.map((column) => column.label);
+        const values = rows.map((row) => tableColumns.map((column) => row[column.key] ?? ""));
+        let blob;
+        let extension;
 
-      if (format === "excel") {
-        const html = `<table><thead><tr>${headers.map((header) => `<th>${header}</th>`).join("")}</tr></thead><tbody>${values.map((row) => `<tr>${row.map((value) => `<td>${String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
-        blob = new Blob([html], { type: "application/vnd.ms-excel;charset=utf-8" });
-        extension = "xls";
-      } else {
-        const csv = [headers, ...values].map((row) => row.map(escapeCsv).join(",")).join("\r\n");
-        blob = new Blob([`\uFEFF${csv}`], { type: "text/csv;charset=utf-8" });
-        extension = "csv";
+        if (format === "excel") {
+          const html = `<table><thead><tr>${headers.map((header) => `<th>${header}</th>`).join("")}</tr></thead><tbody>${values.map((row) => `<tr>${row.map((value) => `<td>${String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+          blob = new Blob([html], { type: "application/vnd.ms-excel;charset=utf-8" });
+          extension = "xls";
+        } else {
+          const csv = [headers, ...values].map((row) => row.map(escapeCsv).join(",")).join("\r\n");
+          blob = new Blob([`\uFEFF${csv}`], { type: "text/csv;charset=utf-8" });
+          extension = "csv";
+        }
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `${selectedCard}-${formatDate(new Date())}.${extension}`;
+        link.click();
+        URL.revokeObjectURL(url);
+      } catch (error) {
+        console.error(error);
+        setTableError(true);
       }
-
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `${selectedCard}-${formatDate(new Date())}.${extension}`;
-      link.click();
-      URL.revokeObjectURL(url);
-    } catch (error) {
-      console.error(error);
-      setTableError(true);
-    }
-  }, [
-    selectedCard, selectedTable, debouncedSearch, tableSort, tableOrder,
-    appliedFilter, category, tableColumns,
-  ]);
+    },
+    [
+      selectedCard,
+      selectedTable,
+      debouncedSearch,
+      tableSort,
+      tableOrder,
+      appliedFilter,
+      category,
+      tableColumns,
+    ]
+  );
 
   const handleStartDateChange = useCallback((date) => {
     setStartDate(date);
@@ -401,9 +453,9 @@ function Dashboard() {
 
       setAppliedFilter((currentFilter) => {
         if (
-          currentFilter.filter === filter
-          && currentFilter.startDate === dateRange.startDate
-          && currentFilter.endDate === dateRange.endDate
+          currentFilter.filter === filter &&
+          currentFilter.startDate === dateRange.startDate &&
+          currentFilter.endDate === dateRange.endDate
         ) {
           return currentFilter;
         }
@@ -418,9 +470,9 @@ function Dashboard() {
 
     setAppliedFilter((currentFilter) => {
       if (
-        currentFilter.filter === "custom"
-        && currentFilter.startDate === startDate
-        && currentFilter.endDate === endDate
+        currentFilter.filter === "custom" &&
+        currentFilter.startDate === startDate &&
+        currentFilter.endDate === endDate
       ) {
         return currentFilter;
       }
@@ -429,21 +481,17 @@ function Dashboard() {
     });
   }, [startDate, endDate]);
 
-
   return (
     <div className="e2e_dashboard_main_layout">
-
       {/* Sidebar */}
       <Sidebar />
 
       {/* Right Section */}
       <div className="e2e_dashboard_right_section">
-
         <Navbar />
         <ApplicationAssistant />
 
         <div className="e2e_dashboard_scroll_content">
-
           <RelatedResourceNav />
 
           <Routes>
@@ -462,7 +510,7 @@ function Dashboard() {
                   ) : (
                     <>
                       {/* <DocumentExpiryWidget /> */}
-                      <span id='overview' className='dashboard-section-anchor' aria-hidden='true' />
+                      <span id="overview" className="dashboard-section-anchor" aria-hidden="true" />
                       <DashboardCards
                         summary={summary}
                         selectedCard={selectedCard}
@@ -481,7 +529,11 @@ function Dashboard() {
                         onCategoryChange={handleCategoryChange}
                         onApplyDateFilter={handleApplyDateFilter}
                       />
-                      <span id='workforce' className='dashboard-section-anchor' aria-hidden='true' />
+                      <span
+                        id="workforce"
+                        className="dashboard-section-anchor"
+                        aria-hidden="true"
+                      />
                       <WorkforceSubmissionAnalytics
                         data={workforceAnalytics}
                         loading={workforceLoading}
@@ -501,17 +553,23 @@ function Dashboard() {
                         }}
                         onEmployeeSelect={setSelectedEmployeeId}
                         onRetry={() => setWorkforceRefresh((value) => value + 1)}
-                        onSubmissionOpen={(id) =>
-                          navigate(`/dashboard/records/submissions/${id}`)
+                        onSubmissionOpen={(id) => navigate(`/dashboard/records/submissions/${id}`)}
+                        onCandidateOpen={(id) =>
+                          navigate("/dashboard/candidates/" + id + "#reports")
                         }
-                        onCandidateOpen={(id) => navigate("/dashboard/candidates/" + id + "#reports")}
-                        onRecruiterOpen={(id) => navigate("/dashboard/employee-status/" + id + "#profile-performance")}
+                        onRecruiterOpen={(id) =>
+                          navigate("/dashboard/employee-status/" + id + "#profile-performance")
+                        }
                       />
-                      <span id='operations' className='dashboard-section-anchor' aria-hidden='true' />
+                      <span
+                        id="operations"
+                        className="dashboard-section-anchor"
+                        aria-hidden="true"
+                      />
                       <OperationsCommandCenter summary={summary} refreshToken={dashboardRefresh} />
                     </>
                   )}
-                  <span id='records' className='dashboard-section-anchor' aria-hidden='true' />
+                  <span id="records" className="dashboard-section-anchor" aria-hidden="true" />
                   <DashboardTable
                     title={selectedTable.title}
                     columns={tableColumns}
@@ -534,28 +592,37 @@ function Dashboard() {
                     }}
                     onRefresh={() => setTableRefresh((value) => value + 1)}
                     onExport={can(`dashboard_${selectedCard}`, "export") ? handleExport : undefined}
-                    onView={(row) => navigate(
-                      selectedCard === "active_candidates"
-                        ? `/dashboard/candidates/${row.id}`
-                        : `/dashboard/records/${selectedCard}/${row.id}`
-                    )}
-                    onCandidateView={(row) => row.__candidateId && navigate(`/dashboard/candidates/${row.__candidateId}#reports`)}
-                    onRecruiterView={(row) => row.__recruiterEmployeeId && navigate(`/dashboard/employee-status/${row.__recruiterEmployeeId}#profile-performance`)}
-                    onAdd={() => navigate(
-                      selectedCard === "active_candidates"
-                        ? "/dashboard/candidates"
-                        : "/dashboard/bench-sales"
-                    )}
+                    onView={(row) =>
+                      navigate(
+                        selectedCard === "active_candidates"
+                          ? `/dashboard/candidates/${row.id}`
+                          : `/dashboard/records/${selectedCard}/${row.id}`
+                      )
+                    }
+                    onCandidateView={(row) =>
+                      row.__candidateId &&
+                      navigate(`/dashboard/candidates/${row.__candidateId}#reports`)
+                    }
+                    onRecruiterView={(row) =>
+                      row.__recruiterEmployeeId &&
+                      navigate(
+                        `/dashboard/employee-status/${row.__recruiterEmployeeId}#profile-performance`
+                      )
+                    }
+                    onAdd={() =>
+                      navigate(
+                        selectedCard === "active_candidates"
+                          ? "/dashboard/candidates"
+                          : "/dashboard/bench-sales"
+                      )
+                    }
                   />
                 </>
               }
             />
             {dynamicResourceRoutes}
 
-            <Route
-              path="records/:recordType/:recordId"
-              element={<DashboardRecordView />}
-            />
+            <Route path="records/:recordType/:recordId" element={<DashboardRecordView />} />
           </Routes>
         </div>
       </div>

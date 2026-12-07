@@ -1,20 +1,9 @@
 import "../../styles/Dashboard/graphs.css";
 
 import { memo, useMemo } from "react";
-import {
-  ResponsiveContainer,
-  PieChart,
-  Pie,
-  Cell,
-  Tooltip,
-} from "recharts";
+import { ResponsiveContainer, PieChart, Pie, Cell, Tooltip } from "recharts";
 
-import {
-  FaArrowRight,
-  FaLightbulb,
-  FaBullseye,
-  FaCheckCircle,
-} from "react-icons/fa";
+import { FaArrowRight, FaLightbulb, FaBullseye, FaCheckCircle } from "react-icons/fa";
 
 const COLORS = [
   "#4285F4",
@@ -32,7 +21,6 @@ const CATEGORY_COLORS = {
   recruiters: ["#6d4aff", "#8e72ff", "#a998ff", "#5133d6"],
   benchsales: ["#0f9f8f", "#20b8a6", "#50cbbb", "#087f72"],
 };
-
 
 /* =========================
    SKILLS
@@ -60,29 +48,30 @@ function DashboardGraphs({
           ? analytics.submissions
           : EMPTY_ANALYTICS;
 
-  const total = Number(analytics.total) || analyticsData.reduce(
-    (sum, item) => sum + (Number(item.value) || 0),
-    0
-  );
+  const total =
+    Number(analytics.total) ||
+    analyticsData.reduce((sum, item) => sum + (Number(item.value) || 0), 0);
 
   const candidateData = useMemo(
-    () => analyticsData.map((item, index) => {
-      const itemCategory = item.category || "other";
-      const categoryIndex = analyticsData.slice(0, index).filter((entry) => entry.category === itemCategory).length;
-      const palette = CATEGORY_COLORS[itemCategory] || COLORS;
-      return {
-        name: item.label,
-        value: Number(item.value) || 0,
-        category: itemCategory,
-        categoryLabel: item.category_label || "Other",
-        color: palette[categoryIndex % palette.length],
-      };
-    }),
+    () =>
+      analyticsData.map((item, index) => {
+        const itemCategory = item.category || "other";
+        const categoryIndex = analyticsData
+          .slice(0, index)
+          .filter((entry) => entry.category === itemCategory).length;
+        const palette = CATEGORY_COLORS[itemCategory] || COLORS;
+        return {
+          name: item.label,
+          value: Number(item.value) || 0,
+          category: itemCategory,
+          categoryLabel: item.category_label || "Other",
+          color: palette[categoryIndex % palette.length],
+        };
+      }),
     [analyticsData]
   );
 
   return (
-
     <div className="e2e_dashboard_grid">
       {/* =========================
           CANDIDATES OVERVIEW
@@ -101,10 +90,7 @@ function DashboardGraphs({
                   paddingAngle={2}
                 >
                   {candidateData.map((item, index) => (
-                    <Cell
-                      key={index}
-                      fill={item.color}
-                    />
+                    <Cell key={index} fill={item.color} />
                   ))}
                 </Pie>
                 <Tooltip />
@@ -117,16 +103,15 @@ function DashboardGraphs({
           </div>
           <div className="e2e_chart_legend">
             {candidateData.map((item, index) => (
-              <div
-                className="e2e_legend_item"
-                key={index}
-              >
+              <div className="e2e_legend_item" key={index}>
                 <div className="e2e_legend_left">
-                  <span
-                    className="e2e_dot"
-                    style={{ background: item.color }}
-                  ></span>
-                  <p>{item.name}<small className={["e2e_employee_category", item.category].join(" ")}>{item.categoryLabel}</small></p>
+                  <span className="e2e_dot" style={{ background: item.color }}></span>
+                  <p>
+                    {item.name}
+                    <small className={["e2e_employee_category", item.category].join(" ")}>
+                      {item.categoryLabel}
+                    </small>
+                  </p>
                 </div>
                 <span>{item.value}</span>
               </div>
@@ -183,9 +168,19 @@ function DashboardGraphs({
           )}
           <fieldset className="e2e_category_switch">
             <legend>Category</legend>
-            {[["all", "All"], ["recruiters", "Recruiting"], ["benchsales", "Bench Sales"]].map(([value, label]) => (
+            {[
+              ["all", "All"],
+              ["recruiters", "Recruiting"],
+              ["benchsales", "Bench Sales"],
+            ].map(([value, label]) => (
               <label key={value} className={category === value ? "active" : ""}>
-                <input type="radio" name="dashboard-category" value={value} checked={category === value} onChange={(e) => onCategoryChange(e.target.value)} />
+                <input
+                  type="radio"
+                  name="dashboard-category"
+                  value={value}
+                  checked={category === value}
+                  onChange={(e) => onCategoryChange(e.target.value)}
+                />
                 <span>{label}</span>
               </label>
             ))}
@@ -201,25 +196,34 @@ function DashboardGraphs({
             </button>
           )}
         </div>
-
       </div>
       <aside className="e2e_insight_panel" aria-label="Recruiting insight">
-        <div className="e2e_insight_heading"><FaLightbulb /><span>Recruiting Insight</span></div>
+        <div className="e2e_insight_heading">
+          <FaLightbulb />
+          <span>Recruiting Insight</span>
+        </div>
         <blockquote>
-          “Every submission is a new opportunity. Consistency, quality, and timely
-          follow-up turn submissions into successful placements.”
+          “Every submission is a new opportunity. Consistency, quality, and timely follow-up turn
+          submissions into successful placements.”
         </blockquote>
         <p className="e2e_insight_signature">— E2E Tracking Services</p>
         <div className="e2e_focus_list">
-          <h4><FaBullseye /> Focus Today</h4>
-          {["Submit quality candidates", "Follow up on pending interviews", "Update candidate feedback", "Convert interviews into placements"].map((item) => (
-            <p key={item}><FaCheckCircle /> {item}</p>
+          <h4>
+            <FaBullseye /> Focus Today
+          </h4>
+          {[
+            "Submit quality candidates",
+            "Follow up on pending interviews",
+            "Update candidate feedback",
+            "Convert interviews into placements",
+          ].map((item) => (
+            <p key={item}>
+              <FaCheckCircle /> {item}
+            </p>
           ))}
         </div>
       </aside>
-
     </div>
-
   );
 }
 

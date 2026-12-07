@@ -2,15 +2,10 @@ import React, { useEffect, useState } from "react";
 import {
   createBenchSalesApplication,
   getBenchSalesById,
-  updateBenchSalesApplication
+  updateBenchSalesApplication,
 } from "../api/applicationApi.js";
 import { getCandidateData } from "../api/candidateApi.js";
-import {
-  FiCalendar,
-  FiUser,
-  FiMapPin,
-  FiUploadCloud,
-} from "react-icons/fi";
+import { FiCalendar, FiUser, FiMapPin, FiUploadCloud } from "react-icons/fi";
 
 import "./BenchSales.css";
 import "./RecruiterApplicationForm.css";
@@ -72,9 +67,7 @@ const BenchSales = ({ onClose, applicationId, isEdit = false, refreshData }) => 
         setCandidateError("");
         const [candidateResponse, applicationResponse] = await Promise.all([
           getCandidateData(1, 1000, ""),
-          isEdit && applicationId
-            ? getBenchSalesById(applicationId)
-            : Promise.resolve(null),
+          isEdit && applicationId ? getBenchSalesById(applicationId) : Promise.resolve(null),
         ]);
 
         if (!active) return;
@@ -100,9 +93,7 @@ const BenchSales = ({ onClose, applicationId, isEdit = false, refreshData }) => 
       } catch (err) {
         if (active) {
           console.error(err);
-          setCandidateError(
-            err?.response?.data?.message || "Candidates could not be loaded."
-          );
+          setCandidateError(err?.response?.data?.message || "Candidates could not be loaded.");
         }
       } finally {
         if (active) setLoadingCandidates(false);
@@ -116,7 +107,6 @@ const BenchSales = ({ onClose, applicationId, isEdit = false, refreshData }) => 
   }, [applicationId, isEdit, today]);
 
   const handleSubmit = async () => {
-
     if (loading) return; // Prevent multiple clicks
     if (!formData.candidate_id) {
       alert("Please select a candidate.");
@@ -126,7 +116,6 @@ const BenchSales = ({ onClose, applicationId, isEdit = false, refreshData }) => 
     setLoading(true);
 
     try {
-
       const payload = new FormData();
 
       Object.keys(formData).forEach((key) => {
@@ -144,46 +133,31 @@ const BenchSales = ({ onClose, applicationId, isEdit = false, refreshData }) => 
       let response;
 
       if (isEdit) {
-        response = await updateBenchSalesApplication(
-          applicationId,
-          payload
-        );
+        response = await updateBenchSalesApplication(applicationId, payload);
       } else {
         response = await createBenchSalesApplication(payload);
       }
 
       if (response.success) {
-        alert(
-          isEdit
-            ? "Application Updated Successfully"
-            : "Application Created Successfully"
-        );
+        alert(isEdit ? "Application Updated Successfully" : "Application Created Successfully");
 
         refreshData?.();
         onClose?.();
       } else {
         alert(response.message);
       }
-
     } catch (error) {
-
       console.error(error);
 
-      alert(
-        error?.response?.data?.message ||
-        "Operation failed"
-      );
-
+      alert(error?.response?.data?.message || "Operation failed");
     } finally {
       setLoading(false);
     }
   };
 
-
   return (
     // <div className="benchModalOverlay">
     <div className="benchModal recruiter-application-form">
-
       {/* Header */}
       <div className="application-form-heading">
         <div>
@@ -198,8 +172,12 @@ const BenchSales = ({ onClose, applicationId, isEdit = false, refreshData }) => 
           <label>Submission Date</label>
           <div className="application-input-shell">
             <FiCalendar />
-            <input type="date" name="date_created" value={formData.date_created}
-              onChange={handleChange} />
+            <input
+              type="date"
+              name="date_created"
+              value={formData.date_created}
+              onChange={handleChange}
+            />
           </div>
         </div>
 
@@ -233,33 +211,52 @@ const BenchSales = ({ onClose, applicationId, isEdit = false, refreshData }) => 
 
         <div className="application-field">
           <label>Vendor</label>
-          <input type="text" placeholder="Vendor name" name="vendor" value={formData.vendor}
-            onChange={handleChange} />
+          <input
+            type="text"
+            placeholder="Vendor name"
+            name="vendor"
+            value={formData.vendor}
+            onChange={handleChange}
+          />
         </div>
 
         <div className="application-field">
           <label>POC Name</label>
-          <input type="text" placeholder="POC name" name="poc" value={formData.poc}
-            onChange={handleChange} />
+          <input
+            type="text"
+            placeholder="POC name"
+            name="poc"
+            value={formData.poc}
+            onChange={handleChange}
+          />
         </div>
 
         <div className="application-field">
           <label>Feedback</label>
-          <input type="text" placeholder="Feedback" name="feedback" value={formData.feedback}
-            onChange={handleChange} />
+          <input
+            type="text"
+            placeholder="Feedback"
+            name="feedback"
+            value={formData.feedback}
+            onChange={handleChange}
+          />
         </div>
 
         <div className="application-field">
           <label>Client Name</label>
-          <input type="text" placeholder="Client name" name="client" value={formData.client}
-            onChange={handleChange} />
+          <input
+            type="text"
+            placeholder="Client name"
+            name="client"
+            value={formData.client}
+            onChange={handleChange}
+          />
         </div>
 
         <div className="application-field">
           <label>Location Type</label>
 
-          <select name="emp_loc" value={formData.emp_loc}
-            onChange={handleChange}>
+          <select name="emp_loc" value={formData.emp_loc} onChange={handleChange}>
             <option>HYD</option>
             <option>Vizag</option>
           </select>
@@ -267,14 +264,24 @@ const BenchSales = ({ onClose, applicationId, isEdit = false, refreshData }) => 
 
         <div className="application-field">
           <label>Rate / Hour ($)</label>
-          <input type="number" name="rate" placeholder="$ 50" value={formData.rate}
-            onChange={handleChange} />
+          <input
+            type="number"
+            name="rate"
+            placeholder="$ 50"
+            value={formData.rate}
+            onChange={handleChange}
+          />
         </div>
 
         <div className="application-field">
           <label>Role</label>
-          <input type="text" name="role" placeholder="React Developer" value={formData.role}
-            onChange={handleChange} />
+          <input
+            type="text"
+            name="role"
+            placeholder="React Developer"
+            value={formData.role}
+            onChange={handleChange}
+          />
         </div>
 
         <div className="application-field application-full-width">
@@ -301,21 +308,15 @@ const BenchSales = ({ onClose, applicationId, isEdit = false, refreshData }) => 
             onChange={handleChange}
           />
         </div>
-
       </div>
 
       {/* Upload Section */}
       <div className="application-uploads">
-
         <div className="application-upload-card">
           <label htmlFor="resume_file" className="application-upload-label">
             <FiUploadCloud size={28} />
             <h4>Upload Resume</h4>
-            <p>
-              {files.resume_file
-                ? files.resume_file.name
-                : "PDF, DOC, DOCX"}
-            </p>
+            <p>{files.resume_file ? files.resume_file.name : "PDF, DOC, DOCX"}</p>
           </label>
 
           <input
@@ -332,11 +333,7 @@ const BenchSales = ({ onClose, applicationId, isEdit = false, refreshData }) => 
           <label htmlFor="r2r_file" className="application-upload-label">
             <FiUploadCloud size={28} />
             <h4>Upload R2R</h4>
-            <p>
-              {files.r2r_file
-                ? files.r2r_file.name
-                : "PDF, DOC, DOCX"}
-            </p>
+            <p>{files.r2r_file ? files.r2r_file.name : "PDF, DOC, DOCX"}</p>
           </label>
 
           <input
@@ -353,11 +350,7 @@ const BenchSales = ({ onClose, applicationId, isEdit = false, refreshData }) => 
           <label htmlFor="driving_file" className="application-upload-label">
             <FiUploadCloud size={28} />
             <h4>Driving License</h4>
-            <p>
-              {files.driving_file
-                ? files.driving_file.name
-                : "PDF, PNG, JPG"}
-            </p>
+            <p>{files.driving_file ? files.driving_file.name : "PDF, PNG, JPG"}</p>
           </label>
 
           <input
@@ -374,11 +367,7 @@ const BenchSales = ({ onClose, applicationId, isEdit = false, refreshData }) => 
           <label htmlFor="visa_file" className="application-upload-label">
             <FiUploadCloud size={28} />
             <h4>Visa Copy</h4>
-            <p>
-              {files.visa_file
-                ? files.visa_file.name
-                : "PDF, PNG, JPG"}
-            </p>
+            <p>{files.visa_file ? files.visa_file.name : "PDF, PNG, JPG"}</p>
           </label>
 
           <input
@@ -390,16 +379,11 @@ const BenchSales = ({ onClose, applicationId, isEdit = false, refreshData }) => 
             hidden
           />
         </div>
-
       </div>
 
       {/* Footer */}
       <div className="application-form-footer">
-        <button
-          className="application-cancel-button"
-          onClick={onClose}
-          disabled={loading}
-        >
+        <button className="application-cancel-button" onClick={onClose} disabled={loading}>
           Cancel
         </button>
 
@@ -411,8 +395,12 @@ const BenchSales = ({ onClose, applicationId, isEdit = false, refreshData }) => 
           {loading && <span className="btnLoader"></span>}
 
           {loading
-            ? (isEdit ? "Updating..." : "Saving...")
-            : (isEdit ? "Update Application" : "Save Application")}
+            ? isEdit
+              ? "Updating..."
+              : "Saving..."
+            : isEdit
+              ? "Update Application"
+              : "Save Application"}
         </button>
       </div>
     </div>

@@ -4,21 +4,38 @@ E2E Tracking Services is a React single-page application for managing recruiting
 
 ## Contents
 
-- [Features](#features)
-- [Technology](#technology)
-- [Requirements](#requirements)
-- [Local setup](#local-setup)
-- [Application configuration](#application-configuration)
-- [How the application works](#how-the-application-works)
-- [Routes](#routes)
-- [Project structure](#project-structure)
-- [Available commands](#available-commands)
-- [Testing](#testing)
-- [Production build and deployment](#production-build-and-deployment)
-- [Branding, SEO, and link previews](#branding-seo-and-link-previews)
-- [Security and operations](#security-and-operations)
-- [Troubleshooting](#troubleshooting)
-- [Maintenance checklist](#maintenance-checklist)
+- [E2E Tracking Services Frontend](#e2e-tracking-services-frontend)
+  - [Contents](#contents)
+  - [Features](#features)
+  - [Technology](#technology)
+  - [Requirements](#requirements)
+  - [Local setup](#local-setup)
+  - [Application configuration](#application-configuration)
+    - [API base URL](#api-base-url)
+    - [Backend expectations](#backend-expectations)
+  - [How the application works](#how-the-application-works)
+    - [Startup and routing](#startup-and-routing)
+    - [Authentication flow](#authentication-flow)
+    - [Permissions and navigation](#permissions-and-navigation)
+    - [Data access](#data-access)
+  - [Routes](#routes)
+    - [Public routes](#public-routes)
+    - [Protected routes](#protected-routes)
+  - [Project structure](#project-structure)
+  - [Available commands](#available-commands)
+  - [Testing](#testing)
+  - [Production build and deployment](#production-build-and-deployment)
+  - [Branding, SEO, and link previews](#branding-seo-and-link-previews)
+  - [Security and operations](#security-and-operations)
+  - [Troubleshooting](#troubleshooting)
+    - [API requests fail or use the wrong server](#api-requests-fail-or-use-the-wrong-server)
+    - [Login succeeds but the dashboard redirects home](#login-succeeds-but-the-dashboard-redirects-home)
+    - [A sidebar item does not appear](#a-sidebar-item-does-not-appear)
+    - [Refreshing a nested route returns 404](#refreshing-a-nested-route-returns-404)
+    - [Favicon or social preview is outdated](#favicon-or-social-preview-is-outdated)
+    - [Production build fails](#production-build-fails)
+  - [Maintenance checklist](#maintenance-checklist)
+    - [Readable source and deployment scope](#readable-source-and-deployment-scope)
 
 ## Features
 
@@ -36,22 +53,22 @@ E2E Tracking Services is a React single-page application for managing recruiting
 
 ## Technology
 
-| Area | Technology |
-| --- | --- |
-| UI | React 19 |
-| Build tooling | Create React App / `react-scripts` 5 |
-| Routing | React Router 7 |
-| HTTP | Axios |
+| Area                   | Technology                             |
+| ---------------------- | -------------------------------------- |
+| UI                     | React 19                               |
+| Build tooling          | Create React App / `react-scripts` 5   |
+| Routing                | React Router 7                         |
+| HTTP                   | Axios                                  |
 | Authentication storage | `js-cookie` and browser `localStorage` |
-| JWT parsing | `jwt-decode` |
-| Charts | Recharts |
-| Icons | React Icons |
-| Testing | Jest and React Testing Library |
-| Performance reporting | Web Vitals |
+| JWT parsing            | `jwt-decode`                           |
+| Charts                 | Recharts                               |
+| Icons                  | React Icons                            |
+| Testing                | Jest and React Testing Library         |
+| Performance reporting  | Web Vitals                             |
 
 ## Requirements
 
-Install the following before running the project:
+Install the following before runn`ing the project:
 
 - Node.js 20 LTS or another version compatible with `react-scripts` 5
 - npm (included with Node.js)
@@ -185,30 +202,30 @@ Feature API functions live under `src/api/` and use the shared Axios instance. P
 
 ### Public routes
 
-| Route | Purpose |
-| --- | --- |
-| `/` | Home page and login entry point |
-| `/about` | Product/company information |
-| `/contact` | Contact information |
-| `/register` | Registration |
+| Route       | Purpose                         |
+| ----------- | ------------------------------- |
+| `/`         | Home page and login entry point |
+| `/about`    | Product/company information     |
+| `/contact`  | Contact information             |
+| `/register` | Registration                    |
 
 ### Protected routes
 
-| Route | Purpose |
-| --- | --- |
-| `/dashboard` | Summary, analytics, and recent activity |
-| `/dashboard/recruiting` | Recruiting workflow |
-| `/dashboard/bench-sales` | Bench-sales workflow |
-| `/dashboard/hotlist` | Hot-list management |
-| `/dashboard/jobs` | Job management |
-| `/dashboard/jobview/:jobId` | Job details and related workflow |
-| `/dashboard/vendors` | Prime-vendor management |
-| `/dashboard/clients` | Client management |
-| `/dashboard/candidates` | Candidate management |
+| Route                                | Purpose                                       |
+| ------------------------------------ | --------------------------------------------- |
+| `/dashboard`                         | Summary, analytics, and recent activity       |
+| `/dashboard/recruiting`              | Recruiting workflow                           |
+| `/dashboard/bench-sales`             | Bench-sales workflow                          |
+| `/dashboard/hotlist`                 | Hot-list management                           |
+| `/dashboard/jobs`                    | Job management                                |
+| `/dashboard/jobview/:jobId`          | Job details and related workflow              |
+| `/dashboard/vendors`                 | Prime-vendor management                       |
+| `/dashboard/clients`                 | Client management                             |
+| `/dashboard/candidates`              | Candidate management                          |
 | `/dashboard/candidates/:candidateId` | Candidate details and AI-ranked suitable jobs |
-| `/dashboard/training` | Training management |
-| `/dashboard/candidate-onboarding` | Candidate onboarding |
-| `/dashboard/employee-status` | Employee-status reporting |
+| `/dashboard/training`                | Training management                           |
+| `/dashboard/candidate-onboarding`    | Candidate onboarding                          |
+| `/dashboard/employee-status`         | Employee-status reporting                     |
 
 Access to protected feature routes depends on the resource permissions returned by the backend.
 
@@ -236,11 +253,11 @@ Keep new feature code in the matching layer. API communication belongs in `src/a
 
 ## Available commands
 
-| Command | Purpose |
-| --- | --- |
-| `npm start` | Start the development server on port 3000 |
-| `npm test` | Run Jest in interactive watch mode |
-| `npm run build` | Create an optimized production build in `build/` |
+| Command         | Purpose                                                                     |
+| --------------- | --------------------------------------------------------------------------- |
+| `npm start`     | Start the development server on port 3000                                   |
+| `npm test`      | Run Jest in interactive watch mode                                          |
+| `npm run build` | Create an optimized production build in `build/`                            |
 | `npm run eject` | Eject Create React App configuration; irreversible and normally unnecessary |
 
 ## Testing
@@ -372,6 +389,44 @@ Configure the deployment server to fall back to `index.html`. This is required b
 - Run tests separately to distinguish test failures from bundle failures.
 
 ## Maintenance checklist
+
+### Readable source and deployment scope
+
+Run `npm run format` to format JavaScript, JSX, CSS, JSON, HTML, Markdown,
+and maintained PHP files. Run `npm run format:check` to verify their formatting.
+The shared rules live in `.prettierrc.json` and `.editorconfig`. Generated workers,
+OCR libraries, dependency lockfiles, and private audit/staging files are excluded.
+Python maintenance scripts use Black 26.5.1 (`python -m black --line-length 100 scripts`). SQL,
+service definitions, and other configuration files retain their native syntax.
+
+For a **frontend deployment**, run `npm ci` and `npm run build`, then upload
+**only the contents of `build/`** to the frontend web root. Keep the existing
+server-side SPA fallback configuration. Node.js and npm are build tools; the
+frontend host serves the resulting static files. The API remains a separate
+service, and its URLs must match `src/Config/env.js` and the configured environment.
+The prebuild step generates the local PDF worker, OCR assets, and public Resume
+Match configuration needed by the application.
+
+Do not upload the complete project folder. In particular, `node_modules/`,
+`.git/`, `.agents/`, `.server-audit/`, `.backend-staging/`, local `.env` files,
+`scripts/`, and `docs/` are not frontend runtime files.
+
+Keep these source folders in the development checkout:
+
+| Folder | Purpose |
+| --- | --- |
+| `src/`, `public/` | Application source and public assets used by the build |
+| `backend/`, `migrations/` | PHP integration code and database migrations; deploy separately when needed |
+| `automation/job-agent/`, `deploy/job-agent/` | Optional job agent service and hosting configuration |
+| `supabase/` | Resume Match AI service configuration and function source |
+| `scripts/`, `docs/` | Setup, verification, packaging tools, and feature documentation |
+| `.backend-staging/` | Retained backend snapshots with no complete replacement in this checkout; excluded from formatting and deployment |
+| `.server-audit/` | Retained private import inputs, recovery material, and historical verification artifacts; never deploy publicly |
+
+The cleanup removes historical build/test logs, inspected browser screenshots,
+and an empty stylesheet placeholder. It deliberately retains private
+imports and backend snapshots because existing maintenance tools reference them.
+Neither audit nor staging material is required to serve the frontend `build/`.
 
 For each change:
 

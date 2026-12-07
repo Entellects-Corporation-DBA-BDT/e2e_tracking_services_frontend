@@ -107,7 +107,9 @@ function PrimeVendors() {
           }}
         >
           {[5, 10, 25, 50, 100].map((size) => (
-            <option key={size} value={size}>{size}</option>
+            <option key={size} value={size}>
+              {size}
+            </option>
           ))}
         </select>
       </div>
@@ -127,15 +129,25 @@ function PrimeVendors() {
           </thead>
           <tbody className="e2e_prime_table_body">
             {tableLoading ? (
-              <tr><td className="e2e_prime_empty" colSpan="5">Loading...</td></tr>
+              <tr>
+                <td className="e2e_prime_empty" colSpan="5">
+                  Loading...
+                </td>
+              </tr>
             ) : tableData.length ? (
               tableData.map((vendor, index) => (
                 <tr key={vendor.id} className="e2e_prime_table_row">
-                  <td className="e2e_prime_td e2e_prime_td_id">{(currentPage - 1) * entries + index + 1}</td>
+                  <td className="e2e_prime_td e2e_prime_td_id">
+                    {(currentPage - 1) * entries + index + 1}
+                  </td>
                   <td className="e2e_prime_td e2e_prime_td_vendor">
                     <div className="e2e_prime_details">
-                      <p className="e2e_prime_text">Company: <strong>{vendor.vcompany || "—"}</strong></p>
-                      <p className="e2e_prime_text">Location: <strong>{vendor.blocation || "—"}</strong></p>
+                      <p className="e2e_prime_text">
+                        Company: <strong>{vendor.vcompany || "—"}</strong>
+                      </p>
+                      <p className="e2e_prime_text">
+                        Location: <strong>{vendor.blocation || "—"}</strong>
+                      </p>
                     </div>
                   </td>
                   <td className="e2e_prime_td e2e_prime_td_recruiter">{vendor.rname || "—"}</td>
@@ -147,15 +159,31 @@ function PrimeVendors() {
                   </td>
                   <td className="e2e_prime_td e2e_prime_td_action">
                     <div className="e2e_prime_actions">
-                      <button className="viewBtn" onClick={() => navigate(`/dashboard/vendors/${vendor.id}`)}>View</button>
-                      <button className="editBtn" onClick={() => openVendorAction("edit", vendor)}>Edit</button>
-                      <button className="deleteBtn" onClick={() => openVendorAction("delete", vendor)}>Delete</button>
+                      <button
+                        className="viewBtn"
+                        onClick={() => navigate(`/dashboard/vendors/${vendor.id}`)}
+                      >
+                        View
+                      </button>
+                      <button className="editBtn" onClick={() => openVendorAction("edit", vendor)}>
+                        Edit
+                      </button>
+                      <button
+                        className="deleteBtn"
+                        onClick={() => openVendorAction("delete", vendor)}
+                      >
+                        Delete
+                      </button>
                     </div>
                   </td>
                 </tr>
               ))
             ) : (
-              <tr><td className="e2e_prime_empty" colSpan="5">No Records Found</td></tr>
+              <tr>
+                <td className="e2e_prime_empty" colSpan="5">
+                  No Records Found
+                </td>
+              </tr>
             )}
           </tbody>
         </table>
@@ -164,7 +192,12 @@ function PrimeVendors() {
       <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} />
 
       {["create", "edit"].includes(openAction) && (
-        <PrimeVendorForm mode={openAction} vendorId={selectedVendor?.id} closePopup={closeAction} refreshData={fetchVendors} />
+        <PrimeVendorForm
+          mode={openAction}
+          vendorId={selectedVendor?.id}
+          closePopup={closeAction}
+          refreshData={fetchVendors}
+        />
       )}
 
       {openAction === "delete" && (

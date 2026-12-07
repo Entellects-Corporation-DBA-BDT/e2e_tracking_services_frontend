@@ -32,6 +32,7 @@ A metadata-only probe returned HTTP 404 for `ai-assist` during integration. The 
    ```
 
    `supabase/config.toml` sets the JavaScript entrypoint and keeps JWT verification enabled. Use the existing public JWT anon key for this deployment; never expose a service-role key. CLI authentication/deployment access and the server-side provider key were not available to this session, so no live function was deployed or paid AI request made.
+
 3. Refresh InterviewReady AI. Its GET probe should say the AI service is configured. Test a non-sensitive sample before entering candidate content.
 
 Supabase supports JavaScript entrypoints via the function configuration: https://supabase.com/docs/guides/functions/function-configuration . The bundled gateway preserves the original analyze/tailor/questions/feedback/report task schemas and prompts, with request limits, timeout and safer error handling. A public tool can incur provider usage; configure the project's normal usage controls before promoting its link.

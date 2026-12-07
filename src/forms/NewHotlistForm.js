@@ -105,11 +105,7 @@ function NewHotlistForm({ closePopup }) {
             <div className="hotlist_form_group">
               <label className="hotlist_form_label">Relocation</label>
 
-              <select
-                name="relocation"
-                className="hotlist_form_select"
-                onChange={handleChange}
-              >
+              <select name="relocation" className="hotlist_form_select" onChange={handleChange}>
                 <option value="">Select</option>
 
                 <option value="Yes">Yes</option>
@@ -181,11 +177,7 @@ function NewHotlistForm({ closePopup }) {
                 Upload Resume
               </label>
 
-              <input
-                id="resumeFile"
-                type="file"
-                className="hotlist_form_hidden_file"
-              />
+              <input id="resumeFile" type="file" className="hotlist_form_hidden_file" />
             </div>
 
             <div className="hotlist_form_upload_card">
@@ -193,11 +185,7 @@ function NewHotlistForm({ closePopup }) {
                 Upload R2R
               </label>
 
-              <input
-                id="r2rFile"
-                type="file"
-                className="hotlist_form_hidden_file"
-              />
+              <input id="r2rFile" type="file" className="hotlist_form_hidden_file" />
             </div>
 
             <div className="hotlist_form_upload_card">
@@ -205,11 +193,7 @@ function NewHotlistForm({ closePopup }) {
                 Upload Driving License
               </label>
 
-              <input
-                id="licenseFile"
-                type="file"
-                className="hotlist_form_hidden_file"
-              />
+              <input id="licenseFile" type="file" className="hotlist_form_hidden_file" />
             </div>
 
             <div className="hotlist_form_upload_card">
@@ -217,11 +201,7 @@ function NewHotlistForm({ closePopup }) {
                 Upload Visa Copy
               </label>
 
-              <input
-                id="visaFile"
-                type="file"
-                className="hotlist_form_hidden_file"
-              />
+              <input id="visaFile" type="file" className="hotlist_form_hidden_file" />
             </div>
           </div>
 
@@ -230,11 +210,7 @@ function NewHotlistForm({ closePopup }) {
               Save
             </button>
 
-            <button
-              type="button"
-              className="hotlist_form_cancel_btn"
-              onClick={closePopup}
-            >
+            <button type="button" className="hotlist_form_cancel_btn" onClick={closePopup}>
               Cancel
             </button>
           </div>

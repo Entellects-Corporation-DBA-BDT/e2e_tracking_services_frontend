@@ -18,7 +18,11 @@ const RecordDeleteConfirmation = ({ entityName, recordName, onDelete, onClose, r
       await refreshData?.();
       onClose?.();
     } catch (requestError) {
-      setError(requestError?.response?.data?.message || requestError?.message || `Failed to delete ${entityName}.`);
+      setError(
+        requestError?.response?.data?.message ||
+          requestError?.message ||
+          `Failed to delete ${entityName}.`
+      );
     } finally {
       setLoading(false);
     }
@@ -26,13 +30,27 @@ const RecordDeleteConfirmation = ({ entityName, recordName, onDelete, onClose, r
 
   return (
     <div className="delete-modal">
-      <div className="delete-icon"><FiTrash2 /></div>
+      <div className="delete-icon">
+        <FiTrash2 />
+      </div>
       <h2>Delete {entityName}</h2>
-      <p>Are you sure you want to delete <strong>{recordName || `this ${entityName.toLowerCase()}`}</strong>? This action cannot be undone.</p>
-      {error && <div role="alert" className="delete-error">{error}</div>}
+      <p>
+        Are you sure you want to delete{" "}
+        <strong>{recordName || `this ${entityName.toLowerCase()}`}</strong>? This action cannot be
+        undone.
+      </p>
+      {error && (
+        <div role="alert" className="delete-error">
+          {error}
+        </div>
+      )}
       <div className="delete-actions">
-        <button type="button" className="cancel-btn" onClick={onClose} disabled={loading}>Cancel</button>
-        <button type="button" className="delete-btn" onClick={handleDelete} disabled={loading}>{loading ? "Deleting..." : "Delete"}</button>
+        <button type="button" className="cancel-btn" onClick={onClose} disabled={loading}>
+          Cancel
+        </button>
+        <button type="button" className="delete-btn" onClick={handleDelete} disabled={loading}>
+          {loading ? "Deleting..." : "Delete"}
+        </button>
       </div>
     </div>
   );

@@ -1,11 +1,11 @@
-import TeamflowPage from '../../features/teamflow/TeamflowPage';
-import TeamflowProfile from '../../features/teamflow/TeamflowProfile';
-import CandidatePortalManagement from '../../features/teamflow/CandidatePortalManagement';
-import CandidateAttendanceRoute from '../../features/teamflow/CandidateAttendanceRoute';
-import WeeklyTimesheets from '../../features/teamflow/WeeklyTimesheets';
-import TeamflowProjectView from '../../features/teamflow/TeamflowProjectView';
-import TeamflowIssueView from '../../features/teamflow/TeamflowIssueView';
-import Workshop from './Workshop';
+import TeamflowPage from "../../features/teamflow/TeamflowPage";
+import TeamflowProfile from "../../features/teamflow/TeamflowProfile";
+import CandidatePortalManagement from "../../features/teamflow/CandidatePortalManagement";
+import CandidateAttendanceRoute from "../../features/teamflow/CandidateAttendanceRoute";
+import WeeklyTimesheets from "../../features/teamflow/WeeklyTimesheets";
+import TeamflowProjectView from "../../features/teamflow/TeamflowProjectView";
+import TeamflowIssueView from "../../features/teamflow/TeamflowIssueView";
+import Workshop from "./Workshop";
 import { Navigate, Route } from "react-router-dom";
 import { usePermissions } from "../../auth/PermissionContext";
 import Recruiting from "./Recruiting";
@@ -37,10 +37,14 @@ import ChatWorkspace from "../../components/Chat/ChatWorkspace";
 import NotificationsPage from "../../components/Collaboration/NotificationsPage";
 import AdminChat from "../../components/Chat/AdminChat";
 
-
 const PAGE_COMPONENTS = {
   "candidate-access": <CandidatePortalManagement />,
-  ...Object.fromEntries(["candidates","projects","issues","timesheets","reports","attendance"].map(section=>["teamflow-"+section,<TeamflowPage section={section}/>])),
+  ...Object.fromEntries(
+    ["candidates", "projects", "issues", "timesheets", "reports", "attendance"].map((section) => [
+      "teamflow-" + section,
+      <TeamflowPage section={section} />,
+    ])
+  ),
   "teamflow-attendance": <CandidateAttendanceRoute />,
   "teamflow-timesheets": <WeeklyTimesheets />,
   recruiting: <Recruiting />,
@@ -68,12 +72,12 @@ const PAGE_COMPONENTS = {
 };
 
 const DETAIL_COMPONENTS = {
-  "teamflow-projects":[{suffix:":projectId",element:<TeamflowProjectView/>}],
-  "teamflow-issues":[{suffix:":issueId",element:<TeamflowIssueView/>}],
-  "teamflow-candidates":[{suffix:":candidateId/profile",element:<TeamflowProfile/>}],
+  "teamflow-projects": [{ suffix: ":projectId", element: <TeamflowProjectView /> }],
+  "teamflow-issues": [{ suffix: ":issueId", element: <TeamflowIssueView /> }],
+  "teamflow-candidates": [{ suffix: ":candidateId/profile", element: <TeamflowProfile /> }],
   recruiting: [
-    { suffix: "document-check", element: <Navigate to="/ai-tools/document-check" replace/> },
-    { suffix: "resume-match", element: <Navigate to="/ai-tools/resume-match" replace/> },
+    { suffix: "document-check", element: <Navigate to="/ai-tools/document-check" replace /> },
+    { suffix: "resume-match", element: <Navigate to="/ai-tools/resume-match" replace /> },
     { suffix: "performance", element: <RecruiterPerformance module="recruiter" /> },
     { suffix: ":applicationId", element: <ApplicationPageView module="recruiter" /> },
   ],
@@ -93,11 +97,14 @@ const relativePath = (route) => route.replace(/^\/dashboard\/?/, "").replace(/^\
 export default function useDynamicResourceRoutes() {
   const { resources, can, user } = usePermissions();
   const routes = resources
-    .filter((resource) => resource.resource_type === "PAGE"
-      && resource.permissions?.view
-      && resource.route
-      && resource.component_key
-      && resource.component_key !== "dashboard")
+    .filter(
+      (resource) =>
+        resource.resource_type === "PAGE" &&
+        resource.permissions?.view &&
+        resource.route &&
+        resource.component_key &&
+        resource.component_key !== "dashboard"
+    )
     .flatMap((resource) => {
       const component = PAGE_COMPONENTS[resource.component_key];
       if (!component) return [];
@@ -105,12 +112,28 @@ export default function useDynamicResourceRoutes() {
       const routes = [<Route key={resource.id} path={path} element={component} />];
       for (const detail of DETAIL_COMPONENTS[resource.component_key] || []) {
         const detailPath = detail.absolute ? detail.suffix : `${path}/${detail.suffix}`;
-        routes.push(<Route key={`${resource.id}-${detailPath}`} path={detailPath} element={detail.element} />);
+        routes.push(
+          <Route key={`${resource.id}-${detailPath}`} path={detailPath} element={detail.element} />
+        );
       }
       return routes;
     });
-  if (can("employees","create") || can("payslips","share") || (can("attendance","edit") && (user?.super_admin || Number(user?.position_id)===1))) {
-    routes.push(<Route key="attendance-mail-configurations" path="attendance/configurations" element={<main className="attendance-management"><AttendanceConfigurations/></main>}/>);
+  if (
+    can("employees", "create") ||
+    can("payslips", "share") ||
+    (can("attendance", "edit") && (user?.super_admin || Number(user?.position_id) === 1))
+  ) {
+    routes.push(
+      <Route
+        key="attendance-mail-configurations"
+        path="attendance/configurations"
+        element={
+          <main className="attendance-management">
+            <AttendanceConfigurations />
+          </main>
+        }
+      />
+    );
   }
   return routes;
 }

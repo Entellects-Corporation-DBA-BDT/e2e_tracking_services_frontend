@@ -41,11 +41,7 @@ function Jobs() {
         setTableLoading(true);
       }
 
-      const response = await getJobsData(
-        currentPage,
-        entries,
-        debouncedSearch
-      );
+      const response = await getJobsData(currentPage, entries, debouncedSearch);
 
       setTableData(response.data || []);
       setTotalPages(response.total_pages || 1);
@@ -85,33 +81,20 @@ function Jobs() {
 
   return (
     <div className="e2e_jobs_page">
-
       <div className="e2e_jobs_top">
-
         <div className="e2e_jobs_left">
-
           <h2>Jobs List</h2>
 
           <div className="e2e_jobs_heading_line"></div>
-
         </div>
 
         <div className="e2e_jobs_right">
-
-          <button
-            onClick={() => setOpenForm("job")}
-          >
-            + Add New
-          </button>
-
+          <button onClick={() => setOpenForm("job")}>+ Add New</button>
         </div>
-
       </div>
 
       <div className="e2e_jobs_filters">
-
         <div className="e2e_jobs_filter_right">
-
           <input
             type="text"
             placeholder="Search..."
@@ -121,7 +104,6 @@ function Jobs() {
               setCurrentPage(1);
             }}
           />
-
         </div>
 
         <select
@@ -132,25 +114,18 @@ function Jobs() {
             setCurrentPage(1);
           }}
         >
-
           <option value={5}>5</option>
           <option value={10}>10</option>
           <option value={25}>25</option>
           <option value={50}>50</option>
           <option value={100}>100</option>
-
         </select>
-
       </div>
 
       <div className="e2e_jobs_table_wrapper">
-
         <table>
-
           <thead>
-
             <tr>
-
               <th>#</th>
 
               <th>Job Details</th>
@@ -159,21 +134,15 @@ function Jobs() {
 
               <th>Date of Posted</th>
 
-
               <th>Status</th>
 
               <th>Action</th>
-
             </tr>
-
           </thead>
 
           <tbody>
-
             {tableLoading ? (
-
               <tr>
-
                 <td
                   colSpan="7"
                   style={{
@@ -183,68 +152,31 @@ function Jobs() {
                 >
                   Loading...
                 </td>
-
               </tr>
-
             ) : tableData.length > 0 ? (
-
               tableData.map((item, index) => (
-
                 <tr key={item.id}>
-
                   <td>{index + 1}</td>
 
                   <td>
-
                     <div className="e2e_jobs_details">
-
                       <p>
-
-
-                        <strong>
-
-                          {item.position}
-
-                        </strong>
-
+                        <strong>{item.position}</strong>
                       </p>
 
                       <p>
-
-                        <strong>
-
-                          {item.technology}
-
-                        </strong>
-
+                        <strong>{item.technology}</strong>
                       </p>
-
                     </div>
-
                   </td>
-                  <td>
+                  <td>{item.location}</td>
 
-                    {item.location}
+                  <td>{convertDate(item.created_at)}</td>
 
-                  </td>
-
-                  <td>
-
-                    {convertDate(item.created_at)}
-
-                  </td>
-
+                  <td>{item.status}</td>
 
                   <td>
-
-                    {item.status}
-
-                  </td>
-
-                  <td>
-
                     <div className="e2e_jobs_actions">
-
                       <button
                         className="viewBtn"
                         onClick={() => navigate(`/dashboard/jobview/${item.id}`)}
@@ -273,19 +205,12 @@ function Jobs() {
                       >
                         Delete
                       </button>
-
                     </div>
-
                   </td>
-
                 </tr>
-
               ))
-
             ) : (
-
               <tr>
-
                 <td
                   colSpan="7"
                   style={{
@@ -295,22 +220,13 @@ function Jobs() {
                 >
                   No Records Found
                 </td>
-
               </tr>
-
             )}
-
           </tbody>
-
         </table>
-
       </div>
 
-      <Pagination
-        currentPage={currentPage}
-        totalPages={totalPages}
-        onPageChange={setCurrentPage}
-      />
+      <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} />
 
       <FormView
         openForm={openForm}
@@ -319,7 +235,6 @@ function Jobs() {
         recordName={selectedJobName}
         refreshData={fetchJobs}
       />
-
     </div>
   );
 }

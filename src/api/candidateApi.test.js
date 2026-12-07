@@ -42,9 +42,7 @@ describe("candidateApi", () => {
 
     await matchSuitableJobs(17);
 
-    expect(axiosInstance.post).toHaveBeenCalledWith(
-      "/matching/candidate/start/17"
-    );
+    expect(axiosInstance.post).toHaveBeenCalledWith("/matching/candidate/start/17");
   });
 
   it("loads stored suitable jobs for the selected candidate", async () => {
@@ -63,10 +61,7 @@ describe("candidateApi", () => {
 
     await updateCandidate(17, payload);
 
-    expect(axiosInstance.post).toHaveBeenCalledWith(
-      "/candidate/update/17",
-      payload
-    );
+    expect(axiosInstance.post).toHaveBeenCalledWith("/candidate/update/17", payload);
   });
 
   it("deletes the selected candidate", async () => {

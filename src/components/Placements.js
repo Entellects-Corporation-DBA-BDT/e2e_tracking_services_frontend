@@ -10,11 +10,7 @@ function Placements() {
       <p className="cyanText">+6.1%</p>
 
       <div className="graph">
-        <svg
-          viewBox="0 0 100 40"
-          preserveAspectRatio="none"
-          className="graphSvg"
-        >
+        <svg viewBox="0 0 100 40" preserveAspectRatio="none" className="graphSvg">
           <path
             className="graphLine"
             d="M0 34

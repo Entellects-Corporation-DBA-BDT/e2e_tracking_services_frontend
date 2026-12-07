@@ -1,4 +1,3 @@
-
 import ExcelJS from "exceljs";
 import { formatEasternDate } from "./easternTime";
 
@@ -16,9 +15,7 @@ const easternDate = (date = new Date()) => {
     day: "2-digit",
   }).formatToParts(date);
 
-  const values = Object.fromEntries(
-    parts.map((part) => [part.type, part.value])
-  );
+  const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
 
   return [values.year, values.month, values.day].join("-");
 };
@@ -45,24 +42,15 @@ export const applicationDateRange = (period) => {
   };
 };
 
-const fileName = (path) =>
-  path ? String(path).split(/[\\/]/).pop() : "";
+const fileName = (path) => (path ? String(path).split(/[\\/]/).pop() : "");
 
-export const downloadApplicationExcel = async (
-  rows,
-  moduleLabel,
-  filters = {}
-) => {
+export const downloadApplicationExcel = async (rows, moduleLabel, filters = {}) => {
   const recruitingColumns = [
     ["Submission Date (ET)", 115, (row) => formatEasternDate(row.date_created)],
     ["Recruiter Name", 135, (row) => row.employee_name],
     ["Candidate Name", 155, (row) => row.candidate_name],
     ["Client", 145, (row) => row.client],
-    [
-      "Status",
-      120,
-      (row) => PROCESS_LABELS[Number(row.process_id)] || "Not Set",
-    ],
+    ["Status", 120, (row) => PROCESS_LABELS[Number(row.process_id)] || "Not Set"],
     ["POC", 125, (row) => row.poc],
     ["Feedback", 220, (row) => row.feedback],
     ["Candidate Feedback", 220, (row) => row.candidate_feedback],
@@ -82,11 +70,7 @@ export const downloadApplicationExcel = async (
     ["Rate / Hour", 85, (row) => row.rate],
     ["Role / Position", 140, (row) => row.role],
     ["Candidate Location", 130, (row) => row.candidate_loc],
-    [
-      "Status",
-      110,
-      (row) => PROCESS_LABELS[Number(row.process_id)] || "Not Set",
-    ],
+    ["Status", 110, (row) => PROCESS_LABELS[Number(row.process_id)] || "Not Set"],
     ["Interview Slot", 160, (row) => row.interview_slot],
     ["Interview Mode", 105, (row) => row.interview_mode],
     ["Feedback", 190, (row) => row.feedback],
@@ -98,10 +82,7 @@ export const downloadApplicationExcel = async (
     ["MSA File", 150, (row) => fileName(row.msc_path)],
   ];
 
-  const columns =
-    moduleLabel === "Recruiting"
-      ? recruitingColumns
-      : storedDetailColumns;
+  const columns = moduleLabel === "Recruiting" ? recruitingColumns : storedDetailColumns;
 
   const workbook = new ExcelJS.Workbook();
 
@@ -119,9 +100,9 @@ export const downloadApplicationExcel = async (
 
   // Set column widths
   worksheet.columns = columns.map(([label, width]) => ({
-  header: label,
-  width: Math.max(10, Math.floor(width / 7)),
-}));
+    header: label,
+    width: Math.max(10, Math.floor(width / 7)),
+  }));
 
   const totalColumns = columns.length;
 
@@ -151,9 +132,7 @@ export const downloadApplicationExcel = async (
   // Report period and summary
   const period =
     filters.start_date || filters.end_date
-      ? (filters.start_date || "Beginning") +
-        " to " +
-        (filters.end_date || "Today")
+      ? (filters.start_date || "Beginning") + " to " + (filters.end_date || "Today")
       : "All dates";
 
   worksheet.mergeCells(2, 1, 2, totalColumns);
@@ -161,12 +140,7 @@ export const downloadApplicationExcel = async (
   const subtitleCell = worksheet.getCell(2, 1);
 
   subtitleCell.value =
-    "Period: " +
-    period +
-    "   |   Records: " +
-    rows.length +
-    "   |   Generated: " +
-    easternDate();
+    "Period: " + period + "   |   Records: " + rows.length + "   |   Generated: " + easternDate();
 
   subtitleCell.font = {
     name: "Calibri",
@@ -238,8 +212,7 @@ export const downloadApplicationExcel = async (
       const cell = excelRow.getCell(columnIndex + 1);
       const value = read(row);
 
-      cell.value =
-        value === null || value === undefined ? "" : String(value);
+      cell.value = value === null || value === undefined ? "" : String(value);
 
       cell.font = {
         name: "Calibri",
@@ -305,10 +278,7 @@ export const downloadApplicationExcel = async (
 
   link.href = url;
   link.download =
-    moduleLabel.toLowerCase().replace(/\s+/g, "-") +
-    "-report-" +
-    easternDate() +
-    ".xlsx";
+    moduleLabel.toLowerCase().replace(/\s+/g, "-") + "-report-" + easternDate() + ".xlsx";
 
   document.body.appendChild(link);
   link.click();

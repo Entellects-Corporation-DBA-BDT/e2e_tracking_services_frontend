@@ -48,6 +48,7 @@ The package does not contain database connection secrets. PHP continues using th
    ```
 
    Both commands must use the same `TEAMFLOW_FILE_DIR` configuration as the PHP web process. Ensure PHP can write/read this private destination. The importer copies original uploads into private storage; missing source documents stay marked **Awaiting upload** for later replacement.
+
 6. Deploy the latest React build and the initial TeamFlow backend registration/auth changes described in `docs/teamflow-integration.md` if not already deployed. Sign out/in. An administrator should see 74 candidate accounts, 46 projects, 220 issues, 145 weekly timesheets, 895 daily work records and 434 reports from the original dataset. Candidates see only their own permitted records. Change week/date filters to the historical dates to see imported timesheets and work sessions.
 
 ## Existing `uploads/uploads` attachments

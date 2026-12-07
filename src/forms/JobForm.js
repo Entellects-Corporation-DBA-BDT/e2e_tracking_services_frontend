@@ -32,10 +32,12 @@ const JobForm = ({ jobId, isEdit = false, onClose, refreshData }) => {
         const response = await getJobById(jobId);
         if (active && response.success) {
           const job = response.data || {};
-          setFormData(Object.keys(EMPTY_JOB).reduce(
-            (values, key) => ({ ...values, [key]: job[key] ?? EMPTY_JOB[key] }),
-            {}
-          ));
+          setFormData(
+            Object.keys(EMPTY_JOB).reduce(
+              (values, key) => ({ ...values, [key]: job[key] ?? EMPTY_JOB[key] }),
+              {}
+            )
+          );
         }
       } catch (error) {
         if (active) setSubmitError(error?.response?.data?.message || "Job could not be loaded.");
@@ -45,7 +47,9 @@ const JobForm = ({ jobId, isEdit = false, onClose, refreshData }) => {
     };
 
     loadJob();
-    return () => { active = false; };
+    return () => {
+      active = false;
+    };
   }, [isEdit, jobId]);
 
   const handleChange = ({ target: { name, value } }) => {
@@ -56,7 +60,8 @@ const JobForm = ({ jobId, isEdit = false, onClose, refreshData }) => {
   const validate = () => {
     const nextErrors = {};
     if (!formData.position.trim()) nextErrors.position = "Position is required.";
-    if (!formData.job_description.trim()) nextErrors.job_description = "Job description is required.";
+    if (!formData.job_description.trim())
+      nextErrors.job_description = "Job description is required.";
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
   };
@@ -68,9 +73,7 @@ const JobForm = ({ jobId, isEdit = false, onClose, refreshData }) => {
     try {
       setSaving(true);
       setSubmitError("");
-      const response = isEdit
-        ? await updateJob(jobId, formData)
-        : await createJob(formData);
+      const response = isEdit ? await updateJob(jobId, formData) : await createJob(formData);
 
       if (!response.success) {
         setSubmitError(response.message || "Job could not be saved.");
@@ -83,8 +86,8 @@ const JobForm = ({ jobId, isEdit = false, onClose, refreshData }) => {
     } catch (error) {
       setSubmitError(
         error?.response?.data?.message ||
-        error?.message ||
-        `Failed to ${isEdit ? "update" : "create"} job.`
+          error?.message ||
+          `Failed to ${isEdit ? "update" : "create"} job.`
       );
     } finally {
       setSaving(false);
@@ -94,34 +97,81 @@ const JobForm = ({ jobId, isEdit = false, onClose, refreshData }) => {
   return (
     <div className="job-form">
       <div className="job-form-heading">
-        <div><FiBriefcase /><h2>{isEdit ? "Edit Job" : "Add New Job"}</h2></div>
-        <button type="button" onClick={onClose} aria-label="Close"><FiX /></button>
+        <div>
+          <FiBriefcase />
+          <h2>{isEdit ? "Edit Job" : "Add New Job"}</h2>
+        </div>
+        <button type="button" onClick={onClose} aria-label="Close">
+          <FiX />
+        </button>
       </div>
 
-      {loading ? <div className="job-form-state">Loading job...</div> : (
+      {loading ? (
+        <div className="job-form-state">Loading job...</div>
+      ) : (
         <form onSubmit={handleSubmit}>
-          {submitError && <div role="alert" className="job-form-error"><FiAlertCircle />{submitError}</div>}
+          {submitError && (
+            <div role="alert" className="job-form-error">
+              <FiAlertCircle />
+              {submitError}
+            </div>
+          )}
           <div className="job-form-grid">
             <Field label="Position *" error={errors.position}>
-              <input name="position" value={formData.position} onChange={handleChange} placeholder="e.g. Senior React Developer" />
+              <input
+                name="position"
+                value={formData.position}
+                onChange={handleChange}
+                placeholder="e.g. Senior React Developer"
+              />
             </Field>
             <Field label="Location">
-              <input name="location" value={formData.location} onChange={handleChange} placeholder="e.g. Dallas, TX / Remote" />
+              <input
+                name="location"
+                value={formData.location}
+                onChange={handleChange}
+                placeholder="e.g. Dallas, TX / Remote"
+              />
             </Field>
             <Field label="Duration">
-              <input name="duration" value={formData.duration} onChange={handleChange} placeholder="e.g. 12 months" />
+              <input
+                name="duration"
+                value={formData.duration}
+                onChange={handleChange}
+                placeholder="e.g. 12 months"
+              />
             </Field>
             <Field label="Domain">
-              <input name="domain" value={formData.domain} onChange={handleChange} placeholder="e.g. Healthcare" />
+              <input
+                name="domain"
+                value={formData.domain}
+                onChange={handleChange}
+                placeholder="e.g. Healthcare"
+              />
             </Field>
             <Field label="Interview Process">
-              <input name="interview_process" value={formData.interview_process} onChange={handleChange} placeholder="e.g. Screening, Technical, Client" />
+              <input
+                name="interview_process"
+                value={formData.interview_process}
+                onChange={handleChange}
+                placeholder="e.g. Screening, Technical, Client"
+              />
             </Field>
             <Field label="Rate">
-              <input name="rate" value={formData.rate} onChange={handleChange} placeholder="e.g. $70/hr" />
+              <input
+                name="rate"
+                value={formData.rate}
+                onChange={handleChange}
+                placeholder="e.g. $70/hr"
+              />
             </Field>
             <Field label="Visa">
-              <input name="visa" value={formData.visa} onChange={handleChange} placeholder="e.g. USC, GC, H1B" />
+              <input
+                name="visa"
+                value={formData.visa}
+                onChange={handleChange}
+                placeholder="e.g. USC, GC, H1B"
+              />
             </Field>
             <Field label="Status">
               <select name="status" value={formData.status} onChange={handleChange}>
@@ -132,13 +182,28 @@ const JobForm = ({ jobId, isEdit = false, onClose, refreshData }) => {
               </select>
             </Field>
             <Field label="Job Description *" error={errors.job_description} fullWidth>
-              <textarea name="job_description" value={formData.job_description} onChange={handleChange} rows="9" placeholder="Enter the complete job description used for AI candidate matching" />
+              <textarea
+                name="job_description"
+                value={formData.job_description}
+                onChange={handleChange}
+                rows="9"
+                placeholder="Enter the complete job description used for AI candidate matching"
+              />
             </Field>
           </div>
           <div className="job-form-actions">
-            <button type="button" className="job-form-cancel" onClick={onClose}>Cancel</button>
+            <button type="button" className="job-form-cancel" onClick={onClose}>
+              Cancel
+            </button>
             <button type="submit" className="job-form-save" disabled={saving}>
-              <FiCheckCircle /> {saving ? (isEdit ? "Updating job..." : "Saving job...") : (isEdit ? "Update Job" : "Create Job")}
+              <FiCheckCircle />{" "}
+              {saving
+                ? isEdit
+                  ? "Updating job..."
+                  : "Saving job..."
+                : isEdit
+                  ? "Update Job"
+                  : "Create Job"}
             </button>
           </div>
         </form>
@@ -149,7 +214,9 @@ const JobForm = ({ jobId, isEdit = false, onClose, refreshData }) => {
 
 const Field = ({ label, error, fullWidth = false, children }) => (
   <label className={`job-form-field${fullWidth ? " full-width" : ""}`}>
-    <span>{label}</span>{children}{error && <small>{error}</small>}
+    <span>{label}</span>
+    {children}
+    {error && <small>{error}</small>}
   </label>
 );
 

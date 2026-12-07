@@ -30,14 +30,7 @@ function NewApplicationForm({ closePopup }) {
     visaStatus: "",
     skills: "",
   });
-  const [candidateList] = useState([
-    "Swain",
-    "Jones",
-    "Steven",
-    "Lilly",
-    "Jasmine",
-  ]);
-  
+  const [candidateList] = useState(["Swain", "Jones", "Steven", "Lilly", "Jasmine"]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -51,10 +44,7 @@ function NewApplicationForm({ closePopup }) {
 
   return (
     <div className="e2e_new_application_overlay" onClick={closePopup}>
-      <div
-        className="e2e_new_application_modal"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className="e2e_new_application_modal" onClick={(e) => e.stopPropagation()}>
         {/* HEADER */}
 
         <div className="e2e_application_top_banner">
@@ -80,11 +70,7 @@ function NewApplicationForm({ closePopup }) {
             <div className="e2e_new_application_field">
               <label>Submission Date</label>
 
-              <input
-                type="date"
-                name="submissionDate"
-                onChange={handleChange}
-              />
+              <input type="date" name="submissionDate" onChange={handleChange} />
             </div>
             <div className="e2e_new_application_field">
               <label>Candidate Details</label>
@@ -163,28 +149,17 @@ function NewApplicationForm({ closePopup }) {
           <div className="e2e_new_application_remarks">
             <label>Remarks</label>
 
-            <textarea
-              name="remarks"
-              placeholder="Enter remarks..."
-              onChange={handleChange}
-            />
+            <textarea name="remarks" placeholder="Enter remarks..." onChange={handleChange} />
           </div>
 
           {/* FILES */}
           <div className="e2e_new_application_files">
             <div className="e2e_new_application_upload_card">
-              <label
-                htmlFor="resume"
-                className="e2e_new_application_upload_label"
-              >
+              <label htmlFor="resume" className="e2e_new_application_upload_label">
                 Upload Resume
               </label>
 
-              <input
-                id="resume"
-                type="file"
-                className="e2e_new_application_hidden_file"
-              />
+              <input id="resume" type="file" className="e2e_new_application_hidden_file" />
             </div>
 
             <div className="e2e_new_application_upload_card">
@@ -192,41 +167,23 @@ function NewApplicationForm({ closePopup }) {
                 Upload R2R
               </label>
 
-              <input
-                id="r2r"
-                type="file"
-                className="e2e_new_application_hidden_file"
-              />
+              <input id="r2r" type="file" className="e2e_new_application_hidden_file" />
             </div>
 
             <div className="e2e_new_application_upload_card">
-              <label
-                htmlFor="license"
-                className="e2e_new_application_upload_label"
-              >
+              <label htmlFor="license" className="e2e_new_application_upload_label">
                 Upload Driving License
               </label>
 
-              <input
-                id="license"
-                type="file"
-                className="e2e_new_application_hidden_file"
-              />
+              <input id="license" type="file" className="e2e_new_application_hidden_file" />
             </div>
 
             <div className="e2e_new_application_upload_card">
-              <label
-                htmlFor="visa"
-                className="e2e_new_application_upload_label"
-              >
+              <label htmlFor="visa" className="e2e_new_application_upload_label">
                 Upload Visa Copy
               </label>
 
-              <input
-                id="visa"
-                type="file"
-                className="e2e_new_application_hidden_file"
-              />
+              <input id="visa" type="file" className="e2e_new_application_hidden_file" />
             </div>
 
             <div className="e2e_new_application_upload_card">
@@ -234,11 +191,7 @@ function NewApplicationForm({ closePopup }) {
                 Upload MSA Copy
               </label>
 
-              <input
-                id="msa"
-                type="file"
-                className="e2e_new_application_hidden_file"
-              />
+              <input id="msa" type="file" className="e2e_new_application_hidden_file" />
             </div>
           </div>
 
@@ -249,11 +202,7 @@ function NewApplicationForm({ closePopup }) {
               Save Application
             </button>
 
-            <button
-              type="button"
-              className="e2e_new_application_cancel_btn"
-              onClick={closePopup}
-            >
+            <button type="button" className="e2e_new_application_cancel_btn" onClick={closePopup}>
               Cancel
             </button>
           </div>

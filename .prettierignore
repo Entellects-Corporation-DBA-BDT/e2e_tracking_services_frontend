@@ -1,0 +1,15 @@
+node_modules/
+build/
+.git/
+.agents/
+.server-audit/
+.backend-staging/
+package-lock.json
+automation/job-agent/package-lock.json
+public/resume-match/config.json
+public/resume-match/pdf.worker.min.mjs
+public/document-check/ocr/
+docs/deliverables/
+*.min.js
+*.min.mjs
+*.min.css

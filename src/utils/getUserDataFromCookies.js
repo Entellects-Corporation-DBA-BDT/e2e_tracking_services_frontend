@@ -8,9 +8,7 @@ const getUserDataFromCookies = () => {
 
     const payload = token.split(".")[1];
 
-    const decoded = JSON.parse(
-      atob(payload.replace(/-/g, "+").replace(/_/g, "/"))
-    );
+    const decoded = JSON.parse(atob(payload.replace(/-/g, "+").replace(/_/g, "/")));
 
     return decoded;
   } catch (error) {

@@ -25,6 +25,9 @@ yarn-error.log*
 
 # Local verification artifacts and regenerated Resume Match PDF worker
 /.server-audit/
+/.backend-staging/
+__pycache__/
+*.py[cod]
 /public/resume-match/pdf.worker.min.mjs
 
 /public/resume-match/config.json

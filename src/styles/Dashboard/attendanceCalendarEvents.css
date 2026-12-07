@@ -40,5 +40,9 @@
   background: #dcfce7;
   content: "";
 }
-.attendance-calendar-legend span.leave::before { background: #bfdbfe; }
-.attendance-calendar-legend span.holiday::before { background: #fbcfe8; }
+.attendance-calendar-legend span.leave::before {
+  background: #bfdbfe;
+}
+.attendance-calendar-legend span.holiday::before {
+  background: #fbcfe8;
+}

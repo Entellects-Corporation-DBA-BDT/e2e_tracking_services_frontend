@@ -8,11 +8,7 @@ import axiosInstance from "./axiosInstance";
 |--------------------------------------------------------------------------
 */
 
-export const getJobsData = async (
-  page = 1,
-  limit = 10,
-  search = ""
-) => {
+export const getJobsData = async (page = 1, limit = 10, search = "") => {
   const response = await axiosInstance.get(
     `/jobs/list?page=${page}&limit=${limit}&search=${search}`
   );
@@ -27,9 +23,7 @@ export const getJobsData = async (
 */
 
 export const getJobById = async (id) => {
-  const response = await axiosInstance.get(
-    `/jobs/${id}`
-  );
+  const response = await axiosInstance.get(`/jobs/${id}`);
 
   return response.data;
 };
@@ -41,10 +35,7 @@ export const getJobById = async (id) => {
 */
 
 export const createJob = async (formData) => {
-  const response = await axiosInstance.post(
-    "/jobs/create",
-    formData
-  );
+  const response = await axiosInstance.post("/jobs/create", formData);
 
   return response.data;
 };
@@ -56,10 +47,7 @@ export const createJob = async (formData) => {
 */
 
 export const updateJob = async (id, formData) => {
-  const response = await axiosInstance.put(
-    `/jobs/update/${id}`,
-    formData
-  );
+  const response = await axiosInstance.put(`/jobs/update/${id}`, formData);
 
   return response.data;
 };
@@ -71,29 +59,19 @@ export const updateJob = async (id, formData) => {
 */
 
 export const deleteJob = async (id) => {
-  const response = await axiosInstance.delete(
-    `/jobs/delete/${id}`
-  );
+  const response = await axiosInstance.delete(`/jobs/delete/${id}`);
 
   return response.data;
 };
 
 export const matchCandidates = async (jobId) => {
-
-  const response = await axiosInstance.post(
-    `/matching/start/${jobId}`
-  );
+  const response = await axiosInstance.post(`/matching/start/${jobId}`);
 
   return response.data;
-
 };
 
 export const getMatchedCandidates = async (jobId) => {
-
-  const response = await axiosInstance.get(
-    `/matching/job/${jobId}`
-  );
+  const response = await axiosInstance.get(`/matching/job/${jobId}`);
 
   return response.data;
-
 };

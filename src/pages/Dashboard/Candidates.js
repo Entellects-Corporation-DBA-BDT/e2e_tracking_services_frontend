@@ -30,8 +30,7 @@ function Candidates() {
 
   const [tableLoading, setTableLoading] = useState(false);
 
-  const [selectedCandidateId, setSelectedCandidateId] =
-    useState(null);
+  const [selectedCandidateId, setSelectedCandidateId] = useState(null);
   const [selectedCandidateName, setSelectedCandidateName] = useState("");
 
   const fetchCandidates = async () => {
@@ -42,11 +41,7 @@ function Candidates() {
         setTableLoading(true);
       }
 
-      const response = await getCandidateData(
-        currentPage,
-        entries,
-        debouncedSearch
-      );
+      const response = await getCandidateData(currentPage, entries, debouncedSearch);
 
       setTableData(response.data || []);
       setTotalPages(response.total_pages || 1);
@@ -86,25 +81,19 @@ function Candidates() {
 
   return (
     <div className="e2e_candidates_page">
-
       <div className="e2e_candidates_top">
         <div>
           <h2>Candidate List</h2>
           <div className="e2e_candidates_heading_line"></div>
         </div>
 
-        <button
-          className="e2e_candidates_add_btn"
-          onClick={() => setOpenForm("candidate")}
-        >
+        <button className="e2e_candidates_add_btn" onClick={() => setOpenForm("candidate")}>
           + Add New
         </button>
       </div>
 
       <div className="e2e_candidates_filters">
-
         <div className="e2e_candidates_filter_right">
-
           <input
             type="text"
             placeholder="Search..."
@@ -115,7 +104,6 @@ function Candidates() {
               setCurrentPage(1);
             }}
           />
-
         </div>
 
         <select
@@ -132,23 +120,17 @@ function Candidates() {
           <option value={50}>50</option>
           <option value={100}>100</option>
         </select>
-
       </div>
 
       <div className="e2e_jobs_table_wrapper">
-
         <table className="e2e_candidates_table">
-
           <thead>
-
             <tr>
-
               <th>#</th>
 
               <th>Candidate Name</th>
 
               <th>Position</th>
-
 
               <th>Email</th>
 
@@ -157,15 +139,11 @@ function Candidates() {
               <th>Status</th>
 
               <th>Action</th>
-
             </tr>
-
           </thead>
 
           <tbody>
-
             {tableLoading ? (
-
               <tr>
                 <td
                   colSpan="8"
@@ -177,11 +155,8 @@ function Candidates() {
                   Loading...
                 </td>
               </tr>
-
             ) : tableData.length > 0 ? (
-
               tableData.map((item, index) => (
-
                 <tr key={item.id}>
                   <td>{index + 1}</td>
                   <td>{item.name}</td>
@@ -190,16 +165,9 @@ function Candidates() {
                   <td
                     style={{
                       color:
-                        Number(loginUserId) ===
-                          Number(item.employee_id)
-                          ? "#16a34a"
-                          : "#1f1e1e",
+                        Number(loginUserId) === Number(item.employee_id) ? "#16a34a" : "#1f1e1e",
 
-                      fontWeight:
-                        Number(loginUserId) ===
-                          Number(item.employee_id)
-                          ? "600"
-                          : "400",
+                      fontWeight: Number(loginUserId) === Number(item.employee_id) ? "600" : "400",
                     }}
                   >
                     {item.employee_name}
@@ -212,9 +180,7 @@ function Candidates() {
                   <td>{item.status}</td>
 
                   <td>
-
                     <div className="e2e_candidates_actions">
-
                       <button
                         className="e2e_candidates_view_btn"
                         onClick={() => navigate(`/dashboard/candidates/${item.id}`)}
@@ -243,19 +209,12 @@ function Candidates() {
                       >
                         Delete
                       </button>
-
                     </div>
-
                   </td>
-
                 </tr>
-
               ))
-
             ) : (
-
               <tr>
-
                 <td
                   colSpan="8"
                   style={{
@@ -265,22 +224,13 @@ function Candidates() {
                 >
                   No Records Found
                 </td>
-
               </tr>
-
             )}
-
           </tbody>
-
         </table>
-
       </div>
 
-      <Pagination
-        currentPage={currentPage}
-        totalPages={totalPages}
-        onPageChange={setCurrentPage}
-      />
+      <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} />
 
       <FormView
         openForm={openForm}
@@ -289,7 +239,6 @@ function Candidates() {
         recordName={selectedCandidateName}
         refreshData={fetchCandidates}
       />
-
     </div>
   );
 }

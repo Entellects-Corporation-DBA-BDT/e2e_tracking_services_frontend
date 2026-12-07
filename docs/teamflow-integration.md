@@ -8,20 +8,20 @@ TeamFlow now uses E2E authentication, permissions, React pages and the PHP API. 
 
 Imported from `team_flow_manager 2.sql` into the local `e2e_tracking` database:
 
-| Data | Rows |
-| --- | ---: |
-| Shared E2E Candidate logins | 74 |
-| Separate candidate profiles | 74 |
-| Projects | 46 |
-| Issues | 220 |
-| Weekly timesheets | 145 |
-| Daily work / attendance sessions | 895 |
-| Reports | 434 |
-| Chat messages retained | 5 |
-| Work-status document references | 46 |
-| Project document references | 2 |
-| Teams | 1 |
-| Work holidays | 10 |
+| Data                             | Rows |
+| -------------------------------- | ---: |
+| Shared E2E Candidate logins      |   74 |
+| Separate candidate profiles      |   74 |
+| Projects                         |   46 |
+| Issues                           |  220 |
+| Weekly timesheets                |  145 |
+| Daily work / attendance sessions |  895 |
+| Reports                          |  434 |
+| Chat messages retained           |    5 |
+| Work-status document references  |   46 |
+| Project document references      |    2 |
+| Teams                            |    1 |
+| Work holidays                    |   10 |
 
 Original position, permission, resource and user-position rows are retained in `teamflow_legacy_*` tables for reference. All 1,978 non-user source rows were compared against the import, including every original column after user-ID remapping.
 
@@ -42,15 +42,15 @@ The original E2E users, employees, employee attendance and older `teamflow_users
 
 ## Pages and permissions
 
-| Resource | Page |
-| --- | --- |
+| Resource              | Page                             |
+| --------------------- | -------------------------------- |
 | `teamflow_candidates` | `/dashboard/teamflow/candidates` |
-| `teamflow_projects` | `/dashboard/teamflow/projects` |
-| `teamflow_issues` | `/dashboard/teamflow/issues` |
+| `teamflow_projects`   | `/dashboard/teamflow/projects`   |
+| `teamflow_issues`     | `/dashboard/teamflow/issues`     |
 | `teamflow_timesheets` | `/dashboard/teamflow/timesheets` |
-| `teamflow_reports` | `/dashboard/teamflow/reports` |
+| `teamflow_reports`    | `/dashboard/teamflow/reports`    |
 | `teamflow_attendance` | `/dashboard/teamflow/attendance` |
-| Existing `profile` | `/dashboard/my-profile` |
+| Existing `profile`    | `/dashboard/my-profile`          |
 
 The existing **Candidate Portal Management** menu at `/dashboard/candidate-access` opens the shared TeamFlow candidate list. Its `candidate-access` React component is registered in dynamic routes. Apply `20261112_candidate_portal_route.sql` after the main TeamFlow migration to repair the existing resource route and carry legacy portal role/user grants into missing TeamFlow Candidates permission rows. Explicit existing TeamFlow permissions, including denials, are preserved. Accounts without candidate-list access see a permission message instead of an empty page.
 
@@ -96,6 +96,7 @@ For a server where TeamFlow is already integrated, this profile-attendance upgra
    ```
 
    The manifest contains private account hashes and business data. Transfer it to a private location on the destination, never `public/`, `build/`, a publicly served backend folder, or Git. Transfer the original TeamFlow server upload tree privately as well. The importer accepts its original `server` root containing `uploads` and `uploads/DailyStatusReports`.
+
 6. Run the CLI importer on the destination, using that server's existing database configuration. First omit `--apply` for a preview:
 
    ```bash
@@ -104,6 +105,7 @@ For a server where TeamFlow is already integrated, this profile-attendance upgra
    ```
 
    Set `TEAMFLOW_FILE_DIR` in the CLI environment to the same private directory used by the web process. Data inserts run in a transaction. Failure rolls them back and removes newly copied files. A completed source hash is recorded in `teamflow_imports`; repeating that import returns `already_imported` without duplicating rows or overwriting subsequent edits. Destination TeamFlow tables must be empty for the initial import.
+
 7. Build with `npm ci` and `npm run build`, serve the resulting build with the existing E2E setup, and restart the existing frontend service if required. Sign out/in to refresh the new resource list. Test a Candidate login and an administrator login. No additional long-running service is required.
 
 For a full fresh database move instead of an import into an existing server, restore the complete local E2E backup and private storage together. Do not run the importer again on that restored database; its import ledger is already included. Never overwrite a live database containing newer records with a local dump.
@@ -121,7 +123,6 @@ For a full fresh database move instead of an import into an existing server, res
 Optional verification scripts are development tools, not deployment services: `scripts/verify_teamflow_browser.js`, `scripts/test_teamflow_api.py` and `scripts/prepare_teamflow_import.js`. The Python test uses the private `.server-audit` test database fixtures and refuses a non-test database.
 
 Local backups, manifests and audit results are under ignored `.server-audit/`. They must remain private and must not be included in public deployment uploads.
-
 
 ## Weekly collaboration upgrade
 

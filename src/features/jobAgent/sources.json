@@ -3,221 +3,158 @@
     "id": "computer-futures",
     "name": "Computer Futures",
     "url": "https://www.huxley.com/en-us/job-search/",
-    "hosts": [
-      "www.computerfutures.com",
-      "www.huxley.com"
-    ],
+    "hosts": ["www.computerfutures.com", "www.huxley.com"],
     "note": "Supplied Computer Futures link redirects to Huxley; searches its US job board."
   },
   {
     "id": "ledelsea",
     "name": "Ledelsea",
     "url": "https://www.ledelsea.com/careers/jobs/",
-    "hosts": [
-      "www.ledelsea.com"
-    ]
+    "hosts": ["www.ledelsea.com"]
   },
   {
     "id": "akkodis",
     "name": "Akkodis (Modis)",
     "url": "https://www.akkodis.com/en-us/careers/job-results",
-    "hosts": [
-      "www.akkodis.com"
-    ]
+    "hosts": ["www.akkodis.com"]
   },
   {
     "id": "mindteck",
     "name": "Mindteck",
     "url": "https://careers.mindteck.com/job-search",
-    "hosts": [
-      "careers.mindteck.com"
-    ]
+    "hosts": ["careers.mindteck.com"]
   },
   {
     "id": "intraedge",
     "name": "IntraEdge",
     "url": "https://jobs.intraedge.com/",
-    "hosts": [
-      "jobs.intraedge.com"
-    ]
+    "hosts": ["jobs.intraedge.com"]
   },
   {
     "id": "insight-global",
     "name": "Insight Global",
     "url": "https://insightglobal.com/jobs/search/all/all",
-    "hosts": [
-      "insightglobal.com",
-      "jobs.insightglobal.com"
-    ]
+    "hosts": ["insightglobal.com", "jobs.insightglobal.com"]
   },
   {
     "id": "hexaware",
     "name": "Hexaware Technologies",
     "url": "https://fa-etqo-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs",
-    "hosts": [
-      "fa-etqo-saasfaprod1.fa.ocs.oraclecloud.com"
-    ]
+    "hosts": ["fa-etqo-saasfaprod1.fa.ocs.oraclecloud.com"]
   },
   {
     "id": "gunnison",
     "name": "Gunnison Consulting Group",
     "url": "https://gunngrp.isolvedhire.com/jobs/",
-    "hosts": [
-      "gunngrp.isolvedhire.com"
-    ]
+    "hosts": ["gunngrp.isolvedhire.com"]
   },
   {
     "id": "galen",
     "name": "Galen Technology Solutions",
     "url": "https://www.galentechsolutions.com/",
-    "hosts": [
-      "www.galentechsolutions.com",
-      "galentechsolutions.force.com"
-    ],
+    "hosts": ["www.galentechsolutions.com", "galentechsolutions.force.com"],
     "note": "Linked Salesforce job board returned 404 during research; verify current destination."
   },
   {
     "id": "rightstone",
     "name": "RightStone",
     "url": "https://jobs.rightstone.com/",
-    "hosts": [
-      "jobs.rightstone.com",
-      "applicant.cornerstone-staffing.com"
-    ]
+    "hosts": ["jobs.rightstone.com", "applicant.cornerstone-staffing.com"]
   },
   {
     "id": "vaco",
     "name": "Vaco",
     "url": "https://jobs.vaco.com/",
-    "hosts": [
-      "jobs.vaco.com"
-    ]
+    "hosts": ["jobs.vaco.com"]
   },
   {
     "id": "teksystems",
     "name": "TEKsystems",
     "url": "https://careers.teksystems.com/us/en/search-results",
-    "hosts": [
-      "careers.teksystems.com"
-    ]
+    "hosts": ["careers.teksystems.com"]
   },
   {
     "id": "rose",
     "name": "Rose International",
     "url": "https://www.roseint.com/hotjobs/",
-    "hosts": [
-      "www.roseint.com"
-    ]
+    "hosts": ["www.roseint.com"]
   },
   {
     "id": "sthree",
     "name": "SThree PLC",
     "url": "https://www.sthree.com/en-gb/search-jobs/",
-    "hosts": [
-      "www.sthree.com"
-    ]
+    "hosts": ["www.sthree.com"]
   },
   {
     "id": "randstad",
     "name": "Randstad",
     "url": "https://www.randstadusa.com/jobs/",
-    "hosts": [
-      "www.randstad.com",
-      "www.randstadusa.com",
-      "www.randstad.ca"
-    ]
+    "hosts": ["www.randstad.com", "www.randstadusa.com", "www.randstad.ca"]
   },
   {
     "id": "otterbase",
     "name": "OtterBase",
     "url": "https://www.jobs.otterbase.com/",
-    "hosts": [
-      "www.otterbase.com",
-      "jobs.otterbase.com",
-      "www.jobs.otterbase.com"
-    ]
+    "hosts": ["www.otterbase.com", "jobs.otterbase.com", "www.jobs.otterbase.com"]
   },
   {
     "id": "open-systems",
     "name": "Open Systems Technologies",
     "url": "https://www.opensystemstech.com/search",
-    "hosts": [
-      "www.opensystemstech.com"
-    ]
+    "hosts": ["www.opensystemstech.com"]
   },
   {
     "id": "manpower",
     "name": "ManpowerGroup",
     "url": "https://www.manpower.com/en/search",
-    "hosts": [
-      "www.manpower.com"
-    ]
+    "hosts": ["www.manpower.com"]
   },
   {
     "id": "experis",
     "name": "Experis",
     "url": "https://www.experis.com/Search",
-    "hosts": [
-      "www.experis.com"
-    ]
+    "hosts": ["www.experis.com"]
   },
   {
     "id": "eliassen",
     "name": "Eliassen Group",
     "url": "https://careers.eliassen.com/all-jobs",
-    "hosts": [
-      "careers.eliassen.com",
-      "www.eliassen.com"
-    ]
+    "hosts": ["careers.eliassen.com", "www.eliassen.com"]
   },
   {
     "id": "bcforward",
     "name": "BCforward",
     "url": "https://jobs.sprockets.ai/en-US/bcforward/jobs",
-    "hosts": [
-      "www.bcforward.com",
-      "jobs.sprockets.ai"
-    ]
+    "hosts": ["www.bcforward.com", "jobs.sprockets.ai"]
   },
   {
     "id": "apex",
     "name": "Apex Systems",
     "url": "https://www.apexsystems.com/search-results-usa",
-    "hosts": [
-      "www.apexsystems.com"
-    ]
+    "hosts": ["www.apexsystems.com"]
   },
   {
     "id": "computerjobs",
     "name": "Computer Jobs",
     "url": "https://computerjobs.com/us/en/JobListing.aspx?q=",
-    "hosts": [
-      "computerjobs.com",
-      "www.computerjobs.com"
-    ]
+    "hosts": ["computerjobs.com", "www.computerjobs.com"]
   },
   {
     "id": "icrunchdata",
     "name": "iCrunchData",
     "url": "https://icrunchdata.com/jobs",
-    "hosts": [
-      "icrunchdata.com"
-    ]
+    "hosts": ["icrunchdata.com"]
   },
   {
     "id": "robert-half",
     "name": "Robert Half Talent Solutions",
     "url": "https://www.roberthalf.com/us/en/jobs",
-    "hosts": [
-      "www.roberthalf.com"
-    ]
+    "hosts": ["www.roberthalf.com"]
   },
   {
     "id": "cai",
     "name": "Computer Aid Inc. (CAI)",
     "url": "https://careers.cai.io/us/en/search-results",
-    "hosts": [
-      "careers.cai.io"
-    ]
+    "hosts": ["careers.cai.io"]
   }
 ]

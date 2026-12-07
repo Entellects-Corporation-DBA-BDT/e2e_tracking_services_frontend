@@ -6,7 +6,10 @@ export const getDocumentReminders = async (filters = {}) => {
 };
 
 export const exportDocumentReminders = async (filters = {}) => {
-  const response = await axiosInstance.get("/document-reminders/export", { params: filters, responseType: "blob" });
+  const response = await axiosInstance.get("/document-reminders/export", {
+    params: filters,
+    responseType: "blob",
+  });
   return response.data;
 };
 export const getDocumentReminder = async (id) => {
@@ -20,8 +23,11 @@ export const uploadCandidateDocument = async (formData) => {
 };
 
 export const createManualReminder = async (documentId, data) => {
-  const payload = typeof data === 'object' ? data : { expiry_date: data };
-  const response = await axiosInstance.post(`/document-reminders/documents/${documentId}/manual`, payload);
+  const payload = typeof data === "object" ? data : { expiry_date: data };
+  const response = await axiosInstance.post(
+    `/document-reminders/documents/${documentId}/manual`,
+    payload
+  );
   return response.data;
 };
 

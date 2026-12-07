@@ -29,7 +29,6 @@
 }
 
 .candidate-avatar {
-
   width: 70px;
   height: 70px;
   border-radius: 50%;
@@ -145,7 +144,6 @@
   margin-bottom: 10px;
 }
 
-
 .candidate-status {
   display: flex;
   flex-direction: column;
@@ -159,7 +157,7 @@
   color: #fff;
   font-weight: 700;
   font-size: 14px;
-  letter-spacing: .4px;
+  letter-spacing: 0.4px;
 }
 
 .process-1 {
@@ -184,8 +182,8 @@
   font-weight: 600;
   color: white;
   background: linear-gradient(135deg, #2563eb, #4f46e5);
-  transition: .25s;
-  box-shadow: 0 8px 18px rgba(0, 0, 0, .15);
+  transition: 0.25s;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
 }
 
 .process-btn:hover {
@@ -197,16 +195,15 @@
   cursor: default;
 }
 
-
 .confirm-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, .45);
+  background: rgba(0, 0, 0, 0.45);
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 9999;
-  animation: fadeIn .25s ease;
+  animation: fadeIn 0.25s ease;
 }
 
 .confirm-modal {
@@ -215,8 +212,8 @@
   border-radius: 18px;
   padding: 30px;
   text-align: center;
-  animation: popup .25s ease;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, .2);
+  animation: popup 0.25s ease;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
 }
 
 .confirm-icon {
@@ -271,7 +268,7 @@
   background: #2563eb;
   cursor: pointer;
   font-weight: 600;
-  transition: .3s;
+  transition: 0.3s;
 }
 
 .confirm-btn:hover {
@@ -280,7 +277,7 @@
 
 @keyframes popup {
   from {
-    transform: scale(.8);
+    transform: scale(0.8);
     opacity: 0;
   }
   to {
@@ -307,7 +304,7 @@
   padding: 4px 0 32px;
   overflow: visible;
   background: transparent;
-  animation: applicationPageIn .28s ease both;
+  animation: applicationPageIn 0.28s ease both;
 }
 
 .application-view-standalone .candidate-header,
@@ -318,7 +315,7 @@
 
 .application-view-standalone .candidate-header {
   background: linear-gradient(135deg, #fff 30%, #eff6ff);
-  box-shadow: 0 12px 36px rgba(15, 23, 42, .08);
+  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
 }
 
 .application-page-back {
@@ -335,11 +332,31 @@
   cursor: pointer;
 }
 
-.application-page-back:hover { border-color: #2563eb; color: #2563eb; }
-.application-page-type { display: block; margin-bottom: 4px; color: #2563eb; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
-.document-card small { margin-top: 5px; color: #94a3b8; font-size: 11px; }
-.document-card-missing { opacity: .52; cursor: default; }
-.document-card-missing:hover { border-color: #e2e8f0; transform: none; }
+.application-page-back:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+.application-page-type {
+  display: block;
+  margin-bottom: 4px;
+  color: #2563eb;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.document-card small {
+  margin-top: 5px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+.document-card-missing {
+  opacity: 0.52;
+  cursor: default;
+}
+.document-card-missing:hover {
+  border-color: #e2e8f0;
+  transform: none;
+}
 
 .application-page-state {
   display: grid;
@@ -350,55 +367,276 @@
   text-align: center;
   color: #64748b;
 }
-.application-page-state h2 { margin: 14px 0 5px; color: #1e293b; }
-.application-page-state p { margin: 0 0 18px; }
-.application-page-state > span { display: flex; gap: 9px; }
-.application-page-state button { display: inline-flex; align-items: center; gap: 7px; padding: 10px 14px; border: 1px solid #dbe3ef; border-radius: 10px; background: #fff; color: #2563eb; font-weight: 700; cursor: pointer; }
-.application-page-error > div { display: grid; width: 62px; height: 62px; place-items: center; border-radius: 50%; background: #fef2f2; color: #dc2626; font-size: 26px; font-weight: 900; }
-.application-page-spinner { width: 42px; height: 42px; border: 4px solid #dbeafe; border-top-color: #2563eb; border-radius: 50%; animation: applicationPageSpin .8s linear infinite; }
-
-@keyframes applicationPageIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes applicationPageSpin { to { transform: rotate(360deg); } }
-
-@media (max-width: 700px) {
-  .application-view.application-view-standalone { padding-bottom: 20px; }
-  .application-view-standalone .candidate-header { align-items: flex-start; flex-wrap: wrap; padding: 18px; }
-  .application-view-standalone .candidate-status { width: 100%; align-items: stretch; }
-  .application-view-standalone .process-btn { width: 100%; }
+.application-page-state h2 {
+  margin: 14px 0 5px;
+  color: #1e293b;
+}
+.application-page-state p {
+  margin: 0 0 18px;
+}
+.application-page-state > span {
+  display: flex;
+  gap: 9px;
+}
+.application-page-state button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border: 1px solid #dbe3ef;
+  border-radius: 10px;
+  background: #fff;
+  color: #2563eb;
+  font-weight: 700;
+  cursor: pointer;
+}
+.application-page-error > div {
+  display: grid;
+  width: 62px;
+  height: 62px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 26px;
+  font-weight: 900;
+}
+.application-page-spinner {
+  width: 42px;
+  height: 42px;
+  border: 4px solid #dbeafe;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: applicationPageSpin 0.8s linear infinite;
 }
 
-.application-process-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 9px; }
-.application-process-actions .process-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap; }
-.application-process-actions .interview-action { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
-.application-process-actions .placement-action { background: linear-gradient(135deg, #059669, #047857); }
-.application-process-card { overflow: hidden; }
-.application-process-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 26px; }
-.application-process-heading small { display: block; margin-bottom: 5px; color: #2563eb; font-size: 11px; font-weight: 800; letter-spacing: .12em; }
-.application-process-heading h3 { margin: 0 0 5px; }
-.application-process-heading p { margin: 0; color: #64748b; font-size: 13px; }
-.application-process-heading > span { padding: 7px 11px; border: 1px solid #bfdbfe; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-size: 12px; font-weight: 800; white-space: nowrap; }
-.application-process-timeline { position: relative; display: grid; gap: 18px; padding-left: 6px; }
-.application-process-timeline::before { position: absolute; top: 20px; bottom: 20px; left: 22px; width: 2px; background: #dbeafe; content: ""; }
-.application-timeline-event { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 16px; }
-.application-timeline-marker { z-index: 1; display: grid; width: 34px; height: 34px; place-items: center; border: 4px solid #fff; border-radius: 50%; background: #2563eb; box-shadow: 0 0 0 1px #bfdbfe; color: #fff; font-size: 13px; }
-.application-timeline-event.submitted .application-timeline-marker { background: #64748b; }
-.application-timeline-event.placed .application-timeline-marker { background: #059669; box-shadow: 0 0 0 1px #a7f3d0; }
-.application-timeline-content { min-width: 0; padding: 14px 16px; border: 1px solid #e2e8f0; border-radius: 14px; background: #fff; box-shadow: 0 4px 16px rgba(15,23,42,.04); }
-.application-timeline-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
-.application-timeline-title h4 { margin: 0; color: #0f172a; font-size: 15px; }
-.application-timeline-title time { display: inline-flex; align-items: center; gap: 5px; color: #64748b; font-size: 11px; white-space: nowrap; }
-.application-timeline-slot { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; padding: 7px 10px; border-radius: 8px; background: #eff6ff; color: #1d4ed8; font-size: 12px; font-weight: 700; }
-.application-timeline-feedback { display: flex; gap: 10px; margin-top: 12px; padding: 11px 12px; border-left: 3px solid #93c5fd; border-radius: 8px; background: #f8fafc; color: #475569; }
-.application-timeline-feedback > svg { flex: 0 0 auto; margin-top: 2px; color: #2563eb; }
-.application-timeline-feedback small { color: #64748b; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
-.application-timeline-feedback p { margin: 3px 0 0; color: #334155; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
-.application-timeline-author { margin-top: 9px; color: #94a3b8; font-size: 11px; text-align: right; }
-.placement-feedback-form { margin-top: 16px; }
+@keyframes applicationPageIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes applicationPageSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @media (max-width: 700px) {
-  .application-process-actions { width: 100%; justify-content: stretch; }
-  .application-process-actions .process-btn { flex: 1 1 100%; }
-  .application-process-heading, .application-timeline-title { align-items: flex-start; flex-direction: column; }
-  .application-process-heading { gap: 10px; }
-  .application-timeline-title { gap: 6px; }
-  .application-timeline-title time { white-space: normal; }
+  .application-view.application-view-standalone {
+    padding-bottom: 20px;
+  }
+  .application-view-standalone .candidate-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 18px;
+  }
+  .application-view-standalone .candidate-status {
+    width: 100%;
+    align-items: stretch;
+  }
+  .application-view-standalone .process-btn {
+    width: 100%;
+  }
+}
+
+.application-process-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 9px;
+}
+.application-process-actions .process-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.application-process-actions .interview-action {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+}
+.application-process-actions .placement-action {
+  background: linear-gradient(135deg, #059669, #047857);
+}
+.application-process-card {
+  overflow: hidden;
+}
+.application-process-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 26px;
+}
+.application-process-heading small {
+  display: block;
+  margin-bottom: 5px;
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+.application-process-heading h3 {
+  margin: 0 0 5px;
+}
+.application-process-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+.application-process-heading > span {
+  padding: 7px 11px;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.application-process-timeline {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  padding-left: 6px;
+}
+.application-process-timeline::before {
+  position: absolute;
+  top: 20px;
+  bottom: 20px;
+  left: 22px;
+  width: 2px;
+  background: #dbeafe;
+  content: "";
+}
+.application-timeline-event {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 16px;
+}
+.application-timeline-marker {
+  z-index: 1;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: #2563eb;
+  box-shadow: 0 0 0 1px #bfdbfe;
+  color: #fff;
+  font-size: 13px;
+}
+.application-timeline-event.submitted .application-timeline-marker {
+  background: #64748b;
+}
+.application-timeline-event.placed .application-timeline-marker {
+  background: #059669;
+  box-shadow: 0 0 0 1px #a7f3d0;
+}
+.application-timeline-content {
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+.application-timeline-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.application-timeline-title h4 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 15px;
+}
+.application-timeline-title time {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #64748b;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.application-timeline-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 700;
+}
+.application-timeline-feedback {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 11px 12px;
+  border-left: 3px solid #93c5fd;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #475569;
+}
+.application-timeline-feedback > svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: #2563eb;
+}
+.application-timeline-feedback small {
+  color: #64748b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.application-timeline-feedback p {
+  margin: 3px 0 0;
+  color: #334155;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.application-timeline-author {
+  margin-top: 9px;
+  color: #94a3b8;
+  font-size: 11px;
+  text-align: right;
+}
+.placement-feedback-form {
+  margin-top: 16px;
+}
+@media (max-width: 700px) {
+  .application-process-actions {
+    width: 100%;
+    justify-content: stretch;
+  }
+  .application-process-actions .process-btn {
+    flex: 1 1 100%;
+  }
+  .application-process-heading,
+  .application-timeline-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .application-process-heading {
+    gap: 10px;
+  }
+  .application-timeline-title {
+    gap: 6px;
+  }
+  .application-timeline-title time {
+    white-space: normal;
+  }
 }

@@ -28,16 +28,22 @@ function PrimeVendorDeleteConfirmation({ vendorId, vendorName, onClose, onDelete
   return (
     <div className="primevendor_form_overlay" onMouseDown={onClose}>
       <div className="delete-modal" onMouseDown={(event) => event.stopPropagation()}>
-        <div className="delete-icon"><FiTrash2 /></div>
+        <div className="delete-icon">
+          <FiTrash2 />
+        </div>
         <h2>Delete Prime Vendor</h2>
         <p>
-          Are you sure you want to delete {vendorName ? `“${vendorName}”` : "this vendor"}?
-          This action cannot be undone.
+          Are you sure you want to delete {vendorName ? `“${vendorName}”` : "this vendor"}? This
+          action cannot be undone.
         </p>
         {error && <div className="primevendor_form_error">{error}</div>}
         <div className="delete-actions">
-          <button className="cancel-btn" onClick={onClose} disabled={loading}>Cancel</button>
-          <button className="delete-btn" onClick={handleDelete} disabled={loading}>{loading ? "Deleting..." : "Delete"}</button>
+          <button className="cancel-btn" onClick={onClose} disabled={loading}>
+            Cancel
+          </button>
+          <button className="delete-btn" onClick={handleDelete} disabled={loading}>
+            {loading ? "Deleting..." : "Delete"}
+          </button>
         </div>
       </div>
     </div>

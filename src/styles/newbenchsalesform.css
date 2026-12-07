@@ -1,395 +1,360 @@
-.e2e_benchsales_form_overlay{
+.e2e_benchsales_form_overlay {
+  position: fixed;
 
-  position:fixed;
+  inset: 0;
 
-  inset:0;
+  background: rgba(0, 0, 0, 0.55);
 
-  background:
-  rgba(0,0,0,.55);
+  backdrop-filter: blur(5px);
 
-  backdrop-filter:blur(5px);
+  display: flex;
 
-  display:flex;
+  justify-content: center;
 
-  justify-content:center;
+  align-items: center;
 
-  align-items:center;
-
-  z-index:9999;
+  z-index: 9999;
 }
 
-.e2e_benchsales_form_modal{
+.e2e_benchsales_form_modal {
+  width: 90%;
 
-  width:90%;
+  max-width: 1150px;
 
-  max-width:1150px;
+  max-height: 90vh;
 
-  max-height:90vh;
+  overflow-y: auto;
 
-  overflow-y:auto;
+  background: white;
 
-  background:white;
+  border-radius: 18px;
 
-  border-radius:18px;
-
-  box-shadow:
-  0 20px 60px rgba(0,0,0,.15);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
 }
 
-.e2e_benchsales_form_header{
+.e2e_benchsales_form_header {
+  display: flex;
 
-  display:flex;
+  justify-content: space-between;
 
-  justify-content:space-between;
+  align-items: center;
 
-  align-items:center;
+  padding: 22px 30px;
 
-  padding:22px 30px;
-
-  border-bottom:1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
 }
 
-.e2e_benchsales_form_header h2{
+.e2e_benchsales_form_header h2 {
+  font-size: 28px;
 
-  font-size:28px;
-
-  color:#111827;
+  color: #111827;
 }
 
-.e2e_benchsales_form_header p{
+.e2e_benchsales_form_header p {
+  color: #6b7280;
 
-  color:#6b7280;
-
-  margin-top:4px;
+  margin-top: 4px;
 }
 
-.e2e_benchsales_form_close{
+.e2e_benchsales_form_close {
+  width: 42px;
 
-  width:42px;
+  height: 42px;
 
-  height:42px;
+  border: none;
 
-  border:none;
+  border-radius: 50%;
 
-  border-radius:50%;
+  cursor: pointer;
 
-  cursor:pointer;
+  background: #f3f4f6;
 
-  background:#f3f4f6;
-
-  font-size:18px;
+  font-size: 18px;
 }
 
-.e2e_benchsales_form_grid{
+.e2e_benchsales_form_grid {
+  padding: 30px;
 
-  padding:30px;
+  display: grid;
 
-  display:grid;
+  grid-template-columns: repeat(3, 1fr);
 
-  grid-template-columns:
-  repeat(3,1fr);
-
-  gap:22px;
+  gap: 22px;
 }
 
-.e2e_benchsales_form_field{
+.e2e_benchsales_form_field {
+  display: flex;
 
-  display:flex;
-
-  flex-direction:column;
+  flex-direction: column;
 }
 
-.e2e_benchsales_form_field label{
+.e2e_benchsales_form_field label {
+  margin-bottom: 8px;
 
-  margin-bottom:8px;
+  font-size: 14px;
 
-  font-size:14px;
+  font-weight: 600;
 
-  font-weight:600;
-
-  color:#374151;
+  color: #374151;
 }
 
 .e2e_benchsales_form_field input,
-.e2e_benchsales_form_field select{
+.e2e_benchsales_form_field select {
+  height: 46px;
 
-  height:46px;
+  border: 1px solid #d1d5db;
 
-  border:1px solid #d1d5db;
+  border-radius: 10px;
 
-  border-radius:10px;
+  padding: 0 14px;
 
-  padding:0 14px;
-
-  background:#fff;
+  background: #fff;
 }
 
-.e2e_benchsales_form_remarks{
-
-  padding:0 30px 25px;
+.e2e_benchsales_form_remarks {
+  padding: 0 30px 25px;
 }
 
-.e2e_benchsales_form_remarks label{
+.e2e_benchsales_form_remarks label {
+  display: block;
 
-  display:block;
+  margin-bottom: 10px;
 
-  margin-bottom:10px;
-
-  font-weight:600;
+  font-weight: 600;
 }
 
-.e2e_benchsales_form_remarks textarea{
+.e2e_benchsales_form_remarks textarea {
+  width: 100%;
 
-  width:100%;
+  height: 120px;
 
-  height:120px;
+  border: 1px solid #d1d5db;
 
-  border:1px solid #d1d5db;
+  border-radius: 10px;
 
-  border-radius:10px;
+  padding: 15px;
 
-  padding:15px;
-
-  resize:none;
+  resize: none;
 }
 
-.e2e_benchsales_upload_section{
+.e2e_benchsales_upload_section {
+  padding: 0 30px 25px;
 
-  padding:0 30px 25px;
+  display: grid;
 
-  display:grid;
+  grid-template-columns: repeat(2, 1fr);
 
-  grid-template-columns:
-  repeat(2,1fr);
-
-  gap:18px;
+  gap: 18px;
 }
 
-.e2e_benchsales_upload_card{
+.e2e_benchsales_upload_card {
+  border: 2px dashed #cbd5e1;
 
-  border:2px dashed #cbd5e1;
+  border-radius: 14px;
 
-  border-radius:14px;
+  padding: 20px;
 
-  padding:20px;
+  text-align: center;
 
-  text-align:center;
-
-  background:#f8fafc;
+  background: #f8fafc;
 }
 
-.e2e_benchsales_upload_card h4{
+.e2e_benchsales_upload_card h4 {
+  margin-bottom: 15px;
 
-  margin-bottom:15px;
-
-  color:#1e293b;
+  color: #1e293b;
 }
 
-.e2e_benchsales_upload_card button{
+.e2e_benchsales_upload_card button {
+  border: none;
 
-  border:none;
+  background: #2563eb;
 
-  background:#2563eb;
+  color: white;
 
-  color:white;
+  padding: 10px 20px;
 
-  padding:10px 20px;
+  border-radius: 10px;
 
-  border-radius:10px;
-
-  cursor:pointer;
+  cursor: pointer;
 }
 
-.e2e_benchsales_form_buttons{
+.e2e_benchsales_form_buttons {
+  display: flex;
 
-  display:flex;
+  justify-content: flex-end;
 
-  justify-content:flex-end;
+  gap: 15px;
 
-  gap:15px;
+  padding: 20px 30px;
 
-  padding:20px 30px;
-
-  border-top:1px solid #e5e7eb;
+  border-top: 1px solid #e5e7eb;
 }
 
-.e2e_benchsales_save_btn{
+.e2e_benchsales_save_btn {
+  border: none;
 
-  border:none;
+  background: #2563eb;
 
-  background:#2563eb;
+  color: white;
 
-  color:white;
+  padding: 12px 28px;
 
-  padding:12px 28px;
+  border-radius: 10px;
 
-  border-radius:10px;
-
-  cursor:pointer;
+  cursor: pointer;
 }
 
-.e2e_benchsales_cancel_btn{
+.e2e_benchsales_cancel_btn {
+  border: none;
 
-  border:none;
+  background: #e5e7eb;
 
-  background:#e5e7eb;
+  color: #111827;
 
-  color:#111827;
+  padding: 12px 28px;
 
-  padding:12px 28px;
+  border-radius: 10px;
 
-  border-radius:10px;
-
-  cursor:pointer;
+  cursor: pointer;
 }
 
-@media(max-width:768px){
-
-  .e2e_benchsales_form_grid{
-
-    grid-template-columns:1fr;
+@media (max-width: 768px) {
+  .e2e_benchsales_form_grid {
+    grid-template-columns: 1fr;
   }
 
-  .e2e_benchsales_upload_section{
-
-    grid-template-columns:1fr;
+  .e2e_benchsales_upload_section {
+    grid-template-columns: 1fr;
   }
 }
-.e2e_hidden_file{
-
-  display:none;
+.e2e_hidden_file {
+  display: none;
 }
 
-.e2e_upload_label{
+.e2e_upload_label {
+  display: flex;
 
-  display:flex;
+  align-items: center;
 
-  align-items:center;
+  justify-content: center;
 
-  justify-content:center;
+  width: 100%;
 
-  width:100%;
+  height: 60px;
 
-  height:60px;
+  cursor: pointer;
 
-  cursor:pointer;
+  font-size: 15px;
 
-  font-size:15px;
+  font-weight: 600;
 
-  font-weight:600;
+  color: #2563eb;
 
-  color:#2563eb;
-
-  transition:.3s;
+  transition: 0.3s;
 }
 
-.e2e_upload_label:hover{
-
-  color:#1d4ed8;
+.e2e_upload_label:hover {
+  color: #1d4ed8;
 }
 
-.e2e_benchsales_upload_card{
+.e2e_benchsales_upload_card {
+  border: 2px dashed #dbe2ea;
 
-  border:2px dashed #dbe2ea;
+  border-radius: 14px;
 
-  border-radius:14px;
+  background: #fafafa;
 
-  background:#fafafa;
+  transition: 0.3s;
 
-  transition:.3s;
+  min-height: 80px;
 
-  min-height:80px;
+  display: flex;
 
-  display:flex;
+  align-items: center;
 
-  align-items:center;
-
-  justify-content:center;
+  justify-content: center;
 }
 
-.e2e_benchsales_upload_card:hover{
+.e2e_benchsales_upload_card:hover {
+  border-color: #2563eb;
 
-  border-color:#2563eb;
-
-  background:#f8fbff;
+  background: #f8fbff;
 }
 /* ==========================
    UPLOAD SECTION
 ========================== */
 
-.joblist_form_upload_section{
-  padding:0 25px 25px;
+.joblist_form_upload_section {
+  padding: 0 25px 25px;
 
-  display:grid;
+  display: grid;
 
-  grid-template-columns:
-  repeat(2,1fr);
+  grid-template-columns: repeat(2, 1fr);
 
-  gap:18px;
+  gap: 18px;
 }
 
-.joblist_form_upload_card{
-  border:2px dashed #dbe2ea;
+.joblist_form_upload_card {
+  border: 2px dashed #dbe2ea;
 
-  border-radius:14px;
+  border-radius: 14px;
 
-  background:#fafafa;
+  background: #fafafa;
 
-  min-height:90px;
+  min-height: 90px;
 
-  display:flex;
+  display: flex;
 
-  justify-content:center;
+  justify-content: center;
 
-  align-items:center;
+  align-items: center;
 
-  transition:.3s;
+  transition: 0.3s;
 }
 
-.joblist_form_upload_card:hover{
-  border-color:#2563eb;
+.joblist_form_upload_card:hover {
+  border-color: #2563eb;
 
-  background:#f8fbff;
+  background: #f8fbff;
 
-  transform:translateY(-2px);
+  transform: translateY(-2px);
 }
 
-.joblist_hidden_file{
-  display:none;
+.joblist_hidden_file {
+  display: none;
 }
 
-.joblist_upload_label{
-  width:100%;
+.joblist_upload_label {
+  width: 100%;
 
-  height:100%;
+  height: 100%;
 
-  display:flex;
+  display: flex;
 
-  align-items:center;
+  align-items: center;
 
-  justify-content:center;
+  justify-content: center;
 
-  cursor:pointer;
+  cursor: pointer;
 
-  font-size:15px;
+  font-size: 15px;
 
-  font-weight:600;
+  font-weight: 600;
 
-  color:#2563eb;
+  color: #2563eb;
 
-  transition:.3s;
+  transition: 0.3s;
 
-  padding:20px;
+  padding: 20px;
 }
 
-.joblist_upload_label:hover{
-  color:#1d4ed8;
+.joblist_upload_label:hover {
+  color: #1d4ed8;
 }
 
-@media(max-width:768px){
-
-  .joblist_form_upload_section{
-    grid-template-columns:1fr;
+@media (max-width: 768px) {
+  .joblist_form_upload_section {
+    grid-template-columns: 1fr;
   }
-
 }

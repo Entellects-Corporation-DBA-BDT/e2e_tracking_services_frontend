@@ -5,6 +5,7 @@ The personal section backend whitelist previously accepted only email from the c
 Personal Information now shows LinkedIn Profile instead of Facebook Profile, and its edit form includes an optional URL input. Existing Facebook data is retained internally; it is not relabeled as LinkedIn. Current Address is editable in employee creation, staff edits and own personal-profile edits. ID card Location uses the saved Current Address.
 
 Deploy the complete rebuilt frontend and BOTH backend files:
+
 - modules/employee/model.php
 - modules/employee/EmployeeCollectionService.php
 

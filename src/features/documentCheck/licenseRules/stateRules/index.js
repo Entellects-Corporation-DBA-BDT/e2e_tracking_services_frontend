@@ -5,18 +5,17 @@ import { texasRule } from "./texasRule";
 // configured, use a permissive alphanumeric format and review any mismatch
 // instead of failing.
 function genericRule(code) {
-    return {
-        code,
-        licenseFormat: /^[A-Z0-9]{4,14}$/,
-        formatMismatchResult: "review",
-    };
+  return {
+    code,
+    licenseFormat: /^[A-Z0-9]{4,14}$/,
+    formatMismatchResult: "review",
+  };
 }
 const stateRules = {
-    GA: georgiaRule,
-    TX: texasRule,
+  GA: georgiaRule,
+  TX: texasRule,
 };
 export function getStateRule(state) {
-    if (state === "IL")
-        return null;
-    return stateRules[state] ?? genericRule(state);
+  if (state === "IL") return null;
+  return stateRules[state] ?? genericRule(state);
 }

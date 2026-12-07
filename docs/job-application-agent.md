@@ -87,8 +87,8 @@ On Windows, register the same Node command in Task Scheduler using a dedicated a
 
 ```php
 if (preg_match('#^/job-agent(?:/|$)#', $request)) {
-    require_once __DIR__.'/modules/job_agent/routes.php';
-    exit;
+  require_once __DIR__ . "/modules/job_agent/routes.php";
+  exit();
 }
 ```
 
@@ -135,34 +135,34 @@ The offline **Try demo** remains a three-job fictional preview. **Load sample re
 
 These are read-only check outcomes for Full Stack Developer, including follow-up fixes. They describe retrieval, not exhaustive coverage or application support. Some checks returned related technical roles; the final title filter excludes unrelated nontechnical developer roles. No applications were sent.
 
-| Portal | Check outcome | Detail |
-| --- | --- | --- |
-| Computer Futures / Huxley | Descriptions retrieved | Supplied link redirects to Huxley; cited official detail pages were readable. |
-| Ledelsea | Needs attention for this role | No readable Full Stack match in this check; the Business Analyst sample worked in an earlier check. |
-| Akkodis | Intermittent | One description retrieved earlier; a later request timed out. Split-view card handling is included and covered by a browser fixture. |
-| Mindteck | Needs attention | No readable matching description from the supplied careers board; its US-opening workflow needs further validation. |
-| IntraEdge | Needs attention | Public discovery did not yield a readable matching description. |
-| Insight Global | Needs attention | Cited detail links were found but their descriptions were not readable. |
-| Hexaware | Descriptions retrieved | Oracle public requisition links and original descriptions were readable. |
-| Gunnison | Needs attention | Indexed links did not produce readable matching descriptions. |
-| Galen | Needs attention | Supplied public pages/linked board were not usable for matching description retrieval. |
-| RightStone | Needs attention | No readable matching description in this check. |
-| Vaco | Descriptions retrieved | A matching Full Stack Engineer description was readable. |
-| TEKsystems | Descriptions retrieved through fallback | Native search returned no readable match; some cited original detail pages were readable. |
-| Rose International | Descriptions retrieved | Position-number links are associated with their job-title rows. |
-| SThree | Needs attention | No readable matching description from the current careers destination. |
-| Randstad | Intermittent | An earlier direct pass retrieved descriptions; a later pass could not retrieve matching descriptions. |
-| OtterBase | Descriptions retrieved | Uses the official jobs subdomain. |
-| Open Systems Technologies | Descriptions retrieved | Original technical job descriptions were readable. |
-| Manpower | No suitable readable match | An unrelated career-services title was excluded by the final relevance check. |
-| Experis | Descriptions retrieved through fallback | Official Full Stack detail pages were readable. |
-| Eliassen | Intermittent | Earlier descriptions were readable; a later page request timed out. |
-| BCforward | Needs attention for this role | Board is on Sprockets; adjacent developer titles from a fallback check were excluded by the tightened role filter. |
-| Apex Systems | Descriptions retrieved | Uses the consultant US search board. |
-| ComputerJobs | Descriptions retrieved | Uses the US board and supports external-job detail links. |
-| iCrunchData | Access blocked | Public browser request returned HTTP 403; no readable official fallback listing. |
-| Robert Half | 24 descriptions retrieved | Extracted full descriptions, requirements, locations and original detail URLs from public search state. |
-| CAI | Descriptions retrieved | Embedded public search data exposes Phenom detail links. |
+| Portal                    | Check outcome                           | Detail                                                                                                                               |
+| ------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Computer Futures / Huxley | Descriptions retrieved                  | Supplied link redirects to Huxley; cited official detail pages were readable.                                                        |
+| Ledelsea                  | Needs attention for this role           | No readable Full Stack match in this check; the Business Analyst sample worked in an earlier check.                                  |
+| Akkodis                   | Intermittent                            | One description retrieved earlier; a later request timed out. Split-view card handling is included and covered by a browser fixture. |
+| Mindteck                  | Needs attention                         | No readable matching description from the supplied careers board; its US-opening workflow needs further validation.                  |
+| IntraEdge                 | Needs attention                         | Public discovery did not yield a readable matching description.                                                                      |
+| Insight Global            | Needs attention                         | Cited detail links were found but their descriptions were not readable.                                                              |
+| Hexaware                  | Descriptions retrieved                  | Oracle public requisition links and original descriptions were readable.                                                             |
+| Gunnison                  | Needs attention                         | Indexed links did not produce readable matching descriptions.                                                                        |
+| Galen                     | Needs attention                         | Supplied public pages/linked board were not usable for matching description retrieval.                                               |
+| RightStone                | Needs attention                         | No readable matching description in this check.                                                                                      |
+| Vaco                      | Descriptions retrieved                  | A matching Full Stack Engineer description was readable.                                                                             |
+| TEKsystems                | Descriptions retrieved through fallback | Native search returned no readable match; some cited original detail pages were readable.                                            |
+| Rose International        | Descriptions retrieved                  | Position-number links are associated with their job-title rows.                                                                      |
+| SThree                    | Needs attention                         | No readable matching description from the current careers destination.                                                               |
+| Randstad                  | Intermittent                            | An earlier direct pass retrieved descriptions; a later pass could not retrieve matching descriptions.                                |
+| OtterBase                 | Descriptions retrieved                  | Uses the official jobs subdomain.                                                                                                    |
+| Open Systems Technologies | Descriptions retrieved                  | Original technical job descriptions were readable.                                                                                   |
+| Manpower                  | No suitable readable match              | An unrelated career-services title was excluded by the final relevance check.                                                        |
+| Experis                   | Descriptions retrieved through fallback | Official Full Stack detail pages were readable.                                                                                      |
+| Eliassen                  | Intermittent                            | Earlier descriptions were readable; a later page request timed out.                                                                  |
+| BCforward                 | Needs attention for this role           | Board is on Sprockets; adjacent developer titles from a fallback check were excluded by the tightened role filter.                   |
+| Apex Systems              | Descriptions retrieved                  | Uses the consultant US search board.                                                                                                 |
+| ComputerJobs              | Descriptions retrieved                  | Uses the US board and supports external-job detail links.                                                                            |
+| iCrunchData               | Access blocked                          | Public browser request returned HTTP 403; no readable official fallback listing.                                                     |
+| Robert Half               | 24 descriptions retrieved               | Extracted full descriptions, requirements, locations and original detail URLs from public search state.                              |
+| CAI                       | Descriptions retrieved                  | Embedded public search data exposes Phenom detail links.                                                                             |
 
 Public sites can change or block automated access. Resolving remaining Needs attention sources may require a stable employer feed, a supported portal API or a separately validated adapter. Deploying the worker does not guarantee those sites will permit access from its hosting region.
 

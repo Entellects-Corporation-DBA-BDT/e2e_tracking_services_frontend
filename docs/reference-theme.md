@@ -7,7 +7,9 @@ It covers dashboard resource pages, profile/record views, attendance/configurati
 Deploy the updated frontend production build. This theme requires no PHP or database changes. Local browser screenshots and fixture audit output are stored under .server-audit/reference-theme; fixture data never writes to the employee API. They are development artifacts and are not required for deployment.
 
 Validation includes 38 focused frontend regression tests, CSS parsing, production build, and browser checks at 1440px and 390px. Existing unrelated lint/bundle warnings remain.
+
 ## Profile categories
+
 All dashboard pages, including the profile, use the same navy grouped sidebar, logo, resource search and expandable resource groups. Its icon tabs select a single category panel: Overview, Personal, Family & References, Banking, Employment, Time Tracking, Leave, Training, Documents, or Activity. Narrow screens retain stacked cards, a horizontally scrollable tab strip, and bottom navigation. Keyboard arrows, Home and End select profile tabs.
 
 Personal shows only personal information. Education and certifications have their own inline editors inside Training. Completion links open the relevant category. Document locks, edit permissions, employee ID allocation and attendance IP restrictions remain unchanged.
