@@ -1,0 +1,108 @@
+CANDIDATE FIT ANALYZER - E2E INTEGRATION
+Date: 8 December 2026
+Reference: https://github.com/beedatatech2024/CandidateFitAnalyzer
+Reference commit: 0d3508e26a63c0e9f8195bab9b4c6a16b4f14a2d
+
+OPEN THE TOOL
+AI Tools > Candidate Fit Analyzer
+http://localhost:3000/ai-tools/candidate-fit
+Also available from Recruiting alongside the existing AI tools.
+Sign in with Recruiting View and Create permissions to run AI analysis.
+Guests may explore the inputs/sample but cannot call the paid backend.
+
+REFERENCE BEHAVIOR PRESERVED
+Resume and job requirement: upload PDF/DOCX/TXT (5 MB maximum) or paste text.
+Optional LinkedIn PDF/text; profile link is a reference only and is never scraped.
+Original sample resume, job requirement and LinkedIn sample are retained.
+Original result dashboard: overall gauge, recommendation, why-this-score statistics,
+resume/LinkedIn scores, five category scores, filterable requirement table, matched
+and missing skills, inconsistencies, red flags, summary and five interview questions.
+Copy Summary, original Word-compatible .doc HTML export and Analyze Another Candidate
+are preserved. Report text is HTML-escaped. Original scoring prompt and default
+OpenAI gpt-4o-mini, temperature 0, max_tokens 4096, JSON mode are retained.
+Must-have weight approximately 3x; thresholds Strong Fit >=80, Good Fit >=65,
+Borderline >=50, Not a Fit <50, with a one-level recommendation reduction for an unmet
+must-have. These are instructions to the same AI model, not a different local score.
+AI outputs are not guaranteed numerically identical between runs; this also applies
+to the reference app. The unused legacy keyword scorer and unused Supabase table
+migration were intentionally not activated because the reference UI does not use them.
+The original JSX components were converted from TypeScript to JavaScript React and
+styled with scoped generated utilities so existing application pages are unaffected.
+
+PHP BACKEND
+Source: backend/candidate_fit/{routes.php,analysis.php,prompt.txt}
+Installed local module: C:/xampp/htdocs/E2E_Tracking/modules/candidate_fit/
+The local index.php contains a guarded /candidate-fit routing hook.
+GET /candidate-fit/status: authenticated Recruiting View; no key returned.
+POST /candidate-fit/analyze: authenticated Recruiting View and Create.
+Request JSON: resumeText, requirementText, linkedinText (optional empty string).
+Response JSON: {data: <reference AnalysisResult>}.
+Rate/concurrency protection, bounded input/output and timeouts are applied.
+Malformed/incomplete AI output is retried once as in the reference.
+No database migration, Supabase function or Node worker is needed.
+No resume, job description or result is persisted by this module. Text is sent to
+OpenAI for analysis with store:false; provider processing/retention follows the
+OpenAI account's data controls. Recruiters must have permission to use candidate data.
+
+PRIVATE CONFIGURATION
+Set OPENAI_API_KEY in a private server env file, never REACT_APP_*.
+Optional CANDIDATE_FIT_MODEL overrides the reference gpt-4o-mini default.
+CANDIDATE_FIT_ENV_FILE may specify an absolute private env path.
+Otherwise existing DOCUMENT_CHECK_ENV_FILE or JOB_AGENT_ENV_FILE, and then
+config/candidate_fit.php, config/document_check.php or config/job_agent.php env_file
+pointers are supported. Existing local config/job_agent.php already provides the key.
+Only PHP reads the key. The frontend Settings dialog shows readiness/model, not keys.
+For production use the same protected env arrangement as Document Check.
+
+INSTALL / DEPLOY
+Local installer: python scripts/install_candidate_fit.py
+It lints PHP, backs up the current router and adds only the module hook/files.
+Backups: .server-audit/candidate-fit-install/
+This integration was installed locally; no production server was changed for this task.
+For production upload backend/candidate_fit files into modules/candidate_fit, and add:
+if (preg_match('#^/candidate-fit(?:/|$)#', $request)) {
+    require_once __DIR__.'/modules/candidate_fit/routes.php';
+    exit;
+}
+before generic backend routing. Preserve the existing router and other modules.
+Build/deploy the matching React build/ output with the existing correct PHP API base URL.
+The PDF worker remains at public/resume-match/pdf.worker.min.mjs, synced by prebuild.
+No new runtime dependency was added. PDF files are limited to 60 pages for bounded
+browser work; image-only PDFs need pasted text, as in the reference (no OCR added).
+
+VERIFICATION COMMANDS
+npm test -- --watch=false --runInBand --runTestsByPath src/features/candidateFit/App.test.js src/features/candidateFit/lib/extract.test.js
+C:/xampp/php/php.exe scripts/test_candidate_fit.php
+node scripts/test_candidate_fit_parity.cjs
+python scripts/test_candidate_fit_gateway.py
+npm run build
+node scripts/verify_candidate_fit_browser.mjs
+Optional paid fictional-sample AI check:
+C:/xampp/php/php.exe scripts/test_candidate_fit.php --live
+Reference-parity check requires the private reference clone in .server-audit.
+Gateway checks use the isolated e2e_teamflow_verify_ fixture database only.
+Browser checks intercept API requests and use fictional fixtures; they do not upload
+real documents or make paid AI requests. Live check uses only the reference sample.
+
+FILES
+src/features/candidateFit/: converted UI, extraction, PHP API adapter, scoped CSS, tests.
+src/pages/AiTools.js and src/App.js: AI Tools navigation and route.
+src/pages/Dashboard/Recruiting.js: tool shortcut.
+backend/candidate_fit/: server implementation and original scoring prompt.
+scripts/install_candidate_fit.py: repeatable local installation.
+Private reports/screenshots/test logs: .server-audit/candidate-fit*.
+
+Use this as recruiter decision support. Verify evidence and make final hiring decisions
+through human review; do not use protected attributes to assess candidates.
+
+COMPLETED VERIFICATION (8 DECEMBER 2026)
+Seven React/local-extraction tests passed. PHP input/payload/normalization/parser tests
+passed. Direct comparison to the GitHub implementation passed for the exact system
+prompt and three normalization cases. Auth/permission HTTP tests passed using the
+isolated test database. Production build passed with existing repository warnings;
+no Candidate Fit warnings remain. Browser verified synthetic PDF/DOCX uploads, result
+filters, Word export and HTML escaping, mobile/dark layout, reset and no runtime errors.
+One live gpt-4o-mini request using the original fictional sample completed: 12
+requirements, five interview questions and a complete report. The sample returned
+67% / Borderline on that request; this is an example, not a fixed expected score.
+Local installed PHP files were byte-compared with backend/candidate_fit source.

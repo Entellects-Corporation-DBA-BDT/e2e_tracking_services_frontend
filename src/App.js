@@ -26,6 +26,7 @@ function App() {
             <Route path="/register" element={<NewRegister />} />
             <Route path="/w2-form" element={<PublicW2Form />} />
             <Route path="/employee-onboarding/:token" element={<PublicEmployeeOnboarding />} />
+            <Route path="/ai-tools/candidate-fit" element={<AiTools tool="candidate-fit" />} />
             <Route path="/ai-tools/job-agent" element={<AiTools tool="job-agent" />} />
             <Route path="/ai-tools/resume-match" element={<AiTools tool="resume-match" />} />
             <Route path="/ai-tools/interview-ready" element={<AiTools tool="interview-ready" />} />

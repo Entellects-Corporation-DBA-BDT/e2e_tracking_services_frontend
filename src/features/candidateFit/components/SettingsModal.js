@@ -1,0 +1,9 @@
+import {useEffect,useRef,useState} from 'react';
+import {getAnalysisStatus} from '../lib/api';
+export function SettingsModal({open,onClose}) {
+ const [message,setMessage]=useState('Checking analysis service?'),box=useRef(null);
+ useEffect(()=>{if(!open)return;let live=true;const previous=document.activeElement;box.current?.focus();setMessage('Checking analysis service?');getAnalysisStatus().then(value=>{if(live)setMessage(value.aiReady?'AI service configured - '+value.model:'AI is not configured. Ask your administrator to set OPENAI_API_KEY in the private server .env.');}).catch(error=>{if(live)setMessage(error?.response?.data?.message||'Sign in with Recruiting access to check the analysis service.');});return()=>{live=false;previous?.focus?.();};},[open]);
+ if(!open)return null;
+ function keys(event){if(event.key==='Escape')onClose();if(event.key==='Tab'){const buttons=box.current.querySelectorAll('button');if(event.shiftKey&&document.activeElement===buttons[0]){event.preventDefault();buttons[buttons.length-1].focus();}else if(!event.shiftKey&&document.activeElement===buttons[buttons.length-1]){event.preventDefault();buttons[0].focus();}}}
+ return <div className="cf-modal" onKeyDown={keys} onClick={event=>{if(event.target===event.currentTarget)onClose();}}><section role="dialog" aria-modal="true" aria-labelledby="cf-settings-title" tabIndex={-1} ref={box}><h2 id="cf-settings-title">Analysis settings</h2><p role="status">{message}</p><p>AI keys are managed on the PHP server and are never sent to your browser. Analysis uses the reference scoring rules and returns the same report sections.</p><p>Your supplied text is processed by OpenAI. E2E keeps the documents and analysis in this page?s memory only. LinkedIn links are references and are not scraped.</p><button type="button" onClick={onClose}>Done</button></section></div>;
+}

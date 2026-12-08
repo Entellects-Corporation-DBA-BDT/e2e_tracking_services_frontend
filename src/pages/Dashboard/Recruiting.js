@@ -126,7 +126,8 @@ function Recruiting() {
           >
             <FaShieldAlt /> Document Check
           </button>
-          <button
+          <button type="button" className="recruiting-tool-button" onClick={() => navigate("/ai-tools/candidate-fit")}><FaFileAlt /> Candidate Fit Analyzer</button>
+            <button
             type="button"
             className="recruiting-tool-button"
             onClick={() => navigate("/ai-tools/job-agent")}

@@ -1,0 +1,59 @@
+{
+  "overall_match_percent": 78,
+  "resume_match_percent": 75,
+  "linkedin_match_percent": 82,
+  "category_scores": {
+    "required_skills": 80,
+    "preferred_skills": 70,
+    "years_of_experience": 85,
+    "education_certifications": 90,
+    "domain_industry_experience": 65
+  },
+  "requirements_breakdown": [
+    {
+      "requirement": "React experience",
+      "priority": "must-have",
+      "status": "met",
+      "evidence": "Built React applications",
+      "source": "resume"
+    },
+    {
+      "requirement": "AWS preferred",
+      "priority": "nice-to-have",
+      "status": "partial",
+      "evidence": "AWS exposure",
+      "source": "linkedin"
+    },
+    {
+      "requirement": "Kubernetes",
+      "priority": "must-have",
+      "status": "not_met",
+      "evidence": "Not mentioned",
+      "source": "none"
+    }
+  ],
+  "matched_skills": [
+    "React",
+    "SQL"
+  ],
+  "missing_skills": [
+    "Kubernetes"
+  ],
+  "inconsistencies": [
+    "Dates differ"
+  ],
+  "red_flags": [],
+  "recommendation": "Borderline",
+  "key_statistics": [
+    "Meets 1 of 2 must-haves",
+    "6 years of experience"
+  ],
+  "summary": "Evidence-based review <script>ignored</script>.",
+  "interview_questions": [
+    "Explain React delivery.",
+    "Describe AWS work.",
+    "Discuss Kubernetes gap.",
+    "Clarify dates.",
+    "Describe testing."
+  ]
+}
